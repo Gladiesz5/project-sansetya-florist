@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
    ->withMiddleware(function (Middleware $middleware) {
     $middleware->alias([
         'cek.admin' => \App\Http\Middleware\CekAdmin::class,
+        'cek.pelanggan' => \App\Http\Middleware\CekPelanggan::class,
     ]);
 })
     ->withExceptions(function (Exceptions $exceptions): void {

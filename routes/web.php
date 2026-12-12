@@ -5,22 +5,42 @@ use App\Http\Controllers\LoginAdminController;
 use App\Http\Controllers\DashboardAdminController;
 use App\Http\Controllers\KelolaProdukController;
 use App\Http\Controllers\KatalogProdukController;
+use App\Http\Controllers\LoginPelangganController;
+use App\Http\Controllers\KeranjangController;
 
-// Pelanggan (tanpa login)
-Route::get('/', fn () => redirect('/katalog-produk'));
+// Halaman Beranda
+Route::get('/', function () {
+    $produk = \App\Models\KelolaProduk::ambilSemuaProduk();
+
+    return view('welcome', compact('produk'));
+})->name('beranda');
+
+// Halaman Katalog
+Route::get('/katalog', function () {
+    $produk = \App\Models\KelolaProduk::ambilSemuaProduk();
+
+    return view('katalog', compact('produk'));
+})->name('katalog');
+
+// Katalog Produk
 Route::get('/katalog-produk', [KatalogProdukController::class, 'index']);
 
-// Login admin
+// Login Admin
 Route::get('/admin/login', [LoginAdminController::class, 'index']);
 Route::post('/admin/login', [LoginAdminController::class, 'login']);
 
-// Halaman admin (wajib login)
+// Halaman Admin (Wajib Login)
 Route::middleware('cek.admin')->prefix('admin')->group(function () {
+
     Route::post('/logout', [LoginAdminController::class, 'logout']);
-    Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('admin.dashboard');
+
+    Route::get('/dashboard', [DashboardAdminController::class, 'index'])
+        ->name('admin.dashboard');
+
     Route::get('/ganti-password', [LoginAdminController::class, 'formGantiPassword']);
     Route::post('/ganti-password', [LoginAdminController::class, 'gantiPassword']);
 
+    // Kelola Produk Admin
     Route::get('/produk', [KelolaProdukController::class, 'index']);
     Route::get('/produk/tambah', [KelolaProdukController::class, 'create']);
     Route::post('/produk', [KelolaProdukController::class, 'store']);
@@ -28,4 +48,26 @@ Route::middleware('cek.admin')->prefix('admin')->group(function () {
     Route::put('/produk/{id}', [KelolaProdukController::class, 'update']);
     Route::patch('/produk/{id}/status', [KelolaProdukController::class, 'ubahStatus']);
     Route::delete('/produk/{id}', [KelolaProdukController::class, 'destroy']);
+
+});
+
+// Login dan Registrasi Pelanggan
+Route::get('/login-pelanggan', [LoginPelangganController::class, 'index']);
+Route::post('/login-pelanggan', [LoginPelangganController::class, 'login']);
+
+Route::get('/register-pelanggan', [LoginPelangganController::class, 'formRegister']);
+Route::post('/register-pelanggan', [LoginPelangganController::class, 'register']);
+
+Route::post('/logout-pelanggan', [LoginPelangganController::class, 'logout'])
+    ->middleware('cek.pelanggan');
+
+// Keranjang Pelanggan
+Route::middleware('cek.pelanggan')->group(function () {
+
+    Route::get('/keranjang', [KeranjangController::class, 'index']);
+    Route::post('/keranjang/tambah', [KeranjangController::class, 'tambah']);
+    Route::post('/keranjang/update/{id}', [KeranjangController::class, 'update']);
+    Route::post('/keranjang/hapus/{id}', [KeranjangController::class, 'hapus']);
+    Route::post('/keranjang/hapus-semua', [KeranjangController::class, 'hapusSemua']);
+
 });
