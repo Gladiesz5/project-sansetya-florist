@@ -10,14 +10,14 @@ use App\Http\Controllers\KeranjangController;
 
 // Halaman Beranda
 Route::get('/', function () {
-    $produk = \App\Models\KelolaProduk::ambilSemuaProduk();
+    $produk = \App\Models\Produk::ambilSemuaProduk();
 
     return view('welcome', compact('produk'));
 })->name('beranda');
 
 // Halaman Katalog
 Route::get('/katalog', function () {
-    $produk = \App\Models\KelolaProduk::ambilSemuaProduk();
+    $produk = \App\Models\Produk::ambilSemuaProduk();
 
     return view('katalog', compact('produk'));
 })->name('katalog');

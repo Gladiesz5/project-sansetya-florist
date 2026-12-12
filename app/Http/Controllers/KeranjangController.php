@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Keranjang;
 use App\Models\DetailKeranjang;
-use App\Models\KelolaProduk;
+use App\Models\Produk;
 use Illuminate\Http\Request;
 
 class KeranjangController extends Controller
@@ -52,7 +52,7 @@ class KeranjangController extends Controller
             'Jumlah' => 'required|integer|min:1'
         ]);
 
-        $produk = KelolaProduk::find($request->IdProduk);
+        $produk = Produk::find($request->IdProduk);
 
         if (!$produk || $produk->StatusKetersediaan !== 'Tersedia') {
             return back()->with('error', 'Produk sedang tidak tersedia.');

@@ -28,11 +28,12 @@ class DetailKeranjang extends Model
     }
 
     public function produk()
-    {
-        return $this->belongsTo(
-            KelolaProduk::class,
-            'IdProduk',
-            'IdProduk'
-        );
-    }
+{
+    return $this->belongsTo(
+        Produk::class,
+        'IdProduk',
+        'IdProduk'
+    );
+}
+
 }
