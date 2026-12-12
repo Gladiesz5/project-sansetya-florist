@@ -35,13 +35,24 @@
                     </td>
                     <td>Rp {{ number_format($p->Harga, 0, ',', '.') }}</td>
                     <td>
-                        @if ($p->StatusKetersediaan == 'Tersedia')
-                            <span class="badge bg-success">Tersedia</span>
-                        @else
-                            <span class="badge bg-secondary">Habis</span>
-                        @endif
+                        <form method="POST" action="/admin/produk/{{ $p->IdProduk }}/status">
+                            @csrf
+                            @method('PATCH')
+                            <select name="status" class="form-select form-select-sm" style="width:120px" onchange="this.form.submit()">
+                                <option value="Tersedia" {{ $p->StatusKetersediaan == 'Tersedia' ? 'selected' : '' }}>Tersedia</option>
+                                <option value="Habis" {{ $p->StatusKetersediaan == 'Habis' ? 'selected' : '' }}>Habis</option>
+                            </select>
+                        </form>
                     </td>
-                    <td>-</td>
+                    <td>
+                        <a href="/admin/produk/{{ $p->IdProduk }}/ubah" class="btn btn-sm btn-warning">Ubah</a>
+                        <form method="POST" action="/admin/produk/{{ $p->IdProduk }}" class="d-inline"
+                              onsubmit="return confirm('Hapus produk ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-sm btn-danger">Hapus</button>
+                        </form>
+                    </td>
                 </tr>
             @empty
                 <tr><td colspan="6" class="text-center text-muted py-4">Belum ada produk</td></tr>
