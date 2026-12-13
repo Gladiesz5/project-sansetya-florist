@@ -12,7 +12,7 @@
 
     <style>
         body {
-            background: #ffffff;;
+            background: #ffffff;
             color: #4b303b;
             min-height: 100vh;
             display: flex;
@@ -107,7 +107,9 @@
         <div class="container">
 
             <a class="navbar-brand" href="/">
-                Sansetya Florist
+                <img src="{{ asset('images/logo/logo.png') }}"
+                alt="Sansetya Florist"
+                style="height: 65px; width: auto;">
             </a>
 
             <div class="d-flex align-items-center gap-3">
@@ -191,11 +193,11 @@
 
                 <div class="col-12 col-md-3">
 
-                    <h5 class="fw-bold">
-                        Sansetya Florist
-                    </h5>
+    <img src="{{ asset('images/logo/logo.png') }}"
+         alt="Sansetya Florist"
+         style="height: 85px; width: auto;">
 
-                </div>
+</div>
 
                 <div class="col-6 col-md-3">
 
@@ -206,7 +208,7 @@
                     </p>
 
                     <p class="mb-2">
-                        <a href="{{ route('katalog') }}"">Katalog</a>
+                        <a href="{{ route('katalog') }}">Katalog</a>
                     </p>
 
                 </div>

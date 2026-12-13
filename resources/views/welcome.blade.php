@@ -7,15 +7,20 @@
 <style>
     body {
         background: #ffffff;
+        main.container {
+    max-width: 1100px;
     }
+}
 
     /* BANNER BERANDA */
     .banner-beranda {
-        background: #f8dfe9;
-        border-radius: 18px;
-        padding: 35px;
-        margin-bottom: 30px;
-    }
+    background: #f8dfe9;
+    border-radius: 25px;
+    padding: 35px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
 
     .banner-beranda h2 {
         font-size: 30px;
@@ -29,10 +34,13 @@
     }
 
     .banner-foto {
-        width: 100%;
-        height: 260px;
-        object-fit: contain;
-    }
+    width: 100%;
+    height: 290px;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+    margin-bottom: -35px;
+}
 
     .banner-placeholder {
         height: 260px;
@@ -56,14 +64,14 @@
         text-decoration: none;
     }
 
-    .card-kategori {
-        background: #f8dfe9;
-        border-radius: 10px;
-        padding: 15px 5px;
-        text-align: center;
-        height: 100%;
-        transition: 0.2s;
-    }
+   .card-kategori {
+    background: #f8dfe9;
+    border-radius: 22px;
+    padding: 20px 5px;
+    text-align: center;
+    height: 100%;
+    transition: 0.2s;
+}
 
     .card-kategori:hover {
         transform: translateY(-4px);
@@ -89,7 +97,7 @@
     /* BEST SELLER */
     .card-best-seller {
         background: #fff5f7;;
-        border-radius: 12px;
+        border-radius: 22px;
         overflow: hidden;
         height: 100%;
         box-shadow: 0 2px 6px rgba(0,0,0,0.05);
@@ -144,9 +152,14 @@
         }
 
         .banner-foto,
-        .banner-placeholder {
-            height: 180px;
-        }
+.banner-placeholder {
+    height: 180px;
+}
+
+.banner-foto {
+    margin-top: 20px;
+    margin-bottom: -20px;
+}
 
         .foto-best-seller,
         .placeholder-best-seller {
@@ -183,8 +196,8 @@
             @if(file_exists(public_path('images/banner.png')))
 
                 <img src="{{ asset('images/banner.png') }}"
-                     class="banner-foto"
-                     alt="Buket Sansetya Florist">
+                alt="Banner Sansetya Florist"
+                class="banner-foto">
 
             @else
 
