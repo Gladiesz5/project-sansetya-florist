@@ -7,32 +7,18 @@
                    placeholder="Contoh: Buket Mawar Merah"
                    value="{{ old('nama_produk', $produk->NamaProduk ?? '') }}">
         </div>
-        <div class="row g-3 mb-3">
-            <div class="col-12 col-md-6">
-                <label class="form-label">Harga *</label>
-                <div class="input-group">
-                    <span class="input-group-text bg-white">Rp</span>
-                    <input type="number" name="harga" class="form-control" min="1" step="1" placeholder="0"
-                           value="{{ old('harga', isset($produk) ? (int) $produk->Harga : '') }}">
-                </div>
-            </div>
-            <div class="col-12 col-md-6">
-                <label class="form-label">Status ketersediaan *</label>
-                <select name="status" class="form-select">
-                    @php $statusSekarang = old('status', $produk->StatusKetersediaan ?? 'Tersedia'); @endphp
-                    <option value="Tersedia" {{ $statusSekarang == 'Tersedia' ? 'selected' : '' }}>Tersedia</option>
-                    <option value="Habis" {{ $statusSekarang == 'Habis' ? 'selected' : '' }}>Habis</option>
-                </select>
+        <div class="mb-3">
+            <label class="form-label">Harga *</label>
+            <div class="input-group">
+                <span class="input-group-text bg-white">Rp</span>
+                <input type="number" name="harga" class="form-control" min="1" step="1" placeholder="0"
+                       value="{{ old('harga', isset($produk) ? (int) $produk->Harga : '') }}">
             </div>
         </div>
         <div class="mb-1">
-            <label class="form-label">Deskripsi singkat *</label>
-            <textarea name="deskripsi" id="deskripsi" rows="5" maxlength="200" class="form-control"
+            <label class="form-label">Deskripsi *</label>
+            <textarea name="deskripsi" rows="5" class="form-control"
                       placeholder="Tuliskan jenis bunga, warna, dan detail singkat produk...">{{ old('deskripsi', $produk->Deskripsi ?? '') }}</textarea>
-            <div class="d-flex justify-content-between small text-muted mt-1">
-                <span>Maksimal 200 karakter.</span>
-                <span id="hitungDeskripsi">0/200</span>
-            </div>
         </div>
     </div>
 
@@ -69,10 +55,6 @@
 
 @push('scripts')
 <script>
-    const deskripsi = document.getElementById('deskripsi');
-    const hitung = () => document.getElementById('hitungDeskripsi').textContent = deskripsi.value.length + '/200';
-    deskripsi.addEventListener('input', hitung); hitung();
-
     document.getElementById('inputFoto').addEventListener('change', function () {
         const file = this.files[0];
         if (!file) return;

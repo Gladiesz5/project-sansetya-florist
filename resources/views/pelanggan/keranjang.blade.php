@@ -196,7 +196,7 @@
         </i>
 
         <h5 class="mt-3">
-            Keranjang masih kosong
+            Keranjang kosong
         </h5>
 
         <p>Yuk, pilih bunga favoritmu!</p>

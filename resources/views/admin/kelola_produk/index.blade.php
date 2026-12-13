@@ -60,8 +60,8 @@
                     <th style="width:50px">No</th>
                     <th>Produk</th>
                     <th>Harga</th>
-                    <th style="width:150px">Status</th>
-                    <th style="width:120px">Aksi</th>
+                    <th style="width:110px">Status</th>
+                    <th style="width:140px">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -84,27 +84,26 @@
                     </td>
                     <td>Rp {{ number_format($p->Harga, 0, ',', '.') }}</td>
                     <td>
-                        <form method="POST" action="/admin/produk/{{ $p->IdProduk }}/status">
-                            @csrf
-                            @method('PATCH')
-                            <select name="status" onchange="this.form.submit()"
-                                    class="form-select form-select-sm badge-status {{ $p->StatusKetersediaan == 'Tersedia' ? 'st-hijau' : 'st-abu' }}"
-                                    style="border:none;cursor:pointer">
-                                <option value="Tersedia" {{ $p->StatusKetersediaan == 'Tersedia' ? 'selected' : '' }}>Tersedia</option>
-                                <option value="Habis" {{ $p->StatusKetersediaan == 'Habis' ? 'selected' : '' }}>Habis</option>
-                            </select>
-                        </form>
+                        <span class="badge-status {{ $p->StatusKetersediaan == 'Tersedia' ? 'st-hijau' : 'st-abu' }}">
+                            {{ $p->StatusKetersediaan }}
+                        </span>
                     </td>
                     <td>
-                        <a href="/admin/produk/{{ $p->IdProduk }}/ubah" class="btn btn-sm st-pink border-0" title="Ubah">
+                        <a href="/admin/produk/{{ $p->IdProduk }}/ubah" class="btn btn-sm st-pink border-0" title="Ubah produk dan harga">
                             <i class="bi bi-pencil"></i>
                         </a>
-                        <form method="POST" action="/admin/produk/{{ $p->IdProduk }}" class="d-inline"
-                              onsubmit="return confirm('Hapus produk ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-sm st-pink border-0" title="Hapus"><i class="bi bi-trash"></i></button>
-                        </form>
+                        <button type="button" class="btn btn-sm st-pink border-0" title="Perbarui ketersediaan"
+                                data-bs-toggle="modal" data-bs-target="#modalStatus"
+                                data-action="/admin/produk/{{ $p->IdProduk }}/status"
+                                data-nama="{{ $p->NamaProduk }}"
+                                data-status="{{ $p->StatusKetersediaan }}">
+                            <i class="bi bi-toggle-on"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm st-pink border-0" title="Hapus"
+                                data-bs-toggle="modal" data-bs-target="#modalHapus"
+                                data-action="/admin/produk/{{ $p->IdProduk }}">
+                            <i class="bi bi-trash"></i>
+                        </button>
                     </td>
                 </tr>
             @empty
@@ -123,4 +122,62 @@
         {{ $produk->links('pagination::bootstrap-5') }}
     </div>
 </div>
+
+{{-- Konfirmasi hapus (Ya / Tidak) --}}
+<div class="modal fade" id="modalHapus" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content" style="border-radius:16px">
+            <form method="POST" id="formHapus">
+                @csrf
+                @method('DELETE')
+                <div class="modal-body text-center p-4">
+                    <i class="bi bi-exclamation-circle text-danger" style="font-size:2.5rem"></i>
+                    <h6 class="mt-2 mb-4">Hapus produk ini?</h6>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-outline-brand px-4" data-bs-dismiss="modal">Tidak</button>
+                        <button type="submit" class="btn btn-brand px-4">Ya</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{{-- Perbarui ketersediaan --}}
+<div class="modal fade" id="modalStatus" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content" style="border-radius:16px">
+            <form method="POST" id="formStatus">
+                @csrf
+                @method('PATCH')
+                <div class="modal-body p-4">
+                    <h6 class="mb-1">Perbarui Ketersediaan</h6>
+                    <p class="small text-muted" id="namaProdukStatus"></p>
+                    <select name="status" id="pilihanStatus" class="form-select mb-3">
+                        <option value="Tersedia">Tersedia</option>
+                        <option value="Habis">Habis</option>
+                    </select>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-outline-brand px-3" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-brand px-3">Simpan</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
+
+@push('scripts')
+<script>
+    document.getElementById('modalHapus').addEventListener('show.bs.modal', function (e) {
+        document.getElementById('formHapus').action = e.relatedTarget.dataset.action;
+    });
+    document.getElementById('modalStatus').addEventListener('show.bs.modal', function (e) {
+        const tombol = e.relatedTarget.dataset;
+        document.getElementById('formStatus').action = tombol.action;
+        document.getElementById('namaProdukStatus').textContent = tombol.nama;
+        document.getElementById('pilihanStatus').value = tombol.status;
+    });
+</script>
+@endpush

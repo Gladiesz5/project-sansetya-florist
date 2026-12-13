@@ -64,7 +64,7 @@
                     @endif
 
                     <div class="nama-produk">{{ $item->nama_produk }}</div>
-                    <div class="deskripsi-produk">{{ \Illuminate\Support\Str::limit($item->deskripsi, 80) }}</div>
+                    <div class="deskripsi-produk">{{ $item->deskripsi }}</div>
                     <div class="harga-produk">Rp {{ number_format($item->harga, 0, ',', '.') }}</div>
 
                     <div class="mt-auto">
@@ -72,24 +72,17 @@
                             {{-- tampil_produk_tersedia() --}}
                             <span class="badge bg-success mb-2">Tersedia</span>
 
-                            @if (session()->has('id_pelanggan'))
-                                <form action="{{ url('/keranjang/tambah') }}" method="POST">
-                                    @csrf
-                                    <input type="hidden" name="IdProduk" value="{{ $item->id_produk }}">
-                                    <input type="hidden" name="Jumlah" value="1">
-                                    <button type="submit" class="btn btn-keranjang">
-                                        <i class="bi bi-cart-fill"></i> Tambah Keranjang
-                                    </button>
-                                </form>
-                            @else
-                                <a href="{{ url('/login-pelanggan') }}" class="btn btn-keranjang">
-                                    <i class="bi bi-cart-fill"></i> Tambah Keranjang
-                                </a>
-                            @endif
+                            <form action="{{ url('/keranjang/tambah') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="IdProduk" value="{{ $item->id_produk }}">
+                                <input type="hidden" name="Jumlah" value="1">
+                                <button type="submit" class="btn btn-keranjang">
+                                    <i class="bi bi-cart-fill"></i> Tambah ke Keranjang
+                                </button>
+                            </form>
                         @else
                             {{-- tampil_produk_habis() --}}
-                            <span class="badge bg-secondary mb-2">Tidak tersedia</span>
-                            <button class="btn btn-secondary w-100" disabled>Tidak tersedia</button>
+                            <span class="badge bg-secondary">Tidak tersedia</span>
                         @endif
                     </div>
 

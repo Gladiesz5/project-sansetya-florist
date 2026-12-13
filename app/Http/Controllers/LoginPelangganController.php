@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Keranjang;
 use App\Models\Pelanggan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -24,19 +25,24 @@ class LoginPelangganController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'nama' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:pelanggan,Email',
-            'no_whatsapp' => 'required|string|max:20',
-            'password' => 'required|string|min:8|confirmed',
+            'nama'        => ['required', 'max:50', 'regex:/^[A-Za-z ]+$/'],
+            'email'       => ['required', 'email', 'max:100', 'unique:pelanggan,Email'],
+            'no_whatsapp' => ['required', 'regex:/^(08|62)[0-9]{8,11}$/'],
+            'password'    => ['required', 'min:8', 'regex:/^(?=.*[A-Za-z])(?=.*[0-9]).+$/', 'confirmed'],
         ], [
-            'nama.required' => 'Nama wajib diisi.',
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'email.unique' => 'Email sudah terdaftar.',
-            'no_whatsapp.required' => 'Nomor WhatsApp wajib diisi.',
-            'password.required' => 'Password wajib diisi.',
-            'password.min' => 'Password minimal 8 karakter.',
-            'password.confirmed' => 'Konfirmasi password tidak sama.',
+            'nama.required'        => 'Nama wajib diisi',
+            'nama.max'             => 'Nama tidak valid',
+            'nama.regex'           => 'Nama tidak valid',
+            'email.required'       => 'Email wajib diisi',
+            'email.email'          => 'Email tidak valid',
+            'email.max'            => 'Email tidak valid',
+            'email.unique'         => 'Email sudah digunakan',
+            'no_whatsapp.required' => 'Nomor WhatsApp wajib diisi',
+            'no_whatsapp.regex'    => 'Nomor WhatsApp tidak valid',
+            'password.required'    => 'Password wajib diisi',
+            'password.min'         => 'Password tidak valid, minimal 8 karakter, mengandung huruf dan angka',
+            'password.regex'       => 'Password tidak valid, minimal 8 karakter, mengandung huruf dan angka',
+            'password.confirmed'   => 'Konfirmasi password tidak sama',
         ]);
 
         $pelanggan = new Pelanggan();
@@ -59,9 +65,9 @@ class LoginPelangganController extends Controller
             'email' => 'required|email',
             'password' => 'required',
         ], [
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'password.required' => 'Password wajib diisi.',
+            'email.required' => 'Email wajib diisi',
+            'email.email' => 'Email tidak valid',
+            'password.required' => 'Password wajib diisi',
         ]);
 
         $pelanggan = Pelanggan::where('Email', $request->email)->first();
@@ -72,7 +78,7 @@ class LoginPelangganController extends Controller
         )) {
             return back()
                 ->withInput($request->only('email'))
-                ->with('error', 'Email atau password salah.');
+                ->with('error', 'Email atau password salah');
         }
 
         $request->session()->regenerate();
@@ -80,6 +86,10 @@ class LoginPelangganController extends Controller
         session([
             'id_pelanggan' => $pelanggan->IdPelanggan
         ]);
+
+        // Keranjang yang dibuat sebelum login dihubungkan ke akun pelanggan
+        Keranjang::hubungkanKeAkun(session('token_keranjang'), $pelanggan->IdPelanggan);
+        session()->forget('token_keranjang');
 
         return redirect()->intended('/')
             ->with('sukses', 'Berhasil login. Selamat datang!');

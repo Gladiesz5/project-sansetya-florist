@@ -23,6 +23,8 @@
         .navbar-pink {
             background: #f8dfe9;
             padding: 15px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            z-index: 1030;
         }
 
         .navbar-brand {
@@ -103,7 +105,7 @@
 <body>
 
     <!-- HEADER -->
-    <nav class="navbar navbar-expand-md navbar-pink">
+    <nav class="navbar navbar-expand-md navbar-pink sticky-top">
         <div class="container">
 
             <a class="navbar-brand" href="/">

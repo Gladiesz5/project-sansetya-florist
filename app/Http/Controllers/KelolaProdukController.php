@@ -11,8 +11,7 @@ class KelolaProdukController extends Controller
     {
         return [
             'nama_produk' => 'required|max:100',
-            'deskripsi'   => 'required|max:200',
-            'status'      => 'nullable|in:Tersedia,Habis',
+            'deskripsi'   => 'required',
             'harga'       => 'required|integer|min:1',
             'gambar'      => ($wajibFoto ? 'required|' : 'nullable|') . 'mimes:jpg,jpeg,png|max:2048',
         ];
@@ -24,8 +23,6 @@ class KelolaProdukController extends Controller
             'nama_produk.required' => 'Nama produk wajib diisi',
             'nama_produk.max'      => 'Nama produk maksimal 100 karakter',
             'deskripsi.required'   => 'Deskripsi wajib diisi',
-            'deskripsi.max'        => 'Deskripsi maksimal 200 karakter',
-            'status.in'            => 'Status gagal disimpan',
             'harga.required'       => 'Harga wajib diisi',
             'harga.integer'        => 'Harga harus lebih dari 0',
             'harga.min'            => 'Harga harus lebih dari 0',
@@ -76,7 +73,7 @@ class KelolaProdukController extends Controller
             'Deskripsi'          => $request->deskripsi,
             'Harga'              => $request->harga,
             'Gambar'             => $this->simpanFoto($request->file('gambar')),
-            'StatusKetersediaan' => $request->status ?: 'Tersedia',
+            'StatusKetersediaan' => 'Tersedia',
         ]);
 
         return redirect('/admin/produk')->with('sukses', 'Produk berhasil ditambahkan');
@@ -98,10 +95,6 @@ class KelolaProdukController extends Controller
             'Deskripsi'  => $request->deskripsi,
             'Harga'      => $request->harga,
         ];
-
-        if ($request->filled('status')) {
-            $data['StatusKetersediaan'] = $request->status;
-        }
 
         if ($request->hasFile('gambar')) {
             $data['Gambar'] = $this->simpanFoto($request->file('gambar'));
