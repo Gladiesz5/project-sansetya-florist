@@ -221,7 +221,7 @@
 
         <h4 class="judul-section">Kategori</h4>
 
-        <a href="{{ route('katalog') }}"
+        <a href="{{ route('katalog.index') }}"
            class="lihat-semua">
             Lihat Semua →
         </a>
@@ -245,7 +245,7 @@
 
             <div class="col-4 col-md-2">
 
-                <a href="{{ route('katalog') }}"
+                <a href="{{ route('katalog.index') }}"
                    class="link-kategori">
 
                     <div class="card-kategori">
@@ -284,7 +284,7 @@
 
             <div class="col-6 col-md-4">
 
-                <a href="{{ route('katalog') }}"
+                <a href="{{ route('katalog.index') }}"
                    class="text-decoration-none text-dark">
 
                     <div class="card-best-seller">

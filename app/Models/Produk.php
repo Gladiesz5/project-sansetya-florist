@@ -16,6 +16,26 @@ class Produk extends Model
         return self::orderBy('IdProduk', 'desc')->get();
     }
 
+    // Daftar produk untuk halaman admin (pencarian nama + filter status + halaman)
+    public static function cariDanFilter($kataKunci, $status, $perHalaman = 6)
+    {
+        $query = self::orderBy('IdProduk', 'desc');
+
+        if ($kataKunci) {
+            $query->where('NamaProduk', 'like', '%' . $kataKunci . '%');
+        }
+        if (in_array($status, ['Tersedia', 'Habis'], true)) {
+            $query->where('StatusKetersediaan', $status);
+        }
+
+        return $query->paginate($perHalaman)->withQueryString();
+    }
+
+    public static function hitungPerStatus($status)
+    {
+        return self::where('StatusKetersediaan', $status)->count();
+    }
+
     public static function cariProduk($id)
     {
         return self::findOrFail($id);

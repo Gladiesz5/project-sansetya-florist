@@ -15,15 +15,11 @@ Route::get('/', function () {
     return view('welcome', compact('produk'));
 })->name('beranda');
 
-// Halaman Katalog
-Route::get('/katalog', function () {
-    $produk = \App\Models\Produk::ambilSemuaProduk();
-
-    return view('katalog', compact('produk'));
-})->name('katalog');
-
-// Katalog Produk
-Route::get('/katalog-produk', [KatalogProdukController::class, 'index']);
+// Katalog Produk (SSF-001) - pelanggan, tanpa login
+Route::get('/katalog', [KatalogProdukController::class, 'index'])->name('katalog.index');
+Route::get('/katalog/cek/{id_produk}', function ($id_produk) {
+    return response()->json(['tersedia' => app(KatalogProdukController::class)->cek_produk($id_produk)]);
+})->name('katalog.cek');
 
 // Login Admin
 Route::get('/admin/login', [LoginAdminController::class, 'index']);

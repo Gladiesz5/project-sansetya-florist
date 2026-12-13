@@ -28,7 +28,7 @@ class LoginAdminController extends Controller
         }
 
         $request->session()->regenerate();
-        session(['id_admin' => $admin->IdAdmin]);
+        session(['id_admin' => $admin->IdAdmin, 'username_admin' => $admin->Username]);
 
         return redirect('/admin/dashboard');
     }

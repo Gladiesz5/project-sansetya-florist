@@ -118,7 +118,7 @@
                     Beranda
                 </a>
 
-                <a href="{{ route('katalog') }}" class="nav-link">
+                <a href="{{ route('katalog.index') }}" class="nav-link">
                     Katalog
                 </a>
 
@@ -208,7 +208,7 @@
                     </p>
 
                     <p class="mb-2">
-                        <a href="{{ route('katalog') }}">Katalog</a>
+                        <a href="{{ route('katalog.index') }}">Katalog</a>
                     </p>
 
                 </div>

@@ -201,7 +201,7 @@
 
         <p>Yuk, pilih bunga favoritmu!</p>
 
-        <a href="{{ route('katalog') }}"
+        <a href="{{ route('katalog.index') }}"
            class="btn btn-pink">
             Lihat Katalog
         </a>
