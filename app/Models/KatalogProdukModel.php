@@ -21,6 +21,7 @@ class KatalogProdukModel extends Model
         return self::select(
             'IdProduk as id_produk',
             'NamaProduk as nama_produk',
+            'Kategori as kategori',
             'Deskripsi as deskripsi',
             'Harga as harga',
             'Gambar as gambar',

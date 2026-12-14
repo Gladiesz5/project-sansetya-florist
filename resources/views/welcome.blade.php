@@ -2,48 +2,50 @@
 
 @section('judul', 'Beranda')
 
-@section('isi')
+@push('styles')
 
 <style>
-    body {
-        background: #ffffff;
-        main.container {
-    max-width: 1100px;
+
+    .container-beranda {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding-left: 20px;
+        padding-right: 20px;
     }
-}
 
     /* BANNER BERANDA */
-    .banner-beranda {
-    background: #f8dfe9;
-    border-radius: 25px;
-    padding: 35px;
-    margin-bottom: 30px;
-    position: relative;
-    overflow: hidden;
-}
 
-    .banner-beranda h2 {
-        font-size: 30px;
-        font-weight: 600;
-        line-height: 1.5;
+    .banner-beranda {
+        background: #f8dfe9;
+        border-radius: 0 0 50% 50% / 0 0 15% 15%;
+        padding: 35px 0 110px;
+        position: relative;
+    }
+
+    .banner-beranda h1 {
+        font-size: clamp(28px, 3.5vw, 43px);
+        font-weight: 700;
+        line-height: 1.3;
+        color: #38252d;
+        margin-bottom: 20px;
     }
 
     .banner-beranda p {
-        font-size: 16px;
-        margin-bottom: 0;
+        font-size: 15px;
+        line-height: 1.9;
+        margin-bottom: 25px;
+        color: #624b55;
     }
 
     .banner-foto {
-    width: 100%;
-    height: 290px;
-    object-fit: contain;
-    object-position: center bottom;
-    display: block;
-    margin-bottom: -35px;
-}
+        width: 100%;
+        height: 350px;
+        object-fit: contain;
+        display: block;
+    }
 
     .banner-placeholder {
-        height: 260px;
+        height: 350px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -51,35 +53,56 @@
         font-size: 120px;
     }
 
-    /* KATEGORI */
-    .judul-section {
-        font-size: 22px;
-        font-weight: 600;
-        margin-bottom: 15px;
-    }
-
-    .lihat-semua {
-        color: #4b303b;
+    .btn-lihat-produk {
+        display: inline-block;
+        background: #b03a5b;
+        color: white;
+        padding: 13px 27px;
+        border-radius: 30px;
         font-size: 14px;
+        font-weight: 600;
         text-decoration: none;
+        transition: 0.2s;
     }
 
-   .card-kategori {
-    background: #f8dfe9;
-    border-radius: 22px;
-    padding: 20px 5px;
-    text-align: center;
-    height: 100%;
-    transition: 0.2s;
-}
+    .btn-lihat-produk:hover {
+        background: #922e4a;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    /* CARD KATEGORI MENGAMBANG */
+
+    .section-kategori {
+        position: relative;
+        margin-top: -65px;
+        z-index: 2;
+        margin-bottom: 65px;
+    }
+
+    .card-kategori {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 24px 8px;
+        min-height: 125px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(75,48,59,0.09);
+        transition: 0.25s;
+    }
 
     .card-kategori:hover {
-        transform: translateY(-4px);
-        background: #f2cedd;
+        transform: translateY(-6px);
+        background: #fff5f7;
+        box-shadow: 0 12px 28px rgba(75,48,59,0.15);
     }
 
     .ikon-kategori {
-        font-size: 45px;
+        font-size: 34px;
         color: #b03a5b;
         margin-bottom: 8px;
     }
@@ -87,31 +110,101 @@
     .nama-kategori {
         font-size: 13px;
         font-weight: 600;
-    }
-
-    .link-kategori {
-        text-decoration: none;
         color: #4b303b;
     }
 
-    /* BEST SELLER */
-    .card-best-seller {
-        background: #fff5f7;;
-        border-radius: 22px;
-        overflow: hidden;
+    .link-kategori {
+        display: block;
         height: 100%;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        text-decoration: none;
+    }
+
+    /* TENTANG KAMI */
+
+    .section-tentang {
+        margin-bottom: 65px;
+    }
+
+    .foto-tentang {
+    width: 100%;
+    max-width: 340px;
+    height: 350px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+    .placeholder-tentang {
+        width: 100%;
+        max-width: 340px;
+        aspect-ratio: 1 / 1;
+        background: #f8dfe9;
+        color: #b88a9c;
+        font-size: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .judul-kecil {
+        font-size: 12px;
+        font-weight: 600;
+        color: #b03a5b;
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+    }
+
+    .section-tentang h2 {
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .section-tentang p {
+        font-size: 14px;
+        line-height: 1.9;
+        color: #6d5962;
+    }
+
+    /* BEST SELLER */
+
+    .section-best-seller {
+        margin-bottom: 65px;
+    }
+
+    .judul-section {
+        font-size: 25px;
+        font-weight: 600;
+        margin-bottom: 0;
+    }
+
+    .lihat-semua {
+        color: #b03a5b;
+        font-size: 13px;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .lihat-semua:hover {
+        color: #922e4a;
+    }
+
+    .card-best-seller {
+        height: 100%;
+        background: white;
     }
 
     .foto-best-seller {
         width: 100%;
-        height: 260px;
+        height: 240px;
         object-fit: cover;
+        border-radius: 12px;
     }
 
     .placeholder-best-seller {
+        height: 240px;
         background: #f8dfe9;
-        height: 260px;
+        border-radius: 12px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -120,92 +213,180 @@
     }
 
     .placeholder-best-seller i {
-        font-size: 65px;
+        font-size: 55px;
     }
 
     .info-best-seller {
-        padding: 15px;
-    }
-
-    .harga-best-seller {
-        font-size: 17px;
-        font-weight: 700;
-        margin-bottom: 8px;
+        padding: 12px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
     }
 
     .nama-best-seller {
-        display: inline-block;
-        background: #b03a5b;
-        color: white;
-        padding: 5px 10px;
-        border-radius: 6px;
-        font-size: 12px;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 5px;
     }
 
-    @media (max-width: 576px) {
-        .banner-beranda {
-            padding: 20px;
-        }
+    .harga-best-seller {
+        font-size: 14px;
+        font-weight: 600;
+        color: #b03a5b;
+    }
 
-        .banner-beranda h2 {
-            font-size: 22px;
+    .btn-pesan {
+        border: 1px solid #dfbecb;
+        border-radius: 25px;
+        padding: 8px 17px;
+        background: white;
+        color: #4b303b;
+        font-size: 12px;
+        transition: 0.2s;
+    }
+
+    .btn-pesan:hover {
+        background: #b03a5b;
+        color: white;
+        border-color: #b03a5b;
+    }
+
+    /* RESPONSIVE HP */
+
+    @media (max-width: 767px) {
+
+        .banner-beranda {
+            padding: 15px 0 85px;
+            border-radius: 0 0 50% 50% / 0 0 6% 6%;
+            text-align: center;
         }
 
         .banner-foto,
-.banner-placeholder {
-    height: 180px;
-}
+        .banner-placeholder {
+            height: 230px;
+        }
 
-.banner-foto {
-    margin-top: 20px;
-    margin-bottom: -20px;
-}
+        .banner-beranda h1 {
+            font-size: 28px;
+        }
 
-        .foto-best-seller,
-        .placeholder-best-seller {
-            height: 160px;
+        .banner-beranda p {
+            font-size: 13px;
+        }
+
+        .section-kategori {
+            margin-top: -45px;
+            margin-bottom: 45px;
+        }
+
+        .card-kategori {
+            padding: 15px 5px;
+            min-height: 105px;
+            border-radius: 15px;
         }
 
         .ikon-kategori {
-            font-size: 35px;
+            font-size: 28px;
+        }
+
+        .nama-kategori {
+            font-size: 11px;
+        }
+
+        .section-tentang {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .foto-tentang,
+        .placeholder-tentang {
+            max-width: 240px;
+        }
+
+        .section-tentang h2 {
+            font-size: 25px;
+        }
+
+        .foto-best-seller,
+        .placeholder-best-seller {
+            height: 175px;
+        }
+
+        .info-best-seller {
+            flex-wrap: wrap;
+        }
+
+        .nama-best-seller {
+            font-size: 12px;
+        }
+
+        .harga-best-seller {
+            font-size: 13px;
+        }
+
+        .judul-section {
+            font-size: 22px;
         }
     }
+
 </style>
 
+@endpush
+
+@section('isi')
+
 <!-- BANNER SELAMAT DATANG -->
+
 <section class="banner-beranda">
 
-    <div class="row align-items-center">
+    <div class="container-beranda">
 
-        <div class="col-md-7">
+        <div class="row align-items-center g-4">
 
-            <h2>
-                Hai, Selamat Datang di <br>
-                Sansetya Florist!
-            </h2>
+            <!-- FOTO BANNER -->
 
-            <p>
-                Temukan rangkaian bunga terbaik
-                untuk setiap momen spesialmu ♡
-            </p>
+            <div class="col-md-6">
 
-        </div>
+                @if(file_exists(public_path('images/banner.png')))
 
-        <div class="col-md-5">
+                    <img src="{{ asset('images/banner.png') }}"
+                         alt="Banner Sansetya Florist"
+                         class="banner-foto">
 
-            @if(file_exists(public_path('images/banner.png')))
+                @else
 
-                <img src="{{ asset('images/banner.png') }}"
-                alt="Banner Sansetya Florist"
-                class="banner-foto">
+                    <div class="banner-placeholder">
+                        <i class="bi bi-flower1"></i>
+                    </div>
 
-            @else
+                @endif
 
-                <div class="banner-placeholder">
-                    <i class="bi bi-flower1"></i>
-                </div>
+            </div>
 
-            @endif
+            <!-- TULISAN BANNER -->
+
+            <div class="col-md-6">
+
+                <h1>
+                    Selamat Datang di
+                    Sansetya Florist
+                </h1>
+
+                <p>
+                    Rangkaian bunga untuk setiap momen:
+                    buket, bloom box, vas bunga, dan bunga hias mobil.
+                    Temukan bunga istimewa untuk orang tersayang.
+                </p>
+
+                <a href="{{ route('katalog.index') }}"
+                   class="btn-lihat-produk">
+
+                    Lihat Semua Produk
+
+                </a>
+
+            </div>
 
         </div>
 
@@ -214,57 +395,137 @@
 </section>
 
 
-<!-- KATEGORI -->
-<section class="mb-5">
+<!-- CARD KATEGORI -->
 
-    <div class="d-flex justify-content-between align-items-center">
+<section class="section-kategori">
 
-        <h4 class="judul-section">Kategori</h4>
+    <div class="container-beranda">
 
-        <a href="{{ route('katalog.index') }}"
-           class="lihat-semua">
-            Lihat Semua →
-        </a>
+        @php
+
+            $kategori = [
+                ['nama' => 'Buket', 'ikon' => 'bi-flower1'],
+                ['nama' => 'Bunga Hias Mobil', 'ikon' => 'bi-car-front'],
+                ['nama' => 'Bloom Box', 'ikon' => 'bi-gift'],
+                ['nama' => 'Artificial', 'ikon' => 'bi-flower2'],
+                ['nama' => 'Vas Bunga', 'ikon' => 'bi-flower3'],
+                ['nama' => 'Custom', 'ikon' => 'bi-heart']
+            ];
+
+        @endphp
+
+        <div class="row g-3">
+
+            @foreach($kategori as $itemKategori)
+
+                <div class="col-4 col-md-2">
+
+                    <a href="{{ route('katalog.index', ['kategori' => $itemKategori['nama']]) }}"
+                       class="link-kategori">
+
+                        <div class="card-kategori">
+
+                            <div class="ikon-kategori">
+
+                                <i class="bi {{ $itemKategori['ikon'] }}"></i>
+
+                            </div>
+
+                            <div class="nama-kategori">
+
+                                {{ $itemKategori['nama'] }}
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            @endforeach
+
+        </div>
 
     </div>
 
-    @php
-        $kategori = [
-            ['nama' => 'Buket', 'ikon' => 'bi-flower1'],
-            ['nama' => 'Bunga Hias Mobil', 'ikon' => 'bi-car-front'],
-            ['nama' => 'Bloom Box', 'ikon' => 'bi-gift'],
-            ['nama' => 'Artificial', 'ikon' => 'bi-flower2'],
-            ['nama' => 'Vas Bunga', 'ikon' => 'bi-flower3'],
-            ['nama' => 'Custom', 'ikon' => 'bi-heart']
-        ];
-    @endphp
+</section>
 
-    <div class="row g-3">
 
-        @foreach($kategori as $itemKategori)
+<!-- TENTANG KAMI -->
 
-            <div class="col-4 col-md-2">
+<section class="section-tentang">
 
-                <a href="{{ route('katalog.index') }}"
-                   class="link-kategori">
+    <div class="container-beranda">
 
-                    <div class="card-kategori">
+        <!-- Bentuk hati untuk foto -->
 
-                        <div class="ikon-kategori">
-                            <i class="bi {{ $itemKategori['ikon'] }}"></i>
-                        </div>
+        <svg width="0" height="0"
+             style="position: absolute;"
+             aria-hidden="true">
 
-                        <div class="nama-kategori">
-                            {{ $itemKategori['nama'] }}
-                        </div>
+            <defs>
+
+                <clipPath id="bentukHati"
+                          clipPathUnits="objectBoundingBox">
+
+                    <path d="M 0.5,0.95
+                             C 0.4,0.86 0.02,0.6 0.02,0.32
+                             C 0.02,0.03 0.35,-0.04 0.5,0.23
+                             C 0.65,-0.04 0.98,0.03 0.98,0.32
+                             C 0.98,0.6 0.6,0.86 0.5,0.95 Z"/>
+
+                </clipPath>
+
+            </defs>
+
+        </svg>
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-md-6">
+
+                @if(file_exists(public_path('images/tentang-kami.png')))
+
+    <img src="{{ asset('images/tentang-kami.png') }}"
+         alt="Tentang Sansetya Florist"
+         class="foto-tentang">
+                @else
+
+                    <div class="placeholder-tentang">
+
+                        <i class="bi bi-flower1"></i>
 
                     </div>
 
-                </a>
+                @endif
 
             </div>
 
-        @endforeach
+            <div class="col-md-6">
+
+                <div class="judul-kecil">
+                    SANSETYA FLORIST
+                </div>
+
+                <h2>About Us</h2>
+
+                <p>
+                    Sansetya Florist menyediakan rangkaian bunga
+                    segar dan artificial untuk berbagai momen
+                    istimewa.
+                </p>
+
+                <p>
+                    Kamu bisa memilih rangkaian bunga dari katalog
+                    atau memesan rangkaian sesuai keinginan untuk
+                    memberikan kesan yang lebih personal kepada
+                    orang tersayang.
+                </p>
+
+            </div>
+
+        </div>
 
     </div>
 
@@ -272,20 +533,34 @@
 
 
 <!-- BEST SELLER -->
-<section class="mb-4">
 
-    <h4 class="judul-section">
-        Best Seller
-    </h4>
+<section class="section-best-seller">
 
-    <div class="row g-3">
+    <div class="container-beranda">
 
-        @forelse($produk->where('StatusKetersediaan', 'Tersedia')->take(6) as $item)
+        <div class="d-flex justify-content-between
+                    align-items-center mb-4">
 
-            <div class="col-6 col-md-4">
+            <h2 class="judul-section">
 
-                <a href="{{ route('katalog.index') }}"
-                   class="text-decoration-none text-dark">
+                Best Seller
+
+            </h2>
+
+            <a href="{{ route('katalog.index') }}"
+               class="lihat-semua">
+
+                Lihat Semua →
+
+            </a>
+
+        </div>
+
+        <div class="row g-4">
+
+            @forelse($produk->where('StatusKetersediaan', 'Tersedia')->take(3) as $item)
+
+                <div class="col-6 col-md-4">
 
                     <div class="card-best-seller">
 
@@ -309,33 +584,62 @@
 
                         <div class="info-best-seller">
 
-                            <div class="harga-best-seller">
+                            <div>
 
-                                Rp {{ number_format($item->Harga, 0, ',', '.') }}
+                                <div class="nama-best-seller">
+
+                                    {{ $item->NamaProduk }}
+
+                                </div>
+
+                                <div class="harga-best-seller">
+
+                                    Rp {{ number_format($item->Harga, 0, ',', '.') }}
+
+                                </div>
 
                             </div>
 
-                            <span class="nama-best-seller">
+                            <form action="{{ url('/keranjang/tambah') }}"
+                                  method="POST"
+                                  class="m-0">
 
-                                {{ $item->NamaProduk }}
+                                @csrf
 
-                            </span>
+                                <input type="hidden"
+                                       name="IdProduk"
+                                       value="{{ $item->IdProduk }}">
+
+                                <input type="hidden"
+                                       name="Jumlah"
+                                       value="1">
+
+                                <button type="submit"
+                                        class="btn-pesan">
+
+                                    Pesan
+
+                                </button>
+
+                            </form>
 
                         </div>
 
                     </div>
 
-                </a>
+                </div>
 
-            </div>
+            @empty
 
-        @empty
+                <div class="col-12 text-center py-4">
 
-            <div class="col-12 text-center py-4">
-                Belum ada produk tersedia.
-            </div>
+                    Belum ada produk tersedia.
 
-        @endforelse
+                </div>
+
+            @endforelse
+
+        </div>
 
     </div>
 

@@ -11,6 +11,7 @@ class KelolaProdukController extends Controller
     {
         return [
             'nama_produk' => 'required|max:100',
+            'kategori' => 'required|in:Buket,Bunga Hias Mobil,Bloom Box,Artificial,Vas Bunga,Custom',
             'deskripsi'   => 'required',
             'harga'       => 'required|integer|min:1',
             'gambar'      => ($wajibFoto ? 'required|' : 'nullable|') . 'mimes:jpg,jpeg,png|max:2048',
@@ -21,6 +22,8 @@ class KelolaProdukController extends Controller
     {
         return [
             'nama_produk.required' => 'Nama produk wajib diisi',
+            'kategori.required' => 'Kategori wajib dipilih',
+            'kategori.in' => 'Kategori tidak valid',
             'nama_produk.max'      => 'Nama produk maksimal 100 karakter',
             'deskripsi.required'   => 'Deskripsi wajib diisi',
             'harga.required'       => 'Harga wajib diisi',
@@ -70,6 +73,7 @@ class KelolaProdukController extends Controller
 
         Produk::tambahProduk([
             'NamaProduk'         => $request->nama_produk,
+            'Kategori'           => $request->kategori,
             'Deskripsi'          => $request->deskripsi,
             'Harga'              => $request->harga,
             'Gambar'             => $this->simpanFoto($request->file('gambar')),
@@ -92,6 +96,7 @@ class KelolaProdukController extends Controller
 
         $data = [
             'NamaProduk' => $request->nama_produk,
+            'Kategori'   => $request->kategori,
             'Deskripsi'  => $request->deskripsi,
             'Harga'      => $request->harga,
         ];

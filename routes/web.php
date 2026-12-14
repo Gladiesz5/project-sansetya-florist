@@ -57,13 +57,9 @@ Route::post('/register-pelanggan', [LoginPelangganController::class, 'register']
 Route::post('/logout-pelanggan', [LoginPelangganController::class, 'logout'])
     ->middleware('cek.pelanggan');
 
-// Keranjang Pelanggan
-Route::middleware('cek.pelanggan')->group(function () {
-
-    Route::get('/keranjang', [KeranjangController::class, 'index']);
-    Route::post('/keranjang/tambah', [KeranjangController::class, 'tambah']);
-    Route::post('/keranjang/update/{id}', [KeranjangController::class, 'update']);
-    Route::post('/keranjang/hapus/{id}', [KeranjangController::class, 'hapus']);
-    Route::post('/keranjang/hapus-semua', [KeranjangController::class, 'hapusSemua']);
-
-});
+// Keranjang Pelanggan (Bisa Diakses Tanpa Login)
+Route::get('/keranjang', [KeranjangController::class, 'index']);
+Route::post('/keranjang/tambah', [KeranjangController::class, 'tambah']);
+Route::post('/keranjang/update/{id}', [KeranjangController::class, 'update']);
+Route::post('/keranjang/hapus/{id}', [KeranjangController::class, 'hapus']);
+Route::post('/keranjang/hapus-semua', [KeranjangController::class, 'hapusSemua']);

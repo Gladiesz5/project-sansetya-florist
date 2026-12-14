@@ -7,6 +7,27 @@
                    placeholder="Contoh: Buket Mawar Merah"
                    value="{{ old('nama_produk', $produk->NamaProduk ?? '') }}">
         </div>
+
+        <div class="mb-3">
+    <label class="form-label">Kategori *</label>
+
+    <select name="kategori" class="form-select" required>
+        <option value="">Pilih kategori produk</option>
+
+        @foreach (['Buket', 'Bunga Hias Mobil', 'Bloom Box', 'Artificial', 'Vas Bunga', 'Custom'] as $kategori)
+            <option value="{{ $kategori }}"
+                @selected(old('kategori', $produk->Kategori ?? '') === $kategori)>
+                {{ $kategori }}
+            </option>
+        @endforeach
+
+    </select>
+
+    @error('kategori')
+        <small class="text-danger">{{ $message }}</small>
+    @enderror
+    </div>
+
         <div class="mb-3">
             <label class="form-label">Harga *</label>
             <div class="input-group">

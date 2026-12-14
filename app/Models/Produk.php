@@ -9,7 +9,14 @@ class Produk extends Model
     protected $table = 'produk';
     protected $primaryKey = 'IdProduk';
     public $timestamps = false;
-    protected $fillable = ['NamaProduk', 'Deskripsi', 'Harga', 'Gambar', 'StatusKetersediaan'];
+    protected $fillable = [
+    'NamaProduk',
+    'Kategori',
+    'Deskripsi',
+    'Harga',
+    'Gambar',
+    'StatusKetersediaan'
+];
 
     public static function ambilSemuaProduk()
     {

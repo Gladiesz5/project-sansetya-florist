@@ -19,6 +19,22 @@
     .harga-produk { color: #b03a5b; font-weight: 600; margin-bottom: 10px; }
     .btn-keranjang { background: #f8dfe9; color: #4b303b; border: none; border-radius: 8px; font-weight: 600; padding: 9px; width: 100%; }
     .btn-keranjang:hover { background: #b03a5b; color: white; }
+    .btn-kategori {
+    background: #f8dfe9;
+    color: #4b303b;
+    border: none;
+    border-radius: 25px;
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.btn-kategori:hover,
+.btn-kategori.active {
+    background: #b03a5b;
+    color: white;
+}
     @media (max-width: 576px) {
         .foto-produk, .placeholder-foto { height: 150px; }
         .nama-produk { font-size: 14px; }
@@ -41,6 +57,23 @@
             <input type="text" id="cariProduk" class="form-control search-katalog" placeholder="Cari produk...">
         </div>
 
+
+        <div class="d-flex flex-wrap gap-2 mb-4">
+
+    <button type="button" class="btn-kategori active"
+            data-kategori="Semua">
+        Semua
+    </button>
+
+    @foreach (['Buket', 'Bunga Hias Mobil', 'Bloom Box', 'Artificial', 'Vas Bunga', 'Custom'] as $kategori)
+        <button type="button" class="btn-kategori"
+                data-kategori="{{ $kategori }}">
+            {{ $kategori }}
+        </button>
+    @endforeach
+
+</div>
+
         <div class="row g-3" id="daftarProduk">
         @foreach ($produk as $item)
 
@@ -51,6 +84,7 @@
 
             <div class="col-6 col-md-4 produk-item"
                  data-nama="{{ strtolower($item->nama_produk) }}"
+                 data-kategori="{{ $item->kategori }}"
                  data-cek="{{ route('katalog.cek', $item->id_produk) }}">
                 <div class="card-produk d-flex flex-column">
 
@@ -103,17 +137,55 @@
 
 <script>
     const kolomCari = document.getElementById('cariProduk');
-    if (kolomCari) {
-        kolomCari.addEventListener('input', function () {
-            const kata = this.value.toLowerCase().trim();
-            let tampil = 0;
-            document.querySelectorAll('.produk-item').forEach(function (item) {
-                const cocok = item.dataset.nama.includes(kata);
-                item.classList.toggle('d-none', !cocok);
-                if (cocok) tampil++;
-            });
-            document.getElementById('produkKosong').classList.toggle('d-none', tampil > 0);
+    const tombolKategori = document.querySelectorAll('.btn-kategori');
+    const daftarProduk = document.querySelectorAll('.produk-item');
+
+    let kategoriAktif = 'Semua';
+
+    function filterProduk() {
+        const kata = kolomCari.value.toLowerCase().trim();
+        let tampil = 0;
+
+        daftarProduk.forEach(function (item) {
+
+            const cocokNama = item.dataset.nama.includes(kata);
+
+            const cocokKategori =
+                kategoriAktif === 'Semua' ||
+                item.dataset.kategori === kategoriAktif;
+
+            const cocok = cocokNama && cocokKategori;
+
+            item.classList.toggle('d-none', !cocok);
+
+            if (cocok) tampil++;
         });
+
+        document.getElementById('produkKosong')
+            .classList.toggle('d-none', tampil > 0);
+    }
+
+    if (kolomCari) {
+
+        kolomCari.addEventListener('input', filterProduk);
+
+        tombolKategori.forEach(function (tombol) {
+
+            tombol.addEventListener('click', function () {
+
+                tombolKategori.forEach(function (btn) {
+                    btn.classList.remove('active');
+                });
+
+                this.classList.add('active');
+
+                kategoriAktif = this.dataset.kategori;
+
+                filterProduk();
+            });
+
+        });
+
     }
 </script>
 

@@ -10,6 +10,8 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         body {
             background: #ffffff;
@@ -19,12 +21,26 @@
             flex-direction: column;
         }
 
+        /* KHUSUS BERANDA */
+        .halaman-beranda {
+            font-family: 'Poppins', sans-serif;
+        }
+
         /* HEADER */
         .navbar-pink {
             background: #f8dfe9;
             padding: 15px 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
             z-index: 1030;
+        }
+
+        .halaman-beranda .navbar-pink {
+            background: #f8dfe9;
+            box-shadow: none;
+        }
+
+        .halaman-beranda .navbar-pink .container {
+            max-width: 1100px;
         }
 
         .navbar-brand {
@@ -35,6 +51,7 @@
         .navbar-pink .nav-link {
             color: #4b303b;
             font-weight: 500;
+            font-size: 14px;
         }
 
         .navbar-pink .nav-link:hover {
@@ -47,9 +64,18 @@
             text-decoration: none;
         }
 
+        .nav-icon:hover {
+            color: #b03a5b;
+        }
+
         /* KONTEN */
         main {
             flex: 1;
+        }
+
+        .main-beranda {
+            width: 100%;
+            padding: 0;
         }
 
         .btn-pink {
@@ -72,6 +98,10 @@
             background: #f8dfe9;
             padding: 35px 0 15px;
             color: #4b303b;
+        }
+
+        .halaman-beranda .footer-pink {
+            background: #faf1f4;
         }
 
         .footer-pink h6 {
@@ -99,87 +129,179 @@
             padding-top: 15px;
             margin-top: 25px;
         }
+
+        @media (max-width: 767px) {
+            .navbar-pink {
+                padding: 8px 0;
+            }
+
+            .navbar-pink .nav-link {
+                padding: 8px 0;
+            }
+
+            .nav-icon {
+                font-size: 21px;
+            }
+
+            .nama-brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #b03a5b;
+    letter-spacing: -0.5px;
+}
+
+@media (max-width: 576px) {
+    .nama-brand {
+        font-size: 16px;
+    }
+}
+        }
     </style>
+
+    @stack('styles')
 </head>
 
-<body>
+<body class="{{ request()->routeIs('beranda') ? 'halaman-beranda' : '' }}">
 
     <!-- HEADER -->
     <nav class="navbar navbar-expand-md navbar-pink sticky-top">
+
         <div class="container">
 
-            <a class="navbar-brand" href="/">
-                <img src="{{ asset('images/logo/logo.png') }}"
-                alt="Sansetya Florist"
-                style="height: 65px; width: auto;">
-            </a>
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+    <img src="{{ asset('images/logo/logo.png') }}"
+         alt="Sansetya Florist"
+         style="height: 65px; width: auto;">
 
-            <div class="d-flex align-items-center gap-3">
+    <span class="nama-brand">Sansetya Florist</span>
+</a>
 
-                <a href="/" class="nav-link">
-                    Beranda
-                </a>
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPelanggan"
+                    aria-controls="menuPelanggan"
+                    aria-expanded="false"
+                    aria-label="Buka menu navigasi">
 
-                <a href="{{ route('katalog.index') }}" class="nav-link">
-                    Katalog
-                </a>
+                <span class="navbar-toggler-icon"></span>
 
-                <span class="text-secondary">|</span>
+            </button>
 
-                @if(session()->has('id_pelanggan'))
+            <div class="collapse navbar-collapse" id="menuPelanggan">
 
-                    <form action="{{ url('/logout-pelanggan') }}"
-                          method="POST" class="m-0">
+                <div class="d-flex flex-column flex-md-row
+                            align-items-start align-items-md-center
+                            gap-3 ms-auto py-2 py-md-0">
 
-                        @csrf
-
-                        <button type="submit"
-                                class="btn p-0 nav-icon"
-                                title="Logout">
-
-                            <i class="bi bi-person-fill"></i>
-
-                        </button>
-
-                    </form>
-
-                @else
-
-                    <a href="{{ url('/login-pelanggan') }}"
-                       class="nav-icon"
-                       title="Login">
-
-                        <i class="bi bi-person-fill"></i>
-
+                    <a href="/" class="nav-link">
+                        Beranda
                     </a>
 
-                @endif
+                    <a href="{{ route('katalog.index') }}"
+                       class="nav-link">
+                        Katalog
+                    </a>
 
-                <a href="{{ url('/keranjang') }}"
-                   class="nav-icon"
-                   title="Keranjang">
+                    @if (\Illuminate\Support\Facades\Route::has('custom-order.index'))
 
-                    <i class="bi bi-cart-fill"></i>
+                        <a href="{{ route('custom-order.index') }}"
+                           class="nav-link">
+                            Custom Order
+                        </a>
 
-                </a>
+                    @else
+
+                        <a href="#"
+                           class="nav-link"
+                           onclick="event.preventDefault(); alert('Fitur Custom Order segera hadir.');">
+                            Custom Order
+                        </a>
+
+                    @endif
+
+                    <span class="text-secondary d-none d-md-inline">
+                        |
+                    </span>
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        @if(session()->has('id_pelanggan'))
+
+                            <form action="{{ url('/logout-pelanggan') }}"
+                                  method="POST"
+                                  class="m-0">
+
+                                @csrf
+
+                                <button type="submit"
+                                        class="btn p-0 nav-icon"
+                                        title="Logout"
+                                        aria-label="Logout">
+
+                                    <i class="bi bi-person-fill"></i>
+
+                                </button>
+
+                            </form>
+
+                        @else
+
+                            <a href="{{ url('/login-pelanggan') }}"
+                               class="nav-icon"
+                               title="Login"
+                               aria-label="Login">
+
+                                <i class="bi bi-person-fill"></i>
+
+                            </a>
+
+                        @endif
+
+                        <a href="{{ url('/keranjang') }}"
+                           class="nav-icon"
+                           title="Keranjang"
+                           aria-label="Keranjang">
+
+                            <i class="bi bi-cart-fill"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
+
         </div>
+
     </nav>
 
     <!-- KONTEN HALAMAN -->
-    <main class="container py-4">
+    <main class="{{ request()->routeIs('beranda') ? 'main-beranda' : 'container py-4' }}">
 
-        @if(session('sukses'))
-            <div class="alert alert-success">
-                {{ session('sukses') }}
-            </div>
-        @endif
+        @if(session('sukses') || session('error'))
 
-        @if(session('error'))
-            <div class="alert alert-danger">
-                {{ session('error') }}
+            <div class="{{ request()->routeIs('beranda') ? 'container pt-3' : '' }}">
+
+                @if(session('sukses'))
+
+                    <div class="alert alert-success">
+                        {{ session('sukses') }}
+                    </div>
+
+                @endif
+
+                @if(session('error'))
+
+                    <div class="alert alert-danger">
+                        {{ session('error') }}
+                    </div>
+
+                @endif
+
             </div>
+
         @endif
 
         @yield('isi')
@@ -193,14 +315,19 @@
 
             <div class="row g-4">
 
-                <div class="col-12 col-md-3">
+               <div class="col-12 col-md-3">
 
-    <img src="{{ asset('images/logo/logo.png') }}"
-         alt="Sansetya Florist"
-         style="height: 85px; width: auto;">
+    <div class="d-flex align-items-center gap-2">
+
+        <img src="{{ asset('images/logo/logo.png') }}"
+             alt="Sansetya Florist"
+             style="height: 65px; width: auto;">
+
+        <span class="nama-brand">Sansetya Florist</span>
+
+    </div>
 
 </div>
-
                 <div class="col-6 col-md-3">
 
                     <h6>Menu</h6>
@@ -210,7 +337,9 @@
                     </p>
 
                     <p class="mb-2">
-                        <a href="{{ route('katalog.index') }}">Katalog</a>
+                        <a href="{{ route('katalog.index') }}">
+                            Katalog
+                        </a>
                     </p>
 
                 </div>
@@ -248,8 +377,10 @@
             </div>
 
             <div class="footer-copyright">
+
                 &copy; {{ date('Y') }} Sansetya Florist.
                 All Rights Reserved.
+
             </div>
 
         </div>
@@ -257,6 +388,8 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @stack('scripts')
 
 </body>
 </html>
