@@ -10,6 +10,7 @@ use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\KelolaPesananController;
 use App\Http\Controllers\LaporanPenjualanController;
 use App\Http\Controllers\RiwayatPesananController;
+use App\Http\Controllers\CustomOrderController;
 
 // Halaman Beranda
 Route::get('/', function () {
@@ -86,6 +87,12 @@ Route::middleware('cek.pelanggan')->group(function () {
     Route::get('/riwayat-pesanan', [RiwayatPesananController::class, 'index'])->name('riwayat.index');
     Route::get('/riwayat-pesanan/{id}', [RiwayatPesananController::class, 'detail'])
         ->whereNumber('id')->name('riwayat.detail');
+});
+
+// Custom Order (SSF-004) - wajib login pelanggan, lalu kembali ke formulir
+Route::middleware('cek.pelanggan')->group(function () {
+    Route::get('/custom-order', [CustomOrderController::class, 'index'])->name('custom-order.index');
+    Route::post('/custom-order', [CustomOrderController::class, 'kirim'])->name('custom-order.kirim');
 });
 
 // Keranjang Pelanggan (Bisa Diakses Tanpa Login)

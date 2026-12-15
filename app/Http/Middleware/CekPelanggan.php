@@ -11,6 +11,11 @@ class CekPelanggan
     public function handle(Request $request, Closure $next): Response
     {
         if (!session()->has('id_pelanggan')) {
+            // Setelah login, pelanggan dikembalikan ke halaman yang tadi dibuka
+            if ($request->isMethod('GET')) {
+                session(['url.intended' => $request->fullUrl()]);
+            }
+
             return redirect('/login-pelanggan')
                 ->with('error', 'Silakan login terlebih dahulu.');
         }

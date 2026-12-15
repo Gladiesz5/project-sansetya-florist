@@ -4,8 +4,10 @@
 
 @push('styles')
 <style>
-    .judul-halaman { font-size: 26px; font-weight: 600; color: #4b303b; }
-    .deskripsi-halaman { font-size: 14px; color: #4b303b; }
+    .halaman-riwayat { max-width: 1100px; margin: 0 auto; padding: 35px 20px 65px; color: #38252d; }
+    .label-halaman { color: #b03a5b; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; margin-bottom: 8px; }
+    .judul-halaman { font-size: 32px; font-weight: 700; margin-bottom: 5px; }
+    .deskripsi-halaman { font-size: 14px; color: #8a7780; margin-bottom: 24px; }
     .card-pesanan {
         background: #fff; border: 1px solid #f1dce4; border-radius: 14px;
         padding: 18px 20px; margin-bottom: 12px; transition: .2s;
@@ -27,10 +29,11 @@
 @section('isi')
 @php $label = \App\Models\Pesanan::labelStatus(); @endphp
 
-<div class="mb-4">
-    <div class="judul-halaman">Riwayat Pesanan</div>
-    <div class="deskripsi-halaman">Pantau pesanan Anda dan lihat status terbarunya.</div>
-</div>
+<div class="halaman-riwayat">
+
+<div class="label-halaman">PESANAN SAYA</div>
+<h1 class="judul-halaman">Riwayat Pesanan</h1>
+<p class="deskripsi-halaman">Pantau pesanan Anda dan lihat status terbarunya.</p>
 
 @forelse ($pesanan as $p)
     @php [$teks, $kelas] = $label[$p->StatusPesanan] ?? [$p->StatusPesanan, 'st-abu']; @endphp
@@ -64,4 +67,6 @@
         {{ $pesanan->links('pagination::bootstrap-5') }}
     </div>
 @endif
+
+</div>
 @endsection

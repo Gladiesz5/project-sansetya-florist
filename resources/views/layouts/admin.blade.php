@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('judul', 'Admin') - Sansetya Florist</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         :root {
@@ -24,8 +25,13 @@
             border-right: 1px solid #f5c4d8;
             display: flex; flex-direction: column; padding: 1.25rem 1rem;
         }
-        .sidebar .logo { text-align: center; margin-bottom: 1.5rem; }
-        .sidebar .logo img { height: 90px; width: auto; }
+        .sidebar .logo { text-align: center; margin-bottom: 1.5rem; padding-bottom: 1.1rem; border-bottom: 1px solid rgba(168, 23, 79, .15); }
+        .sidebar .logo img { height: 78px; width: auto; }
+        .sidebar .logo .nama-toko {
+            font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.25rem;
+            color: var(--primary); margin-top: .5rem; line-height: 1.1;
+        }
+        .sidebar .logo .sub-toko { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--teks-pudar); }
         .sidebar .nav-link {
             color: var(--teks); border-radius: 12px; padding: .65rem .9rem; margin-bottom: .3rem;
             display: flex; align-items: center; gap: .7rem; font-size: .93rem;
@@ -94,6 +100,8 @@
 <aside class="sidebar">
     <div class="logo">
         <img src="{{ asset('images/logo/logo.png') }}" alt="Sansetya Florist">
+        <div class="nama-toko">Sansetya Florist</div>
+        <div class="sub-toko">Admin Panel</div>
     </div>
 
     <nav class="nav flex-column flex-grow-1">

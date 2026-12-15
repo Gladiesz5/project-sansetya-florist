@@ -28,6 +28,14 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // WhatsApp Business API (notifikasi custom order)
+    'whatsapp' => [
+        'mode'     => env('WHATSAPP_MODE', 'simulasi'),   // simulasi | simulasi_gagal | live
+        'token'    => env('WHATSAPP_TOKEN'),
+        'phone_id' => env('WHATSAPP_PHONE_ID'),
+        'version'  => env('WHATSAPP_API_VERSION', 'v19.0'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
