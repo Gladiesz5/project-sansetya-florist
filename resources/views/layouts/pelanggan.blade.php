@@ -19,7 +19,8 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-        }
+            font-family: 'Poppins', sans-serif;
+            }
 
         /* KHUSUS BERANDA */
         .halaman-beranda {
@@ -28,20 +29,15 @@
 
         /* HEADER */
         .navbar-pink {
-            background: #f8dfe9;
-            padding: 15px 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            z-index: 1030;
-        }
+    background: #f8dfe9;
+    padding: 15px 0;
+    box-shadow: none;
+    z-index: 1030;
+}
 
-        .halaman-beranda .navbar-pink {
-            background: #f8dfe9;
-            box-shadow: none;
-        }
-
-        .halaman-beranda .navbar-pink .container {
-            max-width: 1100px;
-        }
+.navbar-pink .container {
+    max-width: 1100px;
+}
 
         .navbar-brand {
             color: #4b303b;
@@ -95,14 +91,14 @@
 
         /* FOOTER */
         .footer-pink {
-            background: #f8dfe9;
-            padding: 35px 0 15px;
-            color: #4b303b;
-        }
+    background: #faf1f4;
+    padding: 35px 0 15px;
+    color: #4b303b;
+}
 
-        .halaman-beranda .footer-pink {
-            background: #faf1f4;
-        }
+.footer-pink .container {
+    max-width: 1100px;
+}
 
         .footer-pink h6 {
             font-weight: bold;
