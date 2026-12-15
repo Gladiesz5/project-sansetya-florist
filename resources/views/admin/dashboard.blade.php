@@ -90,16 +90,16 @@
                     </a>
                 </div>
                 <div class="col-4">
-                    <div class="p-3 rounded-3" style="background:var(--pink-100);opacity:.6" title="Segera hadir">
+                    <a href="/admin/pesanan" class="d-block text-decoration-none p-3 rounded-3" style="background:var(--pink-200);color:var(--teks)">
                         <i class="bi bi-bag fs-5 text-danger"></i>
-                        <div class="small mt-2">Kelola Pesanan</div>
-                    </div>
+                        <div class="small mt-2">Kelola Pesanan <i class="bi bi-arrow-right"></i></div>
+                    </a>
                 </div>
                 <div class="col-4">
-                    <div class="p-3 rounded-3" style="background:var(--pink-100);opacity:.6" title="Segera hadir">
+                    <a href="/admin/laporan-penjualan" class="d-block text-decoration-none p-3 rounded-3" style="background:var(--pink-200);color:var(--teks)">
                         <i class="bi bi-bar-chart fs-5 text-danger"></i>
-                        <div class="small mt-2">Lihat Laporan</div>
-                    </div>
+                        <div class="small mt-2">Lihat Laporan <i class="bi bi-arrow-right"></i></div>
+                    </a>
                 </div>
             </div>
         </div>

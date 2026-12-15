@@ -103,10 +103,10 @@
         <a href="/admin/produk" class="nav-link {{ request()->is('admin/produk*') ? 'active' : '' }}">
             <i class="bi bi-box-seam"></i> Kelola Produk
         </a>
-        <a href="#" class="nav-link disabled" title="Segera hadir">
+        <a href="/admin/pesanan" class="nav-link {{ request()->is('admin/pesanan*') ? 'active' : '' }}">
             <i class="bi bi-bag"></i> Kelola Pesanan
         </a>
-        <a href="#" class="nav-link disabled" title="Segera hadir">
+        <a href="/admin/laporan-penjualan" class="nav-link {{ request()->is('admin/laporan-penjualan*') ? 'active' : '' }}">
             <i class="bi bi-bar-chart"></i> Laporan
         </a>
         <a href="/admin/ganti-password" class="nav-link {{ request()->is('admin/ganti-password') ? 'active' : '' }}">

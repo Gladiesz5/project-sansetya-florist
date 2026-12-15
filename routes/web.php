@@ -7,6 +7,8 @@ use App\Http\Controllers\KelolaProdukController;
 use App\Http\Controllers\KatalogProdukController;
 use App\Http\Controllers\LoginPelangganController;
 use App\Http\Controllers\KeranjangController;
+use App\Http\Controllers\KelolaPesananController;
+use App\Http\Controllers\LaporanPenjualanController;
 
 // Halaman Beranda
 Route::get('/', function () {
@@ -53,6 +55,18 @@ Route::middleware('cek.admin')->prefix('admin')->group(function () {
     Route::put('/produk/{id}', [KelolaProdukController::class, 'update']);
     Route::patch('/produk/{id}/status', [KelolaProdukController::class, 'ubahStatus']);
     Route::delete('/produk/{id}', [KelolaProdukController::class, 'destroy']);
+
+    // Kelola Pesanan Admin (SSF-009)
+    Route::get('/pesanan', [KelolaPesananController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan/{id}', [KelolaPesananController::class, 'detail'])->whereNumber('id')->name('pesanan.detail');
+    Route::post('/pesanan/{id}/keputusan', [KelolaPesananController::class, 'simpanKeputusan'])->whereNumber('id');
+    Route::patch('/pesanan/{id}/status', [KelolaPesananController::class, 'ubahStatus'])->whereNumber('id');
+    Route::post('/pesanan/{id}/notifikasi/{idNotifikasi}/kirim-ulang', [KelolaPesananController::class, 'kirimUlangNotifikasi'])
+        ->whereNumber('id')->whereNumber('idNotifikasi');
+
+    // Laporan Penjualan Admin (SSF-010)
+    Route::get('/laporan-penjualan', [LaporanPenjualanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan-penjualan/tampilkan', [LaporanPenjualanController::class, 'filter_laporan'])->name('laporan.filter');
 
 });
 
