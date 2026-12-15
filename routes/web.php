@@ -9,6 +9,7 @@ use App\Http\Controllers\LoginPelangganController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\KelolaPesananController;
 use App\Http\Controllers\LaporanPenjualanController;
+use App\Http\Controllers\RiwayatPesananController;
 
 // Halaman Beranda
 Route::get('/', function () {
@@ -79,6 +80,13 @@ Route::post('/register-pelanggan', [LoginPelangganController::class, 'register']
 
 Route::post('/logout-pelanggan', [LoginPelangganController::class, 'logout'])
     ->middleware('cek.pelanggan');
+
+// Riwayat dan Status Pesanan (SSF-006) - wajib login pelanggan
+Route::middleware('cek.pelanggan')->group(function () {
+    Route::get('/riwayat-pesanan', [RiwayatPesananController::class, 'index'])->name('riwayat.index');
+    Route::get('/riwayat-pesanan/{id}', [RiwayatPesananController::class, 'detail'])
+        ->whereNumber('id')->name('riwayat.detail');
+});
 
 // Keranjang Pelanggan (Bisa Diakses Tanpa Login)
 Route::get('/keranjang', [KeranjangController::class, 'index']);

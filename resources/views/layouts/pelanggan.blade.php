@@ -215,6 +215,12 @@
                         </a>
 
                     @endif
+                    
+                    @if(session()->has('id_pelanggan'))
+                        <a href="{{ url('/riwayat-pesanan') }}" class="nav-link">
+                            Riwayat Pesanan
+                        </a>
+                    @endif
 
                     <span class="text-secondary d-none d-md-inline">
                         |

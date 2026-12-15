@@ -64,6 +64,23 @@ class Pesanan extends Model
             ->find($id);
     }
 
+    // Riwayat pesanan milik satu pelanggan (terbaru di atas)
+    public static function riwayatPelanggan($idPelanggan, $perHalaman = 10)
+    {
+        return self::where('IdPelanggan', $idPelanggan)
+            ->orderByDesc('Tanggal')
+            ->orderByDesc('IdPesanan')
+            ->paginate($perHalaman);
+    }
+
+    // Detail pesanan hanya jika milik pelanggan tersebut, selain itu null
+    public static function cariMilikPelanggan($id, $idPelanggan)
+    {
+        return self::with(['detailPesanan.produk', 'customOrder', 'pembayaran'])
+            ->where('IdPelanggan', $idPelanggan)
+            ->find($id);
+    }
+
     public static function sudahDibayar($status)
     {
         return in_array($status, self::STATUS_DIBAYAR, true);
