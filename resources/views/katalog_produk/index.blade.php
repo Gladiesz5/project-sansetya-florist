@@ -226,6 +226,38 @@
 
     /* PRODUK KOSONG */
 
+
+/* TOMBOL DETAIL PRODUK */
+
+.btn-detail-produk {
+    display: block;
+    width: 100%;
+    background: white;
+    color: #b03a5b;
+    border: 1px solid #dfbecb;
+    border-radius: 30px;
+    padding: 10px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: 0.2s;
+}
+
+.btn-detail-produk:hover {
+    background: #fff5f7;
+    color: #922e4a;
+    border-color: #b03a5b;
+}
+
+@media (max-width: 576px) {
+    .btn-detail-produk {
+        font-size: 10px;
+        padding: 10px 5px;
+    }
+}
+
     #produkKosong {
         color: #a58a96;
     }
@@ -428,13 +460,18 @@
                                         Tidak tersedia
                                     </div>
 
-                                    <button type="button"
+                                                                        <button type="button"
                                             class="btn btn-keranjang"
                                             disabled>
                                         Produk Habis
                                     </button>
 
-                                @endif
+                                                               @endif
+
+                                <a href="{{ route('katalog.detail', $item->id_produk) }}"
+                                   class="btn-detail-produk">
+                                    Detail Produk
+                                </a>
 
                             </div>
 

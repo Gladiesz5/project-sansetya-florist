@@ -16,10 +16,19 @@ Route::get('/', function () {
 })->name('beranda');
 
 // Katalog Produk (SSF-001) - pelanggan, tanpa login
-Route::get('/katalog', [KatalogProdukController::class, 'index'])->name('katalog.index');
+Route::get('/katalog', [KatalogProdukController::class, 'index'])
+    ->name('katalog.index');
+
 Route::get('/katalog/cek/{id_produk}', function ($id_produk) {
-    return response()->json(['tersedia' => app(KatalogProdukController::class)->cek_produk($id_produk)]);
+    return response()->json([
+        'tersedia' => app(KatalogProdukController::class)->cek_produk($id_produk)
+    ]);
 })->name('katalog.cek');
+
+// Detail Produk
+Route::get('/katalog/detail/{id_produk}', [KatalogProdukController::class, 'detail'])
+    ->whereNumber('id_produk')
+    ->name('katalog.detail');
 
 // Login Admin
 Route::get('/admin/login', [LoginAdminController::class, 'index']);
@@ -63,3 +72,4 @@ Route::post('/keranjang/tambah', [KeranjangController::class, 'tambah']);
 Route::post('/keranjang/update/{id}', [KeranjangController::class, 'update']);
 Route::post('/keranjang/hapus/{id}', [KeranjangController::class, 'hapus']);
 Route::post('/keranjang/hapus-semua', [KeranjangController::class, 'hapusSemua']);
+
