@@ -344,6 +344,12 @@
                         </a>
                     </p>
 
+                      <p class="mb-2">
+                        <a href="{{ route('custom-order.index') }}">
+                            Custom Order
+                        </a>
+                    </p>
+
                 </div>
 
                 <div class="col-6 col-md-3">
