@@ -115,7 +115,7 @@
             <i class="bi bi-bag"></i> Kelola Pesanan
         </a>
         <a href="/admin/laporan-penjualan" class="nav-link {{ request()->is('admin/laporan-penjualan*') ? 'active' : '' }}">
-            <i class="bi bi-bar-chart"></i> Laporan
+            <i class="bi bi-bar-chart"></i> Laporan Penjualan
         </a>
         <a href="/admin/ganti-password" class="nav-link {{ request()->is('admin/ganti-password') ? 'active' : '' }}">
             <i class="bi bi-person"></i> Akun

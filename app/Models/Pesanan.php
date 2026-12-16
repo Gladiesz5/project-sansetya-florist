@@ -47,6 +47,22 @@ class Pesanan extends Model
         return $this->hasMany(Notifikasi::class, 'IdPesanan', 'IdPesanan');
     }
 
+    // Angka ringkasan untuk kartu di atas halaman kelola pesanan
+    public static function ringkasan()
+    {
+        $hitung = self::selectRaw('StatusPesanan, COUNT(*) as jumlah')
+            ->groupBy('StatusPesanan')
+            ->pluck('jumlah', 'StatusPesanan');
+
+        return [
+            'total'      => (int) $hitung->sum(),
+            'dibatalkan' => (int) ($hitung['Dibatalkan'] ?? 0),
+            'diproses'   => (int) ($hitung['Diproses'] ?? 0),
+            'dikirim'    => (int) ($hitung['Dikirim'] ?? 0),
+            'selesai'    => (int) ($hitung['Selesai'] ?? 0),
+        ];
+    }
+
     // Daftar pesanan untuk halaman admin (terbaru di atas)
     public static function ambilDaftar($perHalaman = 10)
     {
