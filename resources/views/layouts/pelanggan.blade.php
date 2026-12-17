@@ -89,6 +89,9 @@
             border-radius: 16px;
         }
 
+        .footer-link { color: inherit; text-decoration: none; }
+        .footer-link:hover { color: #b03a5b; }
+
         /* FOOTER */
         .footer-pink {
     background: #faf1f4;
@@ -357,13 +360,17 @@
                     <h6>Kontak Kami</h6>
 
                     <p class="mb-2">
-                        <i class="bi bi-whatsapp"></i>
-                        WhatsApp
+                        <a href="{{ config('toko.whatsapp') }}" target="_blank" rel="noopener" class="footer-link">
+                            <i class="bi bi-whatsapp"></i>
+                            WhatsApp
+                        </a>
                     </p>
 
                     <p class="mb-2">
-                        <i class="bi bi-geo-alt-fill"></i>
-                        Lokasi Toko
+                        <a href="{{ config('toko.maps') }}" target="_blank" rel="noopener" class="footer-link">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            Lokasi Toko
+                        </a>
                     </p>
 
                 </div>
@@ -372,13 +379,15 @@
 
                     <h6>Ikuti Kami</h6>
 
-                    <span class="footer-social">
+                    <a href="{{ config('toko.instagram') }}" target="_blank" rel="noopener"
+                       class="footer-social footer-link" aria-label="Instagram Sansetya Florist">
                         <i class="bi bi-instagram"></i>
-                    </span>
+                    </a>
 
-                    <span class="footer-social">
+                    <a href="{{ config('toko.tiktok') }}" target="_blank" rel="noopener"
+                       class="footer-social footer-link" aria-label="TikTok Sansetya Florist">
                         <i class="bi bi-tiktok"></i>
-                    </span>
+                    </a>
 
                 </div>
 
