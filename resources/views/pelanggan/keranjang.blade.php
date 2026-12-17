@@ -9,16 +9,10 @@
         background: #ffffff;
     }
 
-    .judul-keranjang {
-        font-size: 26px;
-        font-weight: 600;
-        color: #4b303b;
-    }
-
-    .deskripsi-keranjang {
-        font-size: 14px;
-        color: #4b303b;
-    }
+    .kr-wrap { max-width: 1100px; margin: 0 auto; padding: 35px 20px 65px; color: #38252d; }
+    .kr-label { color: #b03a5b; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; margin-bottom: 8px; }
+    .kr-judul { font-size: 32px; font-weight: 700; margin-bottom: 5px; color: #38252d; }
+    .kr-subjudul { font-size: 14px; color: #8a7780; margin-bottom: 28px; }
 
     .card-item {
         background: #ffffff;
@@ -178,14 +172,12 @@
     }
 </style>
 
-<h3 class="judul-keranjang">
-    Keranjang Belanja
-</h3>
+<div class="kr-wrap">
 
-<p class="deskripsi-keranjang mb-4">
-    Atur kembali pilihan bunga spesialmu
-    sebelum melanjutkan pesanan.
-</p>
+<!-- JUDUL (sama seperti halaman Custom Order / Katalog) -->
+<div class="kr-label">BELANJA</div>
+<h1 class="kr-judul">Keranjang Belanja</h1>
+<p class="kr-subjudul">Atur kembali pilihan bunga spesialmu sebelum melanjutkan pesanan.</p>
 
 @if($detail->isEmpty())
 
@@ -486,5 +478,7 @@
     </script>
 
 @endif
+
+</div>
 
 @endsection
