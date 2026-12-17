@@ -11,8 +11,11 @@ class KelolaProdukController extends Controller
     {
         return [
             'nama_produk' => 'required|max:100',
-            'kategori' => 'required|in:Buket,Bunga Hias Mobil,Bloom Box,Artificial,Vas Bunga,Custom',
+            'kategori'    => 'required|in:Buket,Bunga Hias Mobil,Bloom Box,Artificial,Vas Bunga,Custom',
             'deskripsi'   => 'required',
+            'jenis_bunga' => 'nullable|string|max:100',
+            'warna'       => 'nullable|string|max:100',
+            'cocok_untuk' => 'nullable|string|max:255',
             'harga'       => 'required|integer|min:1',
             'gambar'      => ($wajibFoto ? 'required|' : 'nullable|') . 'mimes:jpg,jpeg,png|max:2048',
         ];
@@ -22,12 +25,20 @@ class KelolaProdukController extends Controller
     {
         return [
             'nama_produk.required' => 'Nama produk wajib diisi',
-            'kategori.required' => 'Kategori wajib dipilih',
-            'kategori.in' => 'Kategori tidak valid',
+            'kategori.required'    => 'Kategori wajib dipilih',
+            'kategori.in'          => 'Kategori tidak valid',
             'nama_produk.max'      => 'Nama produk maksimal 100 karakter',
             'deskripsi.required'   => 'Deskripsi wajib diisi',
+
+            'jenis_bunga.string'   => 'Jenis bunga harus berupa teks',
+            'jenis_bunga.max'      => 'Jenis bunga maksimal 100 karakter',
+            'warna.string'         => 'Warna harus berupa teks',
+            'warna.max'            => 'Warna maksimal 100 karakter',
+            'cocok_untuk.string'   => 'Cocok untuk harus berupa teks',
+            'cocok_untuk.max'      => 'Cocok untuk maksimal 255 karakter',
+
             'harga.required'       => 'Harga wajib diisi',
-            'harga.integer'        => 'Harga harus lebih dari 0',
+            'harga.integer'        => 'Harga harus berupa bilangan bulat',
             'harga.min'            => 'Harga harus lebih dari 0',
             'gambar.required'      => 'Foto wajib diisi',
             'gambar.mimes'         => 'Foto harus JPG/JPEG/PNG, maksimal 2 MB',
@@ -39,7 +50,9 @@ class KelolaProdukController extends Controller
     private function simpanFoto($file)
     {
         $nama = time() . '_' . uniqid() . '.' . strtolower($file->getClientOriginalExtension());
+
         $file->move(public_path('images/produk'), $nama);
+
         return $nama;
     }
 
@@ -75,6 +88,9 @@ class KelolaProdukController extends Controller
             'NamaProduk'         => $request->nama_produk,
             'Kategori'           => $request->kategori,
             'Deskripsi'          => $request->deskripsi,
+            'JenisBunga'         => $request->jenis_bunga,
+            'Warna'              => $request->warna,
+            'CocokUntuk'         => $request->cocok_untuk,
             'Harga'              => $request->harga,
             'Gambar'             => $this->simpanFoto($request->file('gambar')),
             'StatusKetersediaan' => 'Tersedia',
@@ -86,23 +102,29 @@ class KelolaProdukController extends Controller
     public function edit($id)
     {
         $produk = Produk::cariProduk($id);
+
         return view('admin.kelola_produk.edit', compact('produk'));
     }
 
     public function update(Request $request, $id)
     {
         $produk = Produk::cariProduk($id);
+
         $request->validate($this->aturan(false), $this->pesan());
 
         $data = [
             'NamaProduk' => $request->nama_produk,
             'Kategori'   => $request->kategori,
             'Deskripsi'  => $request->deskripsi,
+            'JenisBunga' => $request->input('jenis_bunga', $produk->JenisBunga),
+            'Warna'      => $request->input('warna', $produk->Warna),
+            'CocokUntuk' => $request->input('cocok_untuk', $produk->CocokUntuk),
             'Harga'      => $request->harga,
         ];
 
         if ($request->hasFile('gambar')) {
             $data['Gambar'] = $this->simpanFoto($request->file('gambar'));
+
             $this->hapusFoto($produk->Gambar);
         }
 

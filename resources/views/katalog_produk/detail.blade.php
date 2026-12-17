@@ -106,12 +106,11 @@
     /* INFORMASI TAMBAHAN */
 
     .atribut-detail {
-        display: grid;
-        grid-template-columns: 130px 1fr;
-        gap: 12px;
-        font-size: 13px;
-        margin-bottom: 12px;
-    }
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
 
     .label-atribut {
         color: #8a7780;
@@ -356,49 +355,22 @@
 
                 <!-- ATRIBUT PRODUK -->
 
-                <div class="atribut-detail">
+                <!-- ATRIBUT PRODUK -->
 
-                    <span class="label-atribut">
-                        Kategori
-                    </span>
+<div class="atribut-detail">
+    <span>Jenis bunga</span>
+    <span>{{ $produk->jenis_bunga ?: '-' }}</span>
+</div>
 
-                    <span class="nilai-atribut">
-                        {{ $produk->kategori }}
-                    </span>
+<div class="atribut-detail">
+    <span>Warna</span>
+    <span>{{ $produk->warna ?: '-' }}</span>
+</div>
 
-                </div>
-
-                <div class="atribut-detail">
-
-                    <span class="label-atribut">
-                        Ketersediaan
-                    </span>
-
-                    @if($tersedia)
-
-                        <span class="nilai-atribut tersedia-detail">
-
-                            <i class="bi bi-check-circle"></i>
-
-                            Tersedia
-
-                        </span>
-
-                    @else
-
-                        <span class="nilai-atribut habis-detail">
-
-                            <i class="bi bi-x-circle"></i>
-
-                            Tidak tersedia
-
-                        </span>
-
-                    @endif
-
-                </div>
-
-                <hr class="garis-detail">
+<div class="atribut-detail">
+    <span>Cocok untuk</span>
+    <span>{{ $produk->cocok_untuk ?: '-' }}</span>
+</div>
 
                 <!-- FORM TAMBAH KERANJANG -->
 

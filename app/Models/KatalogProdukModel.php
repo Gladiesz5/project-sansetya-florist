@@ -21,6 +21,9 @@ class KatalogProdukModel extends Model
             'NamaProduk as nama_produk',
             'Kategori as kategori',
             'Deskripsi as deskripsi',
+            'JenisBunga as jenis_bunga',
+            'Warna as warna',
+            'CocokUntuk as cocok_untuk',
             'Harga as harga',
             'Gambar as gambar',
             'StatusKetersediaan as status_ketersediaan'
@@ -35,6 +38,9 @@ class KatalogProdukModel extends Model
             'NamaProduk as nama_produk',
             'Kategori as kategori',
             'Deskripsi as deskripsi',
+            'JenisBunga as jenis_bunga',
+            'Warna as warna',
+            'CocokUntuk as cocok_untuk',
             'Harga as harga',
             'Gambar as gambar',
             'StatusKetersediaan as status_ketersediaan'

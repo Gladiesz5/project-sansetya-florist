@@ -13,6 +13,9 @@ class Produk extends Model
     'NamaProduk',
     'Kategori',
     'Deskripsi',
+    'JenisBunga',
+    'Warna',
+    'CocokUntuk',
     'Harga',
     'Gambar',
     'StatusKetersediaan'
