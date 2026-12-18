@@ -14,8 +14,7 @@ class KelolaPesananController extends Controller
     public function index()
     {
         return view('kelola_pesanan.index', [
-            'pesanan'   => Pesanan::ambilDaftar(10),
-            'ringkasan' => Pesanan::ringkasan(),
+            'pesanan' => Pesanan::ambilDaftar(10),
         ]);
     }
 
@@ -132,7 +131,13 @@ class KelolaPesananController extends Controller
             return back()->with('error', 'Notifikasi tidak ditemukan');
         }
 
-        $berhasil = WhatsappService::kirim($pesanan->pelanggan->NoWhatsapp ?? null, $notif->IsiPesan);
+        $templateNotif = [
+            'Permintaan Diterima' => 'permintaan_diterima',
+            'Disetujui'           => 'disetujui',
+            'Ditolak'             => 'ditolak',
+        ][$notif->JenisNotifikasi] ?? null;
+
+        $berhasil = WhatsappService::kirim($pesanan->pelanggan->NoWhatsapp ?? null, $notif->IsiPesan, $templateNotif);
 
         $notif->update([
             'StatusKirim'  => $berhasil ? 'Terkirim' : 'Gagal',
@@ -162,12 +167,12 @@ class KelolaPesananController extends Controller
                  . "belum dapat kami terima. Alasan: {$alasan}.";
         }
 
-        $berhasil = WhatsappService::kirim($pesanan->pelanggan->NoWhatsapp ?? null, $isi);
+        $berhasil = WhatsappService::kirim($pesanan->pelanggan->NoWhatsapp ?? null, $isi, $setuju ? 'disetujui' : 'ditolak');
 
         try {
             Notifikasi::create([
                 'IdPesanan'       => $pesanan->IdPesanan,
-                'JenisNotifikasi' => $setuju ? 'Custom Order Disetujui' : 'Custom Order Ditolak',
+                'JenisNotifikasi' => $setuju ? 'Disetujui' : 'Ditolak',
                 'IsiPesan'        => $isi,
                 'TanggalKirim'    => now(),
                 'StatusKirim'     => $berhasil ? 'Terkirim' : 'Gagal',

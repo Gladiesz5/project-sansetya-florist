@@ -1,10 +1,10 @@
 @extends('layouts.admin')
 @section('judul', 'Laporan Penjualan')
-@section('subjudul', 'Pantau penjualan Sansetya Florist berdasarkan periode.')
+@section('subjudul', 'Lihat transaksi dan total penjualan berdasarkan periode.')
 
 @push('styles')
 <style>
-    /* Bar filter periode */
+    /* Bar pilihan periode */
     .bar-filter {
         background: #fff; border: 1px solid #f9e1ea; border-radius: 16px;
         padding: .75rem 1rem; box-shadow: 0 2px 10px rgba(168, 23, 79, .07);
@@ -24,18 +24,16 @@
     .btn-tampilkan:hover { background: var(--primary-dark); color: #fff; }
     .hint-filter { font-size: .78rem; color: var(--teks-pudar); margin-left: .25rem; }
 
-    /* Kartu ringkasan */
+    /* Kartu total penjualan */
     .kartu-ringkas {
-        background: #fff; border: 1px solid #f9e1ea; border-radius: 16px;
-        padding: 1rem 1.25rem; height: 100%; box-shadow: 0 2px 10px rgba(168, 23, 79, .07);
+        background: var(--pink-100); border: 1px solid #f3c5d6; border-radius: 16px;
+        padding: 1rem 1.25rem; box-shadow: 0 2px 10px rgba(168, 23, 79, .07);
     }
-    .kartu-ringkas.utama { background: var(--pink-100); border-color: #f3c5d6; }
     .kartu-ringkas .label { font-size: .8rem; color: var(--teks-pudar); }
-    .kartu-ringkas .nilai { font-size: 1.9rem; font-weight: 600; line-height: 1.2; margin: .15rem 0; }
-    .kartu-ringkas.utama .nilai { color: #b01453; font-weight: 700; }
+    .kartu-ringkas .nilai { font-size: 1.9rem; font-weight: 700; line-height: 1.2; margin: .15rem 0; color: #b01453; }
     .kartu-ringkas .ket { font-size: .72rem; color: var(--teks-pudar); }
 
-    /* Tabel rincian */
+    /* Tabel laporan */
     .judul-kartu { font-size: 1.1rem; font-weight: 600; margin: 0; }
     .info-kartu { font-size: .78rem; color: var(--teks-pudar); }
     .tabel-rincian { border: 1px solid #f3d3e0; border-radius: 14px; overflow: hidden; }
@@ -59,6 +57,19 @@
 @php
     $rupiah  = fn ($n) => 'Rp' . number_format($n, 0, ',', '.');
     $hariIni = now()->format('Y-m-d');
+
+    // Label periode dari rentang tanggal yang dihitung controller
+    $labelPeriode = null;
+    if (isset($tanggal_mulai, $tanggal_akhir)) {
+        $mulai = $tanggal_mulai->copy()->locale('id');
+        $akhir = $tanggal_akhir->copy()->locale('id');
+
+        $labelPeriode = match ($jenis_periode) {
+            'mingguan' => $mulai->translatedFormat('d F Y') . ' - ' . $akhir->translatedFormat('d F Y'),
+            'bulanan'  => $mulai->translatedFormat('F Y'),
+            default    => 'Tahun ' . $mulai->translatedFormat('Y'),
+        };
+    }
 @endphp
 
 {{-- Pilihan periode --}}
@@ -78,14 +89,6 @@
     <span class="hint-filter" id="petunjukAcuan">Pilih jenis periode terlebih dahulu.</span>
 </form>
 
-{{-- Belum memilih periode --}}
-@if (!isset($pesan_error) && !isset($data_kosong) && !isset($transaksi))
-    <div class="kartu kartu-kosong">
-        <i class="bi bi-bar-chart text-muted" style="font-size:2.5rem"></i>
-        <p class="mt-2 mb-0 text-muted">Pilih jenis periode dan acuan periode, lalu klik Tampilkan.</p>
-    </div>
-@endif
-
 {{-- Periode tidak valid --}}
 @isset($pesan_error)
     <div class="kartu kartu-kosong">
@@ -99,35 +102,26 @@
     <div class="kartu kartu-kosong">
         <i class="bi bi-bar-chart text-muted" style="font-size:2.5rem"></i>
         <p class="mt-2 mb-1 fw-semibold">Data penjualan tidak ditemukan</p>
-        <p class="small text-muted mb-0">Periode: {{ $label_periode }}</p>
+        <p class="small text-muted mb-0">Periode: {{ $labelPeriode }}</p>
     </div>
 @endisset
 
 {{-- Laporan --}}
 @isset($transaksi)
-    {{-- Ringkasan --}}
     <div class="row g-3 mb-3">
         <div class="col-12 col-md-6 col-xl-4">
-            <div class="kartu-ringkas utama">
+            <div class="kartu-ringkas">
                 <div class="label">Total penjualan</div>
                 <div class="nilai">{{ $rupiah($total_penjualan) }}</div>
-                <div class="ket">Dari {{ $transaksi->count() }} transaksi, di luar ongkir</div>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 col-xl-4">
-            <div class="kartu-ringkas">
-                <div class="label">Periode laporan</div>
-                <div class="nilai" style="font-size:1.35rem">{{ $label_periode }}</div>
-                <div class="ket">Laporan {{ $jenis_periode }}</div>
+                <div class="ket">Pendapatan produk, di luar ongkir</div>
             </div>
         </div>
     </div>
 
-    {{-- Rincian transaksi --}}
     <div class="kartu">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <h6 class="judul-kartu">Rincian penjualan</h6>
-            <span class="info-kartu">{{ $label_periode }} &bull; {{ $transaksi->count() }} transaksi</span>
+            <h6 class="judul-kartu">Laporan Penjualan</h6>
+            <span class="info-kartu">Periode: {{ $labelPeriode }}</span>
         </div>
 
         <div class="tabel-rincian table-responsive">
