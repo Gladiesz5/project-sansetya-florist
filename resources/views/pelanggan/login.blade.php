@@ -3,48 +3,54 @@
 @section('judul', 'Login Pelanggan')
 
 @section('isi')
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card card-auth shadow-sm">
-            <div class="card-body p-4">
-                <h3 class="text-center mb-2">Selamat Datang</h3>
-                <p class="text-center text-muted mb-4">
-                    Login ke akun Sansetya Florist
-                </p>
+@include('pelanggan.partials.auth_style')
 
-                <form method="POST" action="/login-pelanggan">
-                    @csrf
+<div class="auth-bg">
+    <div class="auth-box">
+        <div class="auth-form-side">
+        <h3>Selamat Datang!</h3>
+        <p class="auth-sapa">Masuk untuk menemukan bunga favoritmu.</p>
 
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" name="email"
-                            class="form-control"
-                            value="{{ old('email') }}" required>
-                        @error('email')
-                            <small class="text-danger">{{ $message }}</small>
-                        @enderror
-                    </div>
+        <form method="POST" action="/login-pelanggan" novalidate>
+            @csrf
 
-                    <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <input type="password" name="password"
-                            class="form-control" required>
-                        @error('password')
-                            <small class="text-danger">{{ $message }}</small>
-                        @enderror
-                    </div>
+            <div class="auth-field {{ $errors->has('email') ? 'salah' : '' }}">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" placeholder="Masukkan email kamu"
+                       value="{{ old('email') }}" autofocus>
+                @error('email')
+                    <small class="pesan-salah">{{ $message }}</small>
+                @enderror
+            </div>
 
-                    <button type="submit" class="btn btn-pink w-100">
-                        Login
-                    </button>
-                </form>
+            <div class="auth-field ada-mata {{ $errors->has('password') ? 'salah' : '' }}">
+                <label for="passwordLogin">Password</label>
+                <div class="auth-input">
+                    <input type="password" name="password" id="passwordLogin" placeholder="Masukkan password kamu">
+                    <button type="button" class="auth-mata" data-lihat-password="passwordLogin" title="Tampilkan password">
+                    <i class="bi bi-eye"></i>
+                </button>
+                </div>
+                @error('password')
+                    <small class="pesan-salah">{{ $message }}</small>
+                @enderror
+                <div class="auth-lupa"><a href="/lupa-password">Lupa password?</a></div>
+            </div>
 
-                <p class="text-center mt-4 mb-0">
-                    Belum punya akun?
-                    <a href="/register-pelanggan" style="color:#b03a5b">
-                        Daftar sekarang
-                    </a>
-                </p>
+            <button type="submit" class="auth-btn">Login</button>
+        </form>
+
+        <p class="auth-teks-kecil">Belum punya akun?</p>
+        <a href="/register-pelanggan" class="auth-btn auth-btn-lembut" style="margin-top:8px">Buat Akun</a>
+        </div>
+
+        <div class="auth-foto-side">
+            <i class="bi bi-flower1 auth-foto-hias" style="font-size:210px; top:-40px; right:-50px"></i>
+            <i class="bi bi-flower3 auth-foto-hias" style="font-size:120px; top:42%; left:-30px"></i>
+            <i class="bi bi-flower2 auth-foto-hias" style="font-size:90px; top:14%; left:34%"></i>
+            <div class="auth-foto-teks">
+                <b>Sansetya Florist</b>
+                <span>Merangkai kebahagiaan dalam setiap kelopak bunga.</span>
             </div>
         </div>
     </div>

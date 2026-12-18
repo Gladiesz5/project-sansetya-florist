@@ -110,7 +110,7 @@
     </div>
 
     <div class="panel-form">
-        <h2>Selamat Datang 👋</h2>
+        <h2>Selamat Datang👋</h2>
         <p class="sapa">Masuk sebagai admin untuk mengelola toko Sansetya Florist.</p>
 
         @if (session('error'))

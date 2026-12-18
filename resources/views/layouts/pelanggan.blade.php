@@ -210,6 +210,15 @@
             color: #b03a5b;
         }
 
+        .footer-pink p,
+        .footer-pink p a {
+            font-size: 14px;
+        }
+
+        .footer-pink p {
+            margin-bottom: 8px !important;
+        }
+
         .footer-social {
             font-size: 22px;
             margin-right: 12px;
