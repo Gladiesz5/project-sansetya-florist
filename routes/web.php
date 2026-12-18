@@ -12,7 +12,8 @@ use App\Http\Controllers\LaporanPenjualanController;
 use App\Http\Controllers\CrmController;
 use App\Http\Controllers\RiwayatPesananController;
 use App\Http\Controllers\CustomOrderController;
-use App\Http\Controllers\LupaPasswordController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\PembayaranController;
 
 // Halaman Beranda
 Route::get('/', function () {
@@ -86,12 +87,6 @@ Route::middleware('cek.admin')->prefix('admin')->group(function () {
 Route::get('/login-pelanggan', [LoginPelangganController::class, 'index']);
 Route::post('/login-pelanggan', [LoginPelangganController::class, 'login']);
 
-// Lupa password (reset password) pelanggan
-Route::get('/lupa-password', [LupaPasswordController::class, 'formEmail']);
-Route::post('/lupa-password', [LupaPasswordController::class, 'kirimTautan']);
-Route::get('/reset-password/{token}', [LupaPasswordController::class, 'formReset']);
-Route::post('/reset-password', [LupaPasswordController::class, 'simpan']);
-
 Route::get('/register-pelanggan', [LoginPelangganController::class, 'formRegister']);
 Route::post('/register-pelanggan', [LoginPelangganController::class, 'register']);
 
@@ -118,3 +113,35 @@ Route::post('/keranjang/update/{id}', [KeranjangController::class, 'update']);
 Route::post('/keranjang/hapus/{id}', [KeranjangController::class, 'hapus']);
 Route::post('/keranjang/hapus-semua', [KeranjangController::class, 'hapusSemua']);
 
+// Persiapan Checkout (Bisa Diakses Tanpa Login)
+Route::post('/keranjang/checkout', [KeranjangController::class, 'checkout'])
+    ->name('keranjang.checkout');
+
+// Checkout (Wajib Login Pelanggan)
+Route::middleware('cek.pelanggan')->group(function () {
+
+    Route::get('/checkout', [CheckoutController::class, 'index'])
+        ->name('checkout.index');
+
+    Route::post('/checkout', [CheckoutController::class, 'store'])
+        ->name('checkout.store');
+
+});
+
+// Pembayaran Midtrans (Wajib Login Pelanggan)
+Route::middleware('cek.pelanggan')->group(function () {
+
+    Route::post('/pembayaran/{id}/bayar', [
+        PembayaranController::class,
+        'bayar'
+    ])
+        ->whereNumber('id')
+        ->name('pembayaran.bayar');
+
+});
+
+// Webhook notifikasi pembayaran Midtrans
+Route::post(
+    '/midtrans/webhook',
+    [PembayaranController::class, 'webhook']
+)->name('midtrans.webhook');
