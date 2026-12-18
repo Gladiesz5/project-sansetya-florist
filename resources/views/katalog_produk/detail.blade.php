@@ -1,4 +1,3 @@
-
 @extends('layouts.pelanggan')
 
 @section('judul', $produk->nama_produk)
@@ -103,14 +102,14 @@
         margin-bottom: 25px;
     }
 
-    /* INFORMASI TAMBAHAN */
+    /* STATUS KETERSEDIAAN */
 
     .atribut-detail {
-    display: grid;
-    grid-template-columns: 42% 1fr;
-    font-size: 14px;
-    margin-bottom: 14px;
-}
+        display: grid;
+        grid-template-columns: 42% 1fr;
+        font-size: 14px;
+        margin-bottom: 14px;
+    }
 
     .label-atribut {
         color: #8a7780;
@@ -349,28 +348,27 @@
                     Rp {{ number_format($produk->harga, 0, ',', '.') }}
                 </div>
 
+                <!-- STATUS KETERSEDIAAN -->
+
+                <div class="atribut-detail">
+
+                    <span class="label-atribut">
+                        Ketersediaan
+                    </span>
+
+                    <span class="nilai-atribut {{ $tersedia ? 'tersedia-detail' : 'habis-detail' }}">
+
+                        {{ $tersedia ? 'Tersedia' : 'Tidak tersedia' }}
+
+                    </span>
+
+                </div>
+
                 <hr class="garis-detail">
 
+                <!-- DESKRIPSI PRODUK -->
+
                 <div class="deskripsi-detail">{{ $produk->deskripsi }}</div>
-
-                <!-- ATRIBUT PRODUK -->
-
-                <!-- ATRIBUT PRODUK -->
-
-<div class="atribut-detail">
-    <span>Jenis bunga</span>
-    <span>{{ $produk->jenis_bunga ?: '-' }}</span>
-</div>
-
-<div class="atribut-detail">
-    <span>Warna</span>
-    <span>{{ $produk->warna ?: '-' }}</span>
-</div>
-
-<div class="atribut-detail">
-    <span>Cocok untuk</span>
-    <span>{{ $produk->cocok_untuk ?: '-' }}</span>
-</div>
 
                 <!-- FORM TAMBAH KERANJANG -->
 

@@ -9,24 +9,22 @@ class Produk extends Model
     protected $table = 'produk';
     protected $primaryKey = 'IdProduk';
     public $timestamps = false;
+
     protected $fillable = [
-    'NamaProduk',
-    'Kategori',
-    'Deskripsi',
-    'JenisBunga',
-    'Warna',
-    'CocokUntuk',
-    'Harga',
-    'Gambar',
-    'StatusKetersediaan'
-];
+        'NamaProduk',
+        'Kategori',
+        'Deskripsi',
+        'Harga',
+        'Gambar',
+        'StatusKetersediaan',
+    ];
 
     public static function ambilSemuaProduk()
     {
         return self::orderBy('IdProduk', 'desc')->get();
     }
 
-    // Daftar produk untuk halaman admin (pencarian nama + filter status + halaman)
+    // Daftar produk untuk halaman admin
     public static function cariDanFilter($kataKunci, $status, $perHalaman = 6)
     {
         $query = self::orderBy('IdProduk', 'desc');
@@ -34,6 +32,7 @@ class Produk extends Model
         if ($kataKunci) {
             $query->where('NamaProduk', 'like', '%' . $kataKunci . '%');
         }
+
         if (in_array($status, ['Tersedia', 'Habis'], true)) {
             $query->where('StatusKetersediaan', $status);
         }
@@ -60,6 +59,7 @@ class Produk extends Model
     {
         $produk = self::findOrFail($id);
         $produk->update($data);
+
         return $produk;
     }
 
@@ -68,9 +68,11 @@ class Produk extends Model
         if (!in_array($status, ['Tersedia', 'Habis'], true)) {
             return false;
         }
+
         $produk = self::findOrFail($id);
         $produk->StatusKetersediaan = $status;
         $produk->save();
+
         return true;
     }
 

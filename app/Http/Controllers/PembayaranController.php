@@ -324,14 +324,26 @@ class PembayaranController extends Controller
             'signature_key' => ['required', 'string'],
         ]);
 
-        // Menghitung signature Midtrans
-        $signature = hash(
-            'sha512',
-            $data['order_id'] .
-            $data['status_code'] .
-            $data['gross_amount'] .
-            Config::$serverKey
-        );
+        // Mengambil Signature Secret Key Midtrans
+$signatureSecretKey = config(
+    'services.midtrans.signature_secret_key'
+);
+
+// Memastikan Signature Secret Key tersedia
+if (empty($signatureSecretKey)) {
+    return response()->json([
+        'message' => 'Signature Secret Key belum dikonfigurasi.'
+    ], 500);
+}
+
+// Menghitung signature Midtrans
+$signature = hash(
+    'sha512',
+    $data['order_id'] .
+    $data['status_code'] .
+    $data['gross_amount'] .
+    $signatureSecretKey
+);
 
         // Menolak notifikasi dengan signature tidak valid
         if (
