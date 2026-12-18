@@ -152,6 +152,16 @@
         border-radius: 8px;
         padding: 12px 25px;
     }
+    
+    .btn-checkout:disabled {
+    background: #e5c5d2;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.btn-checkout:not(:disabled):hover {
+    background: #900d43;
+}
 
     @media (max-width: 576px) {
         .card-item {
@@ -251,8 +261,10 @@
                 <div class="col-auto">
 
                     <input type="checkbox"
-                           class="form-check-input cek-produk"
-                           value="{{ $item->IdDetailKeranjang }}">
+       class="form-check-input cek-produk"
+       name="produk_dipilih[]"
+       form="formCheckout"
+       value="{{ $item->IdDetailKeranjang }}">
 
                 </div>
 
@@ -385,97 +397,115 @@
 
         </div>
 
-        <button class="btn-checkout" disabled>
-            Lanjut Checkout
-        </button>
+        <form action="{{ url('/keranjang/checkout') }}"
+      method="POST"
+      id="formCheckout">
+
+    @csrf
+
+    <button type="submit"
+            class="btn-checkout"
+            id="btnCheckout"
+            disabled>
+        Lanjut Checkout
+    </button>
+
+</form>
 
     </div>
 
-    <script>
-        const pilihSemua =
-            document.getElementById('pilihSemua');
+<script>
+    const pilihSemua =
+        document.getElementById('pilihSemua');
 
-        const cekProduk =
-            document.querySelectorAll('.cek-produk');
+    const cekProduk =
+        document.querySelectorAll('.cek-produk');
 
-        function hitungTotal() {
+    const btnCheckout =
+        document.getElementById('btnCheckout');
 
-            let total = 0;
-            let jumlah = 0;
-            let pilihan = [];
+    function hitungTotal() {
 
-            cekProduk.forEach(function (checkbox) {
-
-                const card =
-                    checkbox.closest('.card-item');
-
-                card.classList.toggle(
-                    'terpilih',
-                    checkbox.checked
-                );
-
-                if (checkbox.checked) {
-
-                    total += Number(card.dataset.subtotal);
-                    jumlah++;
-
-                    pilihan.push(checkbox.value);
-
-                }
-
-            });
-
-            document.getElementById('totalBelanja')
-                .textContent =
-                'Rp ' + total.toLocaleString('id-ID');
-
-            document.getElementById('jumlahDipilih')
-                .textContent = jumlah;
-
-            pilihSemua.checked =
-                jumlah === cekProduk.length;
-
-            pilihSemua.indeterminate =
-                jumlah > 0 && jumlah < cekProduk.length;
-
-            sessionStorage.setItem(
-                'pilihanKeranjang',
-                JSON.stringify(pilihan)
-            );
-
-        }
-
-        pilihSemua.addEventListener('change', function () {
-
-            cekProduk.forEach(function (checkbox) {
-
-                checkbox.checked = pilihSemua.checked;
-
-            });
-
-            hitungTotal();
-
-        });
-
-        const pilihanTersimpan = JSON.parse(
-            sessionStorage.getItem('pilihanKeranjang')
-            || '[]'
-        );
+        let total = 0;
+        let jumlah = 0;
+        let pilihan = [];
 
         cekProduk.forEach(function (checkbox) {
 
-            checkbox.checked =
-                pilihanTersimpan.includes(checkbox.value);
+            const card =
+                checkbox.closest('.card-item');
 
-            checkbox.addEventListener(
-                'change',
-                hitungTotal
+            card.classList.toggle(
+                'terpilih',
+                checkbox.checked
             );
+
+            if (checkbox.checked) {
+
+                total += Number(card.dataset.subtotal);
+                jumlah++;
+
+                pilihan.push(checkbox.value);
+
+            }
+
+        });
+
+        document.getElementById('totalBelanja')
+            .textContent =
+            'Rp ' + total.toLocaleString('id-ID');
+
+        document.getElementById('jumlahDipilih')
+            .textContent = jumlah;
+
+        pilihSemua.checked =
+            jumlah === cekProduk.length;
+
+        pilihSemua.indeterminate =
+            jumlah > 0 && jumlah < cekProduk.length;
+
+        // Tombol checkout aktif jika ada produk dipilih
+        btnCheckout.disabled = jumlah === 0;
+
+        sessionStorage.setItem(
+            'pilihanKeranjang',
+            JSON.stringify(pilihan)
+        );
+
+    }
+
+    pilihSemua.addEventListener('change', function () {
+
+        cekProduk.forEach(function (checkbox) {
+
+            checkbox.checked = pilihSemua.checked;
 
         });
 
         hitungTotal();
-    </script>
+
+    });
+
+    const pilihanTersimpan = JSON.parse(
+        sessionStorage.getItem('pilihanKeranjang')
+        || '[]'
+    );
+
+    cekProduk.forEach(function (checkbox) {
+
+        checkbox.checked =
+            pilihanTersimpan.includes(checkbox.value);
+
+        checkbox.addEventListener(
+            'change',
+            hitungTotal
+        );
+
+    });
+
+    hitungTotal();
+
+</script>
 
 @endif
 

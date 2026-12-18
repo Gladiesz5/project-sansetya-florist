@@ -68,13 +68,19 @@
         </div>
 
         @if ($p->StatusPesanan === 'MenungguPembayaran')
-            @if (\Illuminate\Support\Facades\Route::has('pembayaran.bayar'))
-                <a href="{{ route('pembayaran.bayar', $p->IdPesanan) }}" class="btn btn-pink px-4">Bayar</a>
-            @else
-                <button type="button" class="btn btn-pink px-4"
-                        onclick="alert('Fitur pembayaran segera hadir.')">Bayar</button>
-            @endif
-        @endif
+
+    <form action="{{ route('pembayaran.bayar', $p->IdPesanan) }}"
+          method="POST">
+
+        @csrf
+
+        <button type="submit" class="btn btn-pink px-4">
+            Bayar
+        </button>
+
+    </form>
+
+@endif
     </div>
 </div>
 

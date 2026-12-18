@@ -7,16 +7,33 @@ use Illuminate\Database\Eloquent\Model;
 class DetailPesanan extends Model
 {
     protected $table = 'detail_pesanan';
+
     protected $primaryKey = 'IdDetailPesanan';
+
     public $timestamps = false;
+
+    protected $fillable = [
+        'IdPesanan',
+        'IdProduk',
+        'Jumlah',
+        'HargaSatuan',
+    ];
 
     public function pesanan()
     {
-        return $this->belongsTo(Pesanan::class, 'IdPesanan', 'IdPesanan');
+        return $this->belongsTo(
+            Pesanan::class,
+            'IdPesanan',
+            'IdPesanan'
+        );
     }
 
     public function produk()
     {
-        return $this->belongsTo(Produk::class, 'IdProduk', 'IdProduk');
+        return $this->belongsTo(
+            Produk::class,
+            'IdProduk',
+            'IdProduk'
+        );
     }
 }

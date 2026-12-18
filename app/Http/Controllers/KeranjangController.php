@@ -136,4 +136,54 @@ class KeranjangController extends Controller
         return redirect('/keranjang')
             ->with('sukses', 'Semua produk berhasil dihapus dari keranjang.');
     }
+
+    // Menyiapkan produk yang dipilih untuk checkout
+public function checkout(Request $request)
+{
+    $request->validate([
+        'produk_dipilih'   => 'required|array|min:1',
+        'produk_dipilih.*' => 'required|integer|distinct',
+    ], [
+        'produk_dipilih.required' => 'Pilih minimal satu produk untuk checkout.',
+        'produk_dipilih.min'      => 'Pilih minimal satu produk untuk checkout.',
+    ]);
+
+    $keranjang = $this->ambilKeranjang();
+
+    $detail = DetailKeranjang::with('produk')
+        ->where('IdKeranjang', $keranjang->IdKeranjang)
+        ->whereIn('IdDetailKeranjang', $request->produk_dipilih)
+        ->get();
+
+    // Memastikan produk yang dipilih milik keranjang pelanggan
+    if ($detail->count() !== count($request->produk_dipilih)) {
+        return redirect('/keranjang')
+            ->with('error', 'Produk yang dipilih tidak valid.');
+    }
+
+    // Memastikan semua produk masih tersedia
+    foreach ($detail as $item) {
+        if (!$item->produk ||
+            $item->produk->StatusKetersediaan !== 'Tersedia') {
+
+            return redirect('/keranjang')
+                ->with('error', 'Terdapat produk yang sudah tidak tersedia.');
+        }
+    }
+
+    // Menyimpan ID produk terpilih ke session
+    session([
+        'checkout_produk' => $detail->pluck('IdProduk')->unique()->values()->all()
+    ]);
+
+    // Jika belum login, arahkan ke halaman login pelanggan
+    if (!session()->has('id_pelanggan')) {
+        session(['url.intended' => url('/checkout')]);
+
+        return redirect('/login-pelanggan')
+            ->with('error', 'Silakan login terlebih dahulu untuk melanjutkan checkout.');
+    }
+
+    return redirect('/checkout');
+}
 }

@@ -11,8 +11,18 @@ class Pesanan extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'TotalHarga',
-        'StatusPesanan',
+    'IdPelanggan',
+    'NomorPesanan',
+    'JenisPesanan',
+    'Tanggal',
+    'TotalHarga',
+    'MetodePenerimaan',
+    'NamaPenerima',
+    'NoTeleponPenerima',
+    'AlamatPengiriman',
+    'TanggalPenerimaan',
+    'JamPenerimaan',
+    'StatusPesanan',
     ];
 
     protected $casts = [

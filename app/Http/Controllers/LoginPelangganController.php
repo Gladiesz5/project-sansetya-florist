@@ -96,13 +96,20 @@ class LoginPelangganController extends Controller
     }
 
     // Logout pelanggan
-    public function logout(Request $request)
-    {
-        $request->session()->forget('id_pelanggan');
+// Logout pelanggan
+public function logout(Request $request)
+{
+    $request->session()->forget([
+        'id_pelanggan',
+        'checkout_produk',
+        'url.intended',
+        'token_keranjang'
+    ]);
 
-        $request->session()->regenerateToken();
+    $request->session()->regenerate();
+    $request->session()->regenerateToken();
 
-        return redirect('/')
-            ->with('sukses', 'Anda berhasil logout.');
-    }
+    return redirect('/')
+        ->with('sukses', 'Anda berhasil logout.');
+}
 }

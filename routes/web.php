@@ -11,6 +11,8 @@ use App\Http\Controllers\KelolaPesananController;
 use App\Http\Controllers\LaporanPenjualanController;
 use App\Http\Controllers\RiwayatPesananController;
 use App\Http\Controllers\CustomOrderController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\PembayaranController;
 
 // Halaman Beranda
 Route::get('/', function () {
@@ -102,3 +104,35 @@ Route::post('/keranjang/update/{id}', [KeranjangController::class, 'update']);
 Route::post('/keranjang/hapus/{id}', [KeranjangController::class, 'hapus']);
 Route::post('/keranjang/hapus-semua', [KeranjangController::class, 'hapusSemua']);
 
+// Persiapan Checkout (Bisa Diakses Tanpa Login)
+Route::post('/keranjang/checkout', [KeranjangController::class, 'checkout'])
+    ->name('keranjang.checkout');
+
+// Checkout (Wajib Login Pelanggan)
+Route::middleware('cek.pelanggan')->group(function () {
+
+    Route::get('/checkout', [CheckoutController::class, 'index'])
+        ->name('checkout.index');
+
+    Route::post('/checkout', [CheckoutController::class, 'store'])
+        ->name('checkout.store');
+
+});
+
+// Pembayaran Midtrans (Wajib Login Pelanggan)
+Route::middleware('cek.pelanggan')->group(function () {
+
+    Route::post('/pembayaran/{id}/bayar', [
+        PembayaranController::class,
+        'bayar'
+    ])
+        ->whereNumber('id')
+        ->name('pembayaran.bayar');
+
+});
+
+// Webhook notifikasi pembayaran Midtrans
+Route::post(
+    '/midtrans/webhook',
+    [PembayaranController::class, 'webhook']
+)->name('midtrans.webhook');
