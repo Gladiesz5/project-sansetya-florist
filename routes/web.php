@@ -9,6 +9,7 @@ use App\Http\Controllers\LoginPelangganController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\KelolaPesananController;
 use App\Http\Controllers\LaporanPenjualanController;
+use App\Http\Controllers\CrmController;
 use App\Http\Controllers\RiwayatPesananController;
 use App\Http\Controllers\CustomOrderController;
 use App\Http\Controllers\CheckoutController;
@@ -71,6 +72,14 @@ Route::middleware('cek.admin')->prefix('admin')->group(function () {
     // Laporan Penjualan Admin (SSF-010)
     Route::get('/laporan-penjualan', [LaporanPenjualanController::class, 'index'])->name('laporan.index');
     Route::get('/laporan-penjualan/tampilkan', [LaporanPenjualanController::class, 'filter_laporan'])->name('laporan.filter');
+
+        // CRM Admin (SSF-011)
+    Route::get('/crm', [CrmController::class, 'index'])->name('crm.index');
+    Route::get('/crm/pelanggan/{id}', [CrmController::class, 'detail'])->whereNumber('id')->name('crm.detail');
+    Route::get('/crm/broadcast', [CrmController::class, 'formBroadcast'])->name('crm.broadcast');
+    Route::post('/crm/broadcast', [CrmController::class, 'kirimBroadcast'])->name('crm.broadcast.kirim');
+    Route::get('/crm/broadcast/{id}', [CrmController::class, 'hasilBroadcast'])->whereNumber('id')->name('crm.broadcast.hasil');
+    Route::post('/crm/broadcast/{id}/kirim-ulang', [CrmController::class, 'kirimUlangBroadcast'])->whereNumber('id')->name('crm.broadcast.ulang');
 
 });
 

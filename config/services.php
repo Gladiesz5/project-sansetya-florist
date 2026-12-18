@@ -23,11 +23,18 @@ return [
     ],
 
     // WhatsApp Business API (notifikasi custom order)
-    'whatsapp' => [
+        'whatsapp' => [
         'mode'     => env('WHATSAPP_MODE', 'simulasi'),
         'token'    => env('WHATSAPP_TOKEN'),
         'phone_id' => env('WHATSAPP_PHONE_ID'),
         'version'  => env('WHATSAPP_API_VERSION', 'v19.0'),
+        'language' => env('WHATSAPP_LANGUAGE', 'id'),
+        'templates' => [
+            'promo'               => env('WHATSAPP_TEMPLATE_PROMO'),
+            'permintaan_diterima' => env('WHATSAPP_TEMPLATE_PERMINTAAN_DITERIMA'),
+            'disetujui'           => env('WHATSAPP_TEMPLATE_DISETUJUI'),
+            'ditolak'             => env('WHATSAPP_TEMPLATE_DITOLAK'),
+        ],
     ],
 
     'slack' => [

@@ -131,7 +131,7 @@ class KelolaPesananController extends Controller
             return back()->with('error', 'Notifikasi tidak ditemukan');
         }
 
-        $templateNotif = [
+            $templateNotif = [
             'Permintaan Diterima' => 'permintaan_diterima',
             'Disetujui'           => 'disetujui',
             'Ditolak'             => 'ditolak',
@@ -167,7 +167,7 @@ class KelolaPesananController extends Controller
                  . "belum dapat kami terima. Alasan: {$alasan}.";
         }
 
-        $berhasil = WhatsappService::kirim($pesanan->pelanggan->NoWhatsapp ?? null, $isi, $setuju ? 'disetujui' : 'ditolak');
+            $berhasil = WhatsappService::kirim($pesanan->pelanggan->NoWhatsapp ?? null, $isi, $setuju ? 'disetujui' : 'ditolak');
 
         try {
             Notifikasi::create([

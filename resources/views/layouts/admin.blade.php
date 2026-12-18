@@ -114,6 +114,9 @@
         <a href="/admin/pesanan" class="nav-link {{ request()->is('admin/pesanan*') ? 'active' : '' }}">
             <i class="bi bi-bag"></i> Kelola Pesanan
         </a>
+        <a href="/admin/crm" class="nav-link {{ request()->is('admin/crm*') ? 'active' : '' }}">
+            <i class="bi bi-people"></i> CRM Pelanggan
+        </a>
         <a href="/admin/laporan-penjualan" class="nav-link {{ request()->is('admin/laporan-penjualan*') ? 'active' : '' }}">
             <i class="bi bi-bar-chart"></i> Laporan Penjualan
         </a>
