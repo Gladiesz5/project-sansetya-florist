@@ -313,8 +313,9 @@
             @if($produk->gambar && file_exists(public_path('images/produk/' . $produk->gambar)))
 
                 <img src="{{ asset('images/produk/' . $produk->gambar) }}"
-                     alt="{{ $produk->nama_produk }}"
-                     class="foto-detail">
+     alt="{{ $produk->nama_produk }}"
+     class="foto-detail"
+     id="gambarProdukDetail">
 
             @else
 
@@ -373,7 +374,9 @@
                 <!-- FORM TAMBAH KERANJANG -->
 
                 <form action="{{ url('/keranjang/tambah') }}"
-                      method="POST">
+      method="POST"
+      class="form-tambah-keranjang"
+      data-gambar="#gambarProdukDetail">
 
                     @csrf
 

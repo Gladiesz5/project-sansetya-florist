@@ -1,3 +1,27 @@
+@php
+    $jumlahKeranjang = 0;
+    $keranjangHeader = null;
+
+    if (session()->has('id_pelanggan')) {
+        $keranjangHeader = \App\Models\Keranjang::where(
+            'IdPelanggan',
+            session('id_pelanggan')
+        )->first();
+    } elseif (session()->has('token_keranjang')) {
+        $keranjangHeader = \App\Models\Keranjang::where(
+            'SessionId',
+            session('token_keranjang')
+        )->whereNull('IdPelanggan')->first();
+    }
+
+    if ($keranjangHeader) {
+        $jumlahKeranjang = (int) \App\Models\DetailKeranjang::where(
+            'IdKeranjang',
+            $keranjangHeader->IdKeranjang
+        )->sum('Jumlah');
+    }
+@endphp
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -389,6 +413,126 @@
 
         }
 
+/* ========================================
+   ANIMASI FLY TO CART
+======================================== */
+
+.cart-icon-wrapper {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -9px;
+    right: -11px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: #b03a5b;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 19px;
+    text-align: center;
+    border: 1px solid #ffffff;
+    pointer-events: none;
+}
+
+.flying-product {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+}
+
+.cart-bounce {
+    animation: cartBounce 0.4s ease;
+}
+
+@keyframes cartBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.35);
+    }
+
+    70% {
+        transform: scale(0.9);
+    }
+}
+
+/* NOTIFIKASI TAMBAH KERANJANG */
+
+.cart-toast {
+    position: fixed;
+    top: 120px;
+    right: 30px;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: calc(100vw - 32px);
+    padding: 16px 22px;
+    background: #ffffff;
+    color: #49362f;
+    border: 1px solid #f0d5df;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px);
+    transition: all 0.3s ease;
+}
+
+.cart-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.cart-toast-icon {
+    color: #45966b;
+    font-size: 27px;
+}
+
+.cart-toast.is-error .cart-toast-icon {
+    color: #b03a5b;
+}
+
+.cart-toast-title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cart-toast-message {
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+@media (max-width: 767px) {
+    .cart-toast {
+        top: 90px;
+        right: 16px;
+        left: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cart-bounce {
+        animation: none;
+    }
+
+    .cart-toast {
+        transition: none;
+    }
+}
+
+
     </style>
 
     @stack('styles')
@@ -531,13 +675,21 @@
                         <!-- KERANJANG -->
 
                         <a href="{{ url('/keranjang') }}"
-                           class="nav-icon"
-                           title="Keranjang"
-                           aria-label="Keranjang">
+   class="nav-icon cart-icon-wrapper"
+   id="ikonKeranjang"
+   title="Keranjang"
+   aria-label="Keranjang, {{ $jumlahKeranjang }} barang">
 
-                            <i class="bi bi-cart3"></i>
+    <i class="bi bi-cart3"></i>
 
-                        </a>
+    <span id="jumlahKeranjang"
+          class="cart-badge {{ $jumlahKeranjang == 0 ? 'd-none' : '' }}">
+
+        {{ $jumlahKeranjang }}
+
+    </span>
+
+</a>
 
                     </div>
 
@@ -722,7 +874,267 @@
 
     </footer>
 
+
+<!-- NOTIFIKASI TAMBAH KERANJANG -->
+
+<div id="cartToast"
+     class="cart-toast"
+     role="status"
+     aria-live="polite">
+
+    <i id="cartToastIcon"
+       class="bi bi-check-circle-fill cart-toast-icon">
+    </i>
+
+    <div>
+        <div id="cartToastTitle"
+             class="cart-toast-title">
+            Berhasil ditambahkan!
+        </div>
+
+        <div id="cartToastMessage"
+             class="cart-toast-message">
+            Produk berhasil dimasukkan ke keranjang.
+        </div>
+    </div>
+
+</div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<script>
+    let cartToastTimer;
+    let prosesTambahKeranjang = false;
+
+    // Menampilkan notifikasi otomatis
+    function tampilkanCartToast(pesan, berhasil = true) {
+        const toast = document.getElementById('cartToast');
+        const icon = document.getElementById('cartToastIcon');
+        const title = document.getElementById('cartToastTitle');
+        const message = document.getElementById('cartToastMessage');
+
+        clearTimeout(cartToastTimer);
+
+        title.textContent = berhasil
+            ? 'Berhasil ditambahkan!'
+            : 'Gagal menambahkan produk';
+
+        message.textContent = pesan;
+
+        icon.className = berhasil
+            ? 'bi bi-check-circle-fill cart-toast-icon'
+            : 'bi bi-exclamation-circle-fill cart-toast-icon';
+
+        toast.classList.toggle('is-error', !berhasil);
+        toast.classList.add('show');
+
+        cartToastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+
+    // Memperbarui angka pada ikon keranjang
+    function updateJumlahKeranjang(jumlah) {
+        const badge = document.getElementById('jumlahKeranjang');
+        const ikon = document.getElementById('ikonKeranjang');
+
+        badge.textContent = jumlah;
+        badge.classList.toggle('d-none', jumlah === 0);
+
+        ikon.setAttribute(
+            'aria-label',
+            'Keranjang, ' + jumlah + ' barang'
+        );
+
+        ikon.classList.remove('cart-bounce');
+
+        void ikon.offsetWidth;
+
+        ikon.classList.add('cart-bounce');
+    }
+
+    // Animasi foto produk terbang menuju keranjang
+    async function animasiFlyToCart(gambarProduk) {
+        const ikonKeranjang = document.getElementById(
+            'ikonKeranjang'
+        );
+
+        if (
+            !gambarProduk ||
+            !ikonKeranjang ||
+            !gambarProduk.getClientRects().length ||
+            !ikonKeranjang.getClientRects().length ||
+            window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches
+        ) {
+            return;
+        }
+
+        const posisiGambar =
+            gambarProduk.getBoundingClientRect();
+
+        const posisiKeranjang =
+            ikonKeranjang.getBoundingClientRect();
+
+        if (
+            posisiGambar.width === 0 ||
+            posisiGambar.height === 0
+        ) {
+            return;
+        }
+
+        const gambarTerbang = document.createElement('img');
+
+        gambarTerbang.src =
+            gambarProduk.currentSrc || gambarProduk.src;
+
+        gambarTerbang.alt = '';
+        gambarTerbang.className = 'flying-product';
+
+        gambarTerbang.style.left =
+            posisiGambar.left + 'px';
+
+        gambarTerbang.style.top =
+            posisiGambar.top + 'px';
+
+        gambarTerbang.style.width =
+            posisiGambar.width + 'px';
+
+        gambarTerbang.style.height =
+            posisiGambar.height + 'px';
+
+        document.body.appendChild(gambarTerbang);
+
+        const jarakX =
+            posisiKeranjang.left +
+            posisiKeranjang.width / 2 -
+            posisiGambar.left -
+            posisiGambar.width / 2;
+
+        const jarakY =
+            posisiKeranjang.top +
+            posisiKeranjang.height / 2 -
+            posisiGambar.top -
+            posisiGambar.height / 2;
+
+        try {
+            const animasi = gambarTerbang.animate([
+                {
+                    transform: 'translate(0, 0) scale(1)',
+                    opacity: 1
+                },
+                {
+                    transform:
+                        `translate(${jarakX * 0.4}px, ${jarakY * 0.6 - 40}px) scale(0.45)`,
+                    opacity: 0.9,
+                    offset: 0.5
+                },
+                {
+                    transform:
+                        `translate(${jarakX}px, ${jarakY}px) scale(0.03)`,
+                    opacity: 0.2
+                }
+            ], {
+                duration: 750,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            });
+
+            await animasi.finished;
+
+        } catch (error) {
+            console.error('Animasi keranjang:', error);
+
+        } finally {
+            gambarTerbang.remove();
+        }
+    }
+
+    // Menambahkan produk tanpa reload halaman
+    document.addEventListener('submit', async function(event) {
+        const form = event.target;
+
+        if (!form.matches('.form-tambah-keranjang')) {
+            return;
+        }
+
+        event.preventDefault();
+
+        if (prosesTambahKeranjang) {
+            return;
+        }
+
+        prosesTambahKeranjang = true;
+
+        const tombol = event.submitter ||
+            form.querySelector('button[type="submit"]');
+
+        const selectorGambar = form.dataset.gambar;
+
+        const gambarProduk = selectorGambar
+            ? document.querySelector(selectorGambar)
+            : null;
+
+        const formData = new FormData(form);
+
+        if (tombol) {
+            tombol.disabled = true;
+        }
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                tampilkanCartToast(
+                    data.message ||
+                    'Produk gagal ditambahkan.',
+                    false
+                );
+
+                return;
+            }
+
+            // Jalankan animasi setelah database berhasil menyimpan
+            await animasiFlyToCart(gambarProduk);
+
+            // Perbarui angka keranjang
+            updateJumlahKeranjang(
+                Number(data.jumlah_keranjang)
+            );
+
+            // Tampilkan notifikasi
+            tampilkanCartToast(data.message);
+
+        } catch (error) {
+            console.error(error);
+
+            tampilkanCartToast(
+                'Hasil penambahan belum dapat dipastikan. Silakan periksa keranjang.',
+                false
+            );
+
+        } finally {
+            prosesTambahKeranjang = false;
+
+            if (tombol) {
+                tombol.disabled = false;
+            }
+        }
+    });
+</script>
 
     @stack('scripts')
 
