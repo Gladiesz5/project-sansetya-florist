@@ -7,6 +7,7 @@ use App\Models\ResetPassword;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
@@ -71,6 +72,17 @@ class LupaPasswordController extends Controller
 
             return back()->withInput()
                 ->withErrors(['email' => 'Tautan reset gagal dikirim, silakan coba lagi']);
+        }
+
+        // Mode pengembangan (MAIL_MAILER=log): email tidak benar-benar terkirim, jadi tautan
+        // dicatat utuh di log dan ditampilkan di halaman agar bisa langsung dicoba.
+        if (config('mail.default') === 'log') {
+            Log::info('[Reset password] Tautan untuk ' . $pelanggan->Email . ': ' . $tautan);
+
+            return redirect('/lupa-password')
+                ->with('sukses', 'Tautan reset password telah dikirim ke email Anda. Tautan berlaku '
+                    . self::MENIT_BERLAKU . ' menit.')
+                ->with('tautan_dev', $tautan);
         }
 
         return redirect('/lupa-password')

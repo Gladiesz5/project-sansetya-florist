@@ -11,6 +11,13 @@
         <h3>Lupa Password?</h3>
         <p class="auth-sapa">Masukkan email akunmu, kami kirim tautan untuk membuat password baru.</p>
 
+        @if (session('tautan_dev'))
+            <div style="background:#fff7e6;border:1px dashed #e0a800;border-radius:10px;padding:10px 12px;font-size:.75rem;margin-bottom:14px;word-break:break-all">
+                <b>Mode pengembangan</b> (email tidak dikirim sungguhan). Klik tautan reset:<br>
+                <a href="{{ session('tautan_dev') }}" style="color:#b03a5b">{{ session('tautan_dev') }}</a>
+            </div>
+        @endif
+
         <form method="POST" action="/lupa-password" novalidate>
             @csrf
 

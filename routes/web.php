@@ -14,6 +14,7 @@ use App\Http\Controllers\RiwayatPesananController;
 use App\Http\Controllers\CustomOrderController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\LupaPasswordController;
 
 // Halaman Beranda
 Route::get('/', function () {
@@ -86,6 +87,12 @@ Route::middleware('cek.admin')->prefix('admin')->group(function () {
 // Login dan Registrasi Pelanggan
 Route::get('/login-pelanggan', [LoginPelangganController::class, 'index']);
 Route::post('/login-pelanggan', [LoginPelangganController::class, 'login']);
+
+// Lupa password (reset password) pelanggan (SSF-003)
+Route::get('/lupa-password', [LupaPasswordController::class, 'formEmail']);
+Route::post('/lupa-password', [LupaPasswordController::class, 'kirimTautan']);
+Route::get('/reset-password/{token}', [LupaPasswordController::class, 'formReset']);
+Route::post('/reset-password', [LupaPasswordController::class, 'simpan']);
 
 Route::get('/register-pelanggan', [LoginPelangganController::class, 'formRegister']);
 Route::post('/register-pelanggan', [LoginPelangganController::class, 'register']);
