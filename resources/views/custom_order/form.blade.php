@@ -132,7 +132,10 @@
 <div class="co-wrap">
 
     <!-- JUDUL -->
-    <div class="co-label">PESANAN SPESIAL</div>
+    <div class="baris-kembali">
+        @include('partials.tombol_kembali', ['url' => url('/'), 'teks' => 'Kembali'])
+        <div class="co-label">PESANAN SPESIAL</div>
+    </div>
     <h1 class="co-judul">Custom Order</h1>
     <p class="co-subjudul">Rangkai bunga, warna, dan detail pilihanmu untuk momen yang lebih personal.</p>
 

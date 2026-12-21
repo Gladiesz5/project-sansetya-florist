@@ -40,9 +40,9 @@
     $kelasBayar  = ['Berhasil' => 'st-hijau', 'Menunggu' => 'st-kuning', 'Gagal' => 'st-merah', 'Kadaluwarsa' => 'st-merah'][$statusBayar] ?? 'st-abu';
 @endphp
 
-<a href="/riwayat-pesanan" class="btn btn-outline-secondary btn-sm mb-3">
-    <i class="bi bi-arrow-left"></i> Kembali ke riwayat
-</a>
+<div class="baris-kembali">
+    @include('partials.tombol_kembali', ['url' => url('/riwayat-pesanan'), 'teks' => 'Kembali ke riwayat', 'tetap' => true])
+</div>
 
 {{-- Ringkasan: nomor, status pesanan, total, tombol Bayar --}}
 <div class="kartu-detail">

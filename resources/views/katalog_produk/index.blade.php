@@ -315,7 +315,10 @@
 
     <!-- JUDUL KATALOG -->
 
-    <div class="label-katalog">KOLEKSI BUNGA</div>
+    <div class="baris-kembali">
+        @include('partials.tombol_kembali', ['url' => url('/'), 'teks' => 'Kembali'])
+        <div class="label-katalog">KOLEKSI BUNGA</div>
+    </div>
 
     <h1 class="judul-katalog">Katalog</h1>
 

@@ -185,7 +185,10 @@
 <div class="kr-wrap">
 
 <!-- JUDUL (sama seperti halaman Custom Order / Katalog) -->
-<div class="kr-label">BELANJA</div>
+<div class="baris-kembali">
+    @include('partials.tombol_kembali', ['url' => route('katalog.index'), 'teks' => 'Kembali'])
+    <div class="kr-label">BELANJA</div>
+</div>
 <h1 class="kr-judul">Keranjang Belanja</h1>
 <p class="kr-subjudul">Atur kembali pilihan bunga spesialmu sebelum melanjutkan pesanan.</p>
 

@@ -31,7 +31,10 @@
 
 <div class="halaman-riwayat">
 
-<div class="label-halaman">PESANAN SAYA</div>
+<div class="baris-kembali">
+    @include('partials.tombol_kembali', ['url' => url('/'), 'teks' => 'Kembali'])
+    <div class="label-halaman">PESANAN SAYA</div>
+</div>
 <h1 class="judul-halaman">Riwayat Pesanan</h1>
 <p class="deskripsi-halaman">Pantau pesanan Anda dan lihat status terbarunya.</p>
 
