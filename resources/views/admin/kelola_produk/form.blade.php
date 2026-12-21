@@ -26,7 +26,7 @@
 
                 <option value="">Pilih kategori produk</option>
 
-                @foreach (['Buket', 'Bunga Hias Mobil', 'Bloom Box', 'Artificial', 'Vas Bunga', 'Custom'] as $kategori)
+                @foreach (array_keys(config('toko.kategori')) as $kategori)
 
                     <option value="{{ $kategori }}"
                         @selected(old('kategori', $produk->Kategori ?? '') === $kategori)>

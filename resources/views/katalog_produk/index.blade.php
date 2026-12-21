@@ -354,7 +354,7 @@
                     Semua
                 </button>
 
-                @foreach (['Buket', 'Bunga Hias Mobil', 'Bloom Box', 'Artificial', 'Vas Bunga', 'Custom'] as $kategori)
+                @foreach (array_keys(config('toko.kategori')) as $kategori)
 
                     <button type="button"
                             class="btn-kategori"

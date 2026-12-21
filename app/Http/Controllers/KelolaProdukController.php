@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Produk;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class KelolaProdukController extends Controller
 {
@@ -11,7 +12,7 @@ class KelolaProdukController extends Controller
     {
         return [
             'nama_produk' => 'required|max:100',
-            'kategori'    => 'required|in:Buket,Bunga Hias Mobil,Bloom Box,Artificial,Vas Bunga,Custom',
+            'kategori'    => ['required', Rule::in(array_keys(config('toko.kategori')))],
             'deskripsi'   => 'required',
             'harga'       => 'required|integer|min:1',
             'gambar'      => ($wajibFoto ? 'required|' : 'nullable|') . 'mimes:jpg,jpeg,png|max:2048',

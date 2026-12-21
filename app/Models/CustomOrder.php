@@ -12,6 +12,7 @@ class CustomOrder extends Model
 
     protected $fillable = [
         'IdPesanan',
+        'Kategori',
         'DeskripsiRangkaian',
         'Warna',
         'Ucapan',

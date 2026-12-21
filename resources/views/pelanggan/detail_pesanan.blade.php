@@ -118,6 +118,10 @@
         </div>
 
         <div class="mb-3">
+            <div class="teks-pudar">Kategori</div>
+            <div>{{ $co->Kategori ?: '-' }}</div>
+        </div>
+        <div class="mb-3">
             <div class="teks-pudar">Deskripsi Rangkaian</div>
             <div>{{ $co->DeskripsiRangkaian }}</div>
         </div>

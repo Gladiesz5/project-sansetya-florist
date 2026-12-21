@@ -36,6 +36,7 @@ class CustomOrderController extends Controller
         $metode = $request->metode_penerimaan;
 
         $validator = Validator::make($request->all(), [
+            'kategori'            => ['required', Rule::in(array_keys(config('toko.kategori')))],
             'metode_penerimaan'   => ['required', Rule::in(['Self Pick Up', 'Delivery'])],
             'nama_penerima'       => ['required', 'max:50', 'regex:/^[A-Za-z ]+$/'],
             'no_telepon'          => ['required', 'regex:/^(08|62)[0-9]{8,11}$/'],
@@ -46,6 +47,8 @@ class CustomOrderController extends Controller
             'warna'               => ['nullable', 'max:50'],
             'ucapan'              => ['nullable', 'max:255'],
         ], [
+            'kategori.required'          => 'Pilih kategori custom order',
+            'kategori.in'                => 'Pilih kategori custom order',
             'metode_penerimaan.required' => 'Pilih metode penerimaan',
             'metode_penerimaan.in'       => 'Pilih metode penerimaan',
             'nama_penerima.required'     => self::PESAN_NAMA_TELEPON,
@@ -106,6 +109,7 @@ class CustomOrderController extends Controller
 
                 CustomOrder::create([
                     'IdPesanan'          => $pesanan->IdPesanan,
+                    'Kategori'           => $request->kategori,
                     'DeskripsiRangkaian' => trim($request->deskripsi_rangkaian),
                     'Warna'              => trim((string) $request->warna),
                     'Ucapan'             => $request->filled('ucapan') ? trim($request->ucapan) : null,

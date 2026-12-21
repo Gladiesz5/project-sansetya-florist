@@ -29,8 +29,14 @@
     .co-judul-baris h2 { font-size: 20px; font-weight: 600; color: #38252d; margin: 0; }
     .co-judul-baris a { font-size: 13px; font-weight: 500; color: #b03a5b; text-decoration: none; }
     .co-judul-baris a:hover { color: #922e4a; }
-    .co-kategori { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 28px; }
+    .co-judul-baris .co-petunjuk { font-size: 13px; color: #7a6570; }
+    .co-kategori { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 28px; }
+    .co-kat-pilih { position: relative; margin: 0; cursor: pointer; display: block; }
+    .co-kat-pilih input { position: absolute; opacity: 0; pointer-events: none; }
+    .co-kat-pilih input:checked + .co-kat-card { border-color: #b03a5b; background: #fff0f5; box-shadow: 0 0 0 2px #b03a5b33; }
+    .co-kat-pilih input:focus-visible + .co-kat-card { outline: 2px solid #b03a5b; outline-offset: 2px; }
     .co-kat-card {
+        display: block;
         background: #fff;
         border: 1px solid #f3d6e1;
         border-radius: 14px;
@@ -43,6 +49,7 @@
     .co-kat-card:hover { background: #fff5f8; transform: translateY(-3px); color: #4b303b; }
     .co-kat-card i { display: block; font-size: 32px; color: #b03a5b; margin-bottom: 6px; }
     .co-kat-card span { font-size: 12px; font-weight: 600; }
+    .co-kat-pilih .co-kat-card:hover { background: #fff5f8; transform: translateY(-3px); }
 
     /* KARTU UMUM */
     .co-grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
@@ -118,14 +125,8 @@
     $namaAwal = old('nama_penerima', $pelanggan->Nama ?? '');
     $teleponAwal = old('no_telepon', $pelanggan->NoWhatsapp ?? '');
 
-    $kategori = [
-        ['nama' => 'Buket', 'ikon' => 'bi-flower1'],
-        ['nama' => 'Bunga Hias Mobil', 'ikon' => 'bi-car-front'],
-        ['nama' => 'Bloom Box', 'ikon' => 'bi-gift'],
-        ['nama' => 'Artificial', 'ikon' => 'bi-flower2'],
-        ['nama' => 'Vas Bunga', 'ikon' => 'bi-flower3'],
-        ['nama' => 'Custom', 'ikon' => 'bi-heart'],
-    ];
+    $kategori = config('toko.kategori');
+    $kategoriAwal = old('kategori');
 @endphp
 
 <div class="co-wrap">
@@ -138,14 +139,18 @@
     <!-- KATEGORI -->
     <div class="co-judul-baris">
         <h2>Kategori</h2>
-        <a href="{{ route('katalog.index') }}">Lihat Semua &rarr;</a>
+        <span class="co-petunjuk">Pilih salah satu kategori untuk custom order Anda</span>
     </div>
     <div class="co-kategori">
-        @foreach ($kategori as $item)
-            <a href="{{ route('katalog.index', ['kategori' => $item['nama']]) }}" class="co-kat-card">
-                <i class="bi {{ $item['ikon'] }}"></i>
-                <span>{{ $item['nama'] }}</span>
-            </a>
+        @foreach ($kategori as $nama => $ikon)
+            <label class="co-kat-pilih">
+                <input type="radio" name="kategori" value="{{ $nama }}" form="formCustomOrder"
+                       @checked($kategoriAwal === $nama)>
+                <span class="co-kat-card">
+                    <i class="bi {{ $ikon }}"></i>
+                    <span>{{ $nama }}</span>
+                </span>
+            </label>
         @endforeach
     </div>
 

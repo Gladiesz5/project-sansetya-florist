@@ -453,22 +453,17 @@
 
         @php
 
-            $kategori = [
-                ['nama' => 'Buket', 'ikon' => 'bi-flower1'],
-                ['nama' => 'Bunga Hias Mobil', 'ikon' => 'bi-car-front'],
-                ['nama' => 'Bloom Box', 'ikon' => 'bi-gift'],
-                ['nama' => 'Artificial', 'ikon' => 'bi-flower2'],
-                ['nama' => 'Vas Bunga', 'ikon' => 'bi-flower3'],
-                ['nama' => 'Custom', 'ikon' => 'bi-heart']
-            ];
+            $kategori = collect(config('toko.kategori'))
+                ->map(fn ($ikon, $nama) => ['nama' => $nama, 'ikon' => $ikon])
+                ->values();
 
         @endphp
 
-        <div class="row g-3">
+        <div class="row g-3 justify-content-center">
 
             @foreach($kategori as $itemKategori)
 
-                <div class="col-4 col-md-2">
+                <div class="col-4 col-md">
 
                     <a href="{{ route('katalog.index', ['kategori' => $itemKategori['nama']]) }}"
                        class="link-kategori">
