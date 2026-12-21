@@ -13,7 +13,7 @@
     .bar-filter .pil {
         border: 1px solid #f0cfdb; border-radius: 999px; background: #fff;
         padding: .45rem 1.1rem; font-size: .85rem; color: var(--teks);
-        min-width: 190px; height: 38px;
+        width: auto; min-width: 190px; height: 38px;
     }
     .bar-filter .pil:focus { border-color: var(--primary); box-shadow: 0 0 0 .15rem rgba(168,23,79,.12); outline: 0; }
     .bar-filter select.pil { padding-right: 2.2rem; }

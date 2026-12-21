@@ -5,6 +5,26 @@
 @section('isi')
 @php $label = \App\Models\Pesanan::labelStatus(); @endphp
 
+<div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3 mb-4">
+    @foreach ([
+        ['bi-bag', '', 'Total Pesanan', $ringkasan['total']],
+        ['bi-arrow-repeat', 'kuning', 'Diproses', $ringkasan['diproses']],
+        ['bi-truck', '', 'Dikirim', $ringkasan['dikirim']],
+        ['bi-check-circle', 'hijau', 'Selesai', $ringkasan['selesai']],
+        ['bi-x-circle', 'abu', 'Dibatalkan', $ringkasan['dibatalkan']],
+    ] as [$ikon, $warna, $judulKartu, $nilai])
+        <div class="col">
+            <div class="kartu d-flex align-items-center gap-3 h-100">
+                <div class="ikon-bulat {{ $warna }}"><i class="bi {{ $ikon }}"></i></div>
+                <div>
+                    <div class="small text-muted">{{ $judulKartu }}</div>
+                    <div class="fs-4 fw-bold">{{ $nilai }}</div>
+                </div>
+            </div>
+        </div>
+    @endforeach
+</div>
+
 <div class="kartu">
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <h6 class="mb-0">Daftar Pesanan

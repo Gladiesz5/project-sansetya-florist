@@ -86,6 +86,25 @@
         .st-kuning { background: #fff1d6; color: #b07400; }
         .st-merah { background: #fde0e0; color: #b3261e; }
 
+        /* PAGINATION PINK */
+        .pagination {
+            --bs-pagination-color: var(--primary);
+            --bs-pagination-border-color: #f0cfdb;
+            --bs-pagination-hover-color: var(--primary-dark);
+            --bs-pagination-hover-bg: var(--pink-100);
+            --bs-pagination-hover-border-color: #f0cfdb;
+            --bs-pagination-focus-color: var(--primary-dark);
+            --bs-pagination-focus-bg: var(--pink-100);
+            --bs-pagination-focus-box-shadow: 0 0 0 .15rem rgba(168, 23, 79, .2);
+            --bs-pagination-active-bg: var(--primary);
+            --bs-pagination-active-border-color: var(--primary);
+            --bs-pagination-disabled-bg: #faf5f7;
+            --bs-pagination-disabled-border-color: #f0cfdb;
+            margin-bottom: 0;
+        }
+        /* sembunyikan teks "Showing ... results" (sudah ada "Menampilkan ...") */
+        .main nav p.small.text-muted { display: none; }
+
         @media (max-width: 800px) {
             .sidebar { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; }
             .main { margin-left: 0; padding: 1rem; }

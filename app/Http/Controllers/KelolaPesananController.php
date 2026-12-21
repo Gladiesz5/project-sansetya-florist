@@ -14,7 +14,8 @@ class KelolaPesananController extends Controller
     public function index()
     {
         return view('kelola_pesanan.index', [
-            'pesanan' => Pesanan::ambilDaftar(10),
+            'pesanan'   => Pesanan::ambilDaftar(10),
+            'ringkasan' => Pesanan::ringkasan(),
         ]);
     }
 
