@@ -1,6 +1,6 @@
 @php
-    // Kalau ada gambar latar (mis. foto bunga pink), taruh di public/images/auth-bg.jpg
-    $fotoLatar = file_exists(public_path('images/auth-bg.jpg')) ? asset('images/auth-bg.jpg') : null;
+    // Kalau ada gambar latar (mis. foto bunga pink), taruh di public/images/auth-bg.jpeg
+    $fotoLatar = file_exists(public_path('images/auth-bg.jpeg')) ? asset('images/auth-bg.jpeg') : null;
 @endphp
 <style>
     .auth-bg { padding: 14px 0 26px; display: flex; justify-content: center; }
