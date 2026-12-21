@@ -18,9 +18,10 @@ use App\Http\Controllers\LupaPasswordController;
 
 // Halaman Beranda
 Route::get('/', function () {
-    $produk = \App\Models\Produk::ambilSemuaProduk();
+    $produk     = \App\Models\Produk::ambilSemuaProduk();
+    $bestSeller = \App\Models\Produk::bestSeller(3);
 
-    return view('welcome', compact('produk'));
+    return view('welcome', compact('produk', 'bestSeller'));
 })->name('beranda');
 
 // Katalog Produk (SSF-001) - pelanggan, tanpa login

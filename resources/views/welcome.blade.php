@@ -579,7 +579,7 @@
 
         <div class="row g-3">
 
-            @forelse($produk->where('StatusKetersediaan', 'Tersedia')->take(3) as $item)
+            @forelse($bestSeller as $item)
 
                 <div class="col-6 col-md-4">
 

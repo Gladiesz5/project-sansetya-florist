@@ -24,6 +24,38 @@ class Produk extends Model
         return self::orderBy('IdProduk', 'desc')->get();
     }
 
+    // Best seller otomatis: produk tersedia dengan total jumlah terjual terbanyak
+    // (hanya pesanan yang sudah dibayar). Kalau yang terjual kurang dari batas,
+    // sisanya diisi produk tersedia terbaru.
+    public static function bestSeller($batas = 3)
+    {
+        $terlaris = self::query()
+            ->join('detail_pesanan', 'detail_pesanan.IdProduk', '=', 'produk.IdProduk')
+            ->join('pesanan', 'pesanan.IdPesanan', '=', 'detail_pesanan.IdPesanan')
+            ->whereIn('pesanan.StatusPesanan', Pesanan::STATUS_DIBAYAR)
+            ->where('produk.StatusKetersediaan', 'Tersedia')
+            ->groupBy('produk.IdProduk')
+            ->orderByRaw('SUM(detail_pesanan.Jumlah) DESC')
+            ->orderBy('produk.IdProduk', 'desc')
+            ->select('produk.*')
+            ->limit($batas)
+            ->get();
+
+        $kurang = $batas - $terlaris->count();
+
+        if ($kurang > 0) {
+            $tambahan = self::where('StatusKetersediaan', 'Tersedia')
+                ->whereNotIn('IdProduk', $terlaris->pluck('IdProduk'))
+                ->orderBy('IdProduk', 'desc')
+                ->limit($kurang)
+                ->get();
+
+            $terlaris = $terlaris->concat($tambahan);
+        }
+
+        return $terlaris->values();
+    }
+
     // Daftar produk untuk halaman admin
     public static function cariDanFilter($kataKunci, $status, $perHalaman = 6)
     {
