@@ -91,7 +91,7 @@ class LoginPelangganController extends Controller
         Keranjang::hubungkanKeAkun(session('token_keranjang'), $pelanggan->IdPelanggan);
         session()->forget('token_keranjang');
 
-        return redirect()->intended('/')
+        return redirect()->intended(route('katalog.index'))
             ->with('sukses', 'Berhasil login. Selamat datang!');
     }
 
@@ -109,7 +109,7 @@ public function logout(Request $request)
     $request->session()->regenerate();
     $request->session()->regenerateToken();
 
-    return redirect('/')
+    return redirect()->route('katalog.index')
         ->with('sukses', 'Anda berhasil logout.');
 }
 }
