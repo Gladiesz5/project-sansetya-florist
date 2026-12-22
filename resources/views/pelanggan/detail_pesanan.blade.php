@@ -23,6 +23,8 @@
     .st-kuning { background: #fff1d6; color: #b07400; }
     .st-merah { background: #fde0e0; color: #b3261e; }
     .st-abu { background: #ececf1; color: #6b6b7b; }
+    .tombol-riwayat { background: #fdeef3; border: 1px solid #f3d6e1; color: #b03a5b; border-radius: 20px; padding: .35rem .9rem; font-weight: 600; }
+    .tombol-riwayat:hover, .tombol-riwayat:active { background: #b03a5b !important; border-color: #b03a5b !important; color: #fff !important; }
 </style>
 @endpush
 
@@ -41,7 +43,7 @@
 @endphp
 
 <div class="baris-kembali">
-    <a href="{{ url('/riwayat-pesanan') }}" class="btn btn-outline-secondary btn-sm mb-3"
+    <a href="{{ url('/riwayat-pesanan') }}" class="btn btn-sm mb-3 tombol-riwayat"
        onclick="if (document.referrer.split('?')[0] === this.href) { event.preventDefault(); history.back(); }">
         <i class="bi bi-arrow-left"></i> Kembali ke riwayat
     </a>
@@ -115,10 +117,6 @@
         </div>
 
         <div class="mb-3">
-            <div class="teks-pudar">Kategori</div>
-            <div>{{ $co->Kategori ?: '-' }}</div>
-        </div>
-        <div class="mb-3">
             <div class="teks-pudar">Deskripsi Rangkaian</div>
             <div>{{ $co->DeskripsiRangkaian }}</div>
         </div>
@@ -180,5 +178,8 @@
 <div class="kartu-detail">
     <h6>Status Pembayaran</h6>
     <span class="badge-status {{ $kelasBayar }}">{{ $statusBayar }}</span>
+    @if ($p->StatusPesanan === 'MenungguPembayaran' && in_array($statusBayar, ['Gagal', 'Kadaluwarsa']))
+        <div class="alert alert-danger mt-3 mb-0">Pembayaran gagal atau kadaluwarsa, silakan ulangi pembayaran</div>
+    @endif
 </div>
 @endsection

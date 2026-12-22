@@ -34,11 +34,6 @@ Route::get('/katalog/cek/{id_produk}', function ($id_produk) {
     ]);
 })->name('katalog.cek');
 
-// Detail Produk
-Route::get('/katalog/detail/{id_produk}', [KatalogProdukController::class, 'detail'])
-    ->whereNumber('id_produk')
-    ->name('katalog.detail');
-
 // Login Admin
 Route::get('/admin/login', [LoginAdminController::class, 'index']);
 Route::post('/admin/login', [LoginAdminController::class, 'login']);

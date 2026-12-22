@@ -38,7 +38,7 @@ class CheckoutController extends Controller
 
         if (!$keranjang) {
             return redirect('/keranjang')
-                ->with('error', 'Keranjang tidak ditemukan.');
+                ->with('error', 'Keranjang kosong atau ada produk tidak tersedia');
         }
 
         // Mengambil produk terpilih
@@ -54,7 +54,7 @@ class CheckoutController extends Controller
                 !== count($produkDipilih)
         ) {
             return redirect('/keranjang')
-                ->with('error', 'Pilihan produk berubah. Silakan pilih kembali.');
+                ->with('error', 'Keranjang kosong atau ada produk tidak tersedia');
         }
 
         // Memastikan produk masih tersedia
@@ -64,7 +64,7 @@ class CheckoutController extends Controller
                 $item->produk->StatusKetersediaan !== 'Tersedia'
             ) {
                 return redirect('/keranjang')
-                    ->with('error', 'Terdapat produk yang sudah tidak tersedia.');
+                    ->with('error', 'Keranjang kosong atau ada produk tidak tersedia');
             }
         }
 
@@ -136,31 +136,31 @@ class CheckoutController extends Controller
 
         ], [
             'metode_penerimaan.required' =>
-                'Metode penerimaan wajib dipilih.',
+                'Pilih metode penerimaan',
 
             'metode_penerimaan.in' =>
-                'Metode penerimaan tidak valid.',
+                'Pilih metode penerimaan',
 
             'nama_penerima.required' =>
-                'Nama penerima atau pengambil wajib diisi.',
+                'Nama dan nomor telepon wajib diisi dengan benar',
 
             'nama_penerima.string' =>
                 'Nama harus berupa teks.',
 
             'nama_penerima.max' =>
-                'Nama maksimal 50 karakter.',
+                'Nama dan nomor telepon wajib diisi dengan benar',
 
             'nama_penerima.regex' =>
-                'Nama hanya boleh berisi huruf dan spasi.',
+                'Nama dan nomor telepon wajib diisi dengan benar',
 
             'no_telepon_penerima.required' =>
-                'Nomor telepon wajib diisi.',
+                'Nama dan nomor telepon wajib diisi dengan benar',
 
             'no_telepon_penerima.regex' =>
-                'Nomor telepon harus diawali 08 atau 62 dan terdiri dari 10 sampai 13 digit.',
+                'Nama dan nomor telepon wajib diisi dengan benar',
 
             'alamat_pengiriman.required' =>
-                'Alamat pengiriman wajib diisi untuk metode Delivery.',
+                'Alamat pengiriman wajib diisi',
 
             'alamat_pengiriman.string' =>
                 'Alamat pengiriman harus berupa teks.',
@@ -169,16 +169,16 @@ class CheckoutController extends Controller
                 'Alamat pengiriman maksimal 255 karakter.',
 
             'tanggal_penerimaan.required' =>
-                'Tanggal penerimaan wajib diisi.',
+                'Tanggal dan jam wajib diisi dan tidak boleh sebelum waktu sekarang',
 
             'tanggal_penerimaan.date_format' =>
                 'Format tanggal penerimaan tidak valid.',
 
             'tanggal_penerimaan.after_or_equal' =>
-                'Tanggal penerimaan tidak boleh sebelum hari ini.',
+                'Tanggal dan jam wajib diisi dan tidak boleh sebelum waktu sekarang',
 
             'jam_penerimaan.required' =>
-                'Jam penerimaan wajib diisi.',
+                'Tanggal dan jam wajib diisi dan tidak boleh sebelum waktu sekarang',
 
             'jam_penerimaan.date_format' =>
                 'Format jam penerimaan harus HH:MM.',
@@ -192,7 +192,7 @@ class CheckoutController extends Controller
             return back()
                 ->withErrors([
                     'jam_penerimaan' =>
-                        'Jam penerimaan tidak boleh sebelum waktu sekarang.'
+                        'Tanggal dan jam wajib diisi dan tidak boleh sebelum waktu sekarang'
                 ])
                 ->withInput();
         }
@@ -215,7 +215,7 @@ class CheckoutController extends Controller
 
             if (!$keranjang) {
                 throw ValidationException::withMessages([
-                    'keranjang' => 'Keranjang tidak ditemukan.'
+                    'keranjang' => 'Keranjang kosong atau ada produk tidak tersedia'
                 ]);
             }
 
@@ -236,7 +236,7 @@ class CheckoutController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'keranjang' =>
-                        'Pilihan produk berubah. Silakan kembali ke keranjang.'
+                        'Keranjang kosong atau ada produk tidak tersedia'
                 ]);
             }
 
@@ -263,7 +263,7 @@ class CheckoutController extends Controller
                 ) {
                     throw ValidationException::withMessages([
                         'keranjang' =>
-                            'Terdapat produk yang sudah tidak tersedia.'
+                            'Keranjang kosong atau ada produk tidak tersedia'
                     ]);
                 }
 
@@ -327,12 +327,7 @@ $pesanan = Pesanan::create([
 ]);
 
 // Membuat nomor pesanan sesuai ID database
-$pesanan->NomorPesanan = 'PSN-TEST-' . str_pad(
-    (string) $pesanan->IdPesanan,
-    3,
-    '0',
-    STR_PAD_LEFT
-);
+$pesanan->NomorPesanan = $this->buatNomorPesanan();
 
 $pesanan->save();
 

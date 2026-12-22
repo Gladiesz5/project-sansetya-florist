@@ -19,26 +19,11 @@ class KatalogProdukModel extends Model
         return self::select(
             'IdProduk as id_produk',
             'NamaProduk as nama_produk',
-            'Kategori as kategori',
             'Deskripsi as deskripsi',
             'Harga as harga',
             'Gambar as gambar',
             'StatusKetersediaan as status_ketersediaan'
         )->orderBy('IdProduk', 'desc')->get();
-    }
-
-    // Mengambil detail satu produk berdasarkan ID
-    public static function get_detail_produk($id_produk)
-    {
-        return self::select(
-            'IdProduk as id_produk',
-            'NamaProduk as nama_produk',
-            'Kategori as kategori',
-            'Deskripsi as deskripsi',
-            'Harga as harga',
-            'Gambar as gambar',
-            'StatusKetersediaan as status_ketersediaan'
-        )->where('IdProduk', $id_produk)->firstOrFail();
     }
 
     // Mengecek ketersediaan produk

@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Produk;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class KelolaProdukController extends Controller
 {
@@ -12,7 +11,6 @@ class KelolaProdukController extends Controller
     {
         return [
             'nama_produk' => 'required|max:100',
-            'kategori'    => ['required', Rule::in(array_keys(config('toko.kategori')))],
             'deskripsi'   => 'required',
             'harga'       => 'required|integer|min:1',
             'gambar'      => ($wajibFoto ? 'required|' : 'nullable|') . 'mimes:jpg,jpeg,png|max:2048',
@@ -23,8 +21,6 @@ class KelolaProdukController extends Controller
     {
         return [
             'nama_produk.required' => 'Nama produk wajib diisi',
-            'kategori.required'    => 'Kategori wajib dipilih',
-            'kategori.in'          => 'Kategori tidak valid',
             'nama_produk.max'      => 'Nama produk maksimal 100 karakter',
             'deskripsi.required'   => 'Deskripsi wajib diisi',
             'harga.required'       => 'Harga wajib diisi',
@@ -84,7 +80,6 @@ class KelolaProdukController extends Controller
 
         Produk::tambahProduk([
             'NamaProduk'         => $request->nama_produk,
-            'Kategori'           => $request->kategori,
             'Deskripsi'          => $request->deskripsi,
             'Harga'              => $request->harga,
             'Gambar'             => $this->simpanFoto($request->file('gambar')),
@@ -116,7 +111,6 @@ class KelolaProdukController extends Controller
 
         $data = [
             'NamaProduk' => $request->nama_produk,
-            'Kategori'   => $request->kategori,
             'Deskripsi'  => $request->deskripsi,
             'Harga'      => $request->harga,
         ];
@@ -137,7 +131,14 @@ class KelolaProdukController extends Controller
 
     public function ubahStatus(Request $request, $id)
     {
-        if (!Produk::ubahStatus($id, $request->status)) {
+        try {
+            $berhasil = Produk::ubahStatus($id, $request->status);
+        } catch (\Illuminate\Database\QueryException $e) {
+            report($e);
+            $berhasil = false;
+        }
+
+        if (!$berhasil) {
             return back()
                 ->with('error', 'Status gagal disimpan');
         }

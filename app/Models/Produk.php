@@ -12,7 +12,6 @@ class Produk extends Model
 
     protected $fillable = [
         'NamaProduk',
-        'Kategori',
         'Deskripsi',
         'Harga',
         'Gambar',

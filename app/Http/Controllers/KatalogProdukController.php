@@ -14,14 +14,6 @@ class KatalogProdukController extends Controller
         return view('katalog_produk.index', compact('produk'));
     }
 
-    // Menampilkan detail produk
-    public function detail($id_produk)
-    {
-        $produk = KatalogProdukModel::get_detail_produk($id_produk);
-
-        return view('katalog_produk.detail', compact('produk'));
-    }
-
     // Mengecek ketersediaan produk
     public function cek_produk($id_produk)
     {

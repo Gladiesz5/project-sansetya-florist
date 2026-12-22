@@ -82,6 +82,10 @@
             .panel-form { padding: 2rem 1.5rem; }
         }
     </style>
+    <style>
+        /* Sembunyikan ikon mata bawaan Edge, pakai tombol mata milik website */
+        input::-ms-reveal, input::-ms-clear { display: none; }
+    </style>
 </head>
 <body>
 

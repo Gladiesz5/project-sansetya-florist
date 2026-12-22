@@ -95,10 +95,6 @@
 
                 <div class="row g-3 mb-3">
                     <div class="col-12">
-                        <div class="small text-muted">Kategori</div>
-                        <div class="fw-semibold">{{ $co->Kategori ?: '-' }}</div>
-                    </div>
-                    <div class="col-12">
                         <div class="small text-muted">Deskripsi Rangkaian</div>
                         <div>{{ $co->DeskripsiRangkaian }}</div>
                     </div>

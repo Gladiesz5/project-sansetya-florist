@@ -17,33 +17,6 @@
                    value="{{ old('nama_produk', $produk->NamaProduk ?? '') }}">
         </div>
 
-        <!-- KATEGORI -->
-
-        <div class="mb-3">
-            <label class="form-label">Kategori *</label>
-
-            <select name="kategori" class="form-select" required>
-
-                <option value="">Pilih kategori produk</option>
-
-                @foreach (array_keys(config('toko.kategori')) as $kategori)
-
-                    <option value="{{ $kategori }}"
-                        @selected(old('kategori', $produk->Kategori ?? '') === $kategori)>
-
-                        {{ $kategori }}
-
-                    </option>
-
-                @endforeach
-
-            </select>
-
-            @error('kategori')
-                <small class="text-danger">{{ $message }}</small>
-            @enderror
-        </div>
-
         <!-- HARGA -->
 
         <div class="mb-3">

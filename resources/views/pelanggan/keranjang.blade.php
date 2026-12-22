@@ -448,6 +448,8 @@
                 total += Number(card.dataset.subtotal);
                 jumlah++;
 
+            } else {
+
                 pilihan.push(checkbox.value);
 
             }
@@ -471,7 +473,7 @@
         btnCheckout.disabled = jumlah === 0;
 
         sessionStorage.setItem(
-            'pilihanKeranjang',
+            'tidakDipilihKeranjang',
             JSON.stringify(pilihan)
         );
 
@@ -489,15 +491,15 @@
 
     });
 
-    const pilihanTersimpan = JSON.parse(
-        sessionStorage.getItem('pilihanKeranjang')
+    const tidakDipilih = JSON.parse(
+        sessionStorage.getItem('tidakDipilihKeranjang')
         || '[]'
     );
 
     cekProduk.forEach(function (checkbox) {
 
         checkbox.checked =
-            pilihanTersimpan.includes(checkbox.value);
+            !tidakDipilih.includes(checkbox.value);
 
         checkbox.addEventListener(
             'change',

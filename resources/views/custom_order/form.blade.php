@@ -124,9 +124,6 @@
     $metode = old('metode_penerimaan');
     $namaAwal = old('nama_penerima', $pelanggan->Nama ?? '');
     $teleponAwal = old('no_telepon', $pelanggan->NoWhatsapp ?? '');
-
-    $kategori = config('toko.kategori');
-    $kategoriAwal = old('kategori');
 @endphp
 
 <div class="co-wrap">
@@ -138,24 +135,6 @@
     </div>
     <h1 class="co-judul">Custom Order</h1>
     <p class="co-subjudul">Rangkai bunga, warna, dan detail pilihanmu untuk momen yang lebih personal.</p>
-
-    <!-- KATEGORI -->
-    <div class="co-judul-baris">
-        <h2>Kategori</h2>
-        <span class="co-petunjuk">Pilih salah satu kategori untuk custom order Anda</span>
-    </div>
-    <div class="co-kategori">
-        @foreach ($kategori as $nama => $ikon)
-            <label class="co-kat-pilih">
-                <input type="radio" name="kategori" value="{{ $nama }}" form="formCustomOrder"
-                       @checked($kategoriAwal === $nama)>
-                <span class="co-kat-card">
-                    <i class="bi {{ $ikon }}"></i>
-                    <span>{{ $nama }}</span>
-                </span>
-            </label>
-        @endforeach
-    </div>
 
     <div class="co-grid">
 

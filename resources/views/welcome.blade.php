@@ -18,7 +18,7 @@
     .banner-beranda {
         background: #f8dfe9;
         border-radius: 0 0 50% 50% / 0 0 15% 15%;
-        padding: 35px 0 110px;
+        padding: 35px 0 75px;
         position: relative;
     }
 
@@ -69,6 +69,43 @@
         background: #922e4a;
         color: white;
         transform: translateY(-2px);
+    }
+
+    .btn-custom-banner {
+        display: inline-block;
+        background: transparent;
+        color: #b03a5b;
+        border: 1.5px solid #b03a5b;
+        padding: 11.5px 25px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .btn-custom-banner:hover {
+        background: #b03a5b;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .tombol-banner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .eyebrow-banner {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.65);
+        color: #b03a5b;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        padding: 6px 14px;
+        border-radius: 30px;
+        margin-bottom: 16px;
     }
 
     /* CARD KATEGORI MENGAMBANG */
@@ -165,6 +202,112 @@
         font-size: 14px;
         line-height: 1.9;
         color: #6d5962;
+    }
+
+    /* CARA PESAN */
+
+    .section-cara-pesan {
+        background: #fff7fa;
+        padding: 60px 0 65px;
+        margin-bottom: 65px;
+    }
+
+    .kepala-section {
+        text-align: center;
+        max-width: 560px;
+        margin: 0 auto 42px;
+    }
+
+    .kepala-section h2 {
+        font-size: 30px;
+        font-weight: 700;
+        color: #38252d;
+        margin-bottom: 10px;
+    }
+
+    .kepala-section p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #8a7780;
+        margin: 0;
+    }
+
+    .langkah-pesan {
+        position: relative;
+        padding-top: 32px;
+        row-gap: 48px;
+    }
+
+    .langkah-pesan::before {
+        content: "";
+        position: absolute;
+        top: 32px;
+        left: 12.5%;
+        right: 12.5%;
+        border-top: 2px dashed #f0c9d9;
+        z-index: 0;
+    }
+
+    .kartu-langkah {
+        position: relative;
+        z-index: 1;
+        background: #ffffff;
+        border: 1px solid #f3d6e1;
+        border-radius: 18px;
+        padding: 0 18px 24px;
+        height: 100%;
+        text-align: center;
+        transition: 0.25s;
+    }
+
+    .kartu-langkah:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 26px rgba(75, 48, 59, 0.10);
+    }
+
+    .ikon-langkah {
+        width: 64px;
+        height: 64px;
+        margin: -32px auto 0;
+        border-radius: 50%;
+        background: #f8dfe9;
+        border: 5px solid #fff7fa;
+        color: #b03a5b;
+        font-size: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nomor-langkah {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #b03a5b;
+        margin: 14px 0 6px;
+    }
+
+    .kartu-langkah h3 {
+        font-size: 15px;
+        font-weight: 600;
+        color: #38252d;
+        margin-bottom: 8px;
+    }
+
+    .kartu-langkah p {
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: #8a7780;
+        margin: 0;
+    }
+
+    .aksi-cara-pesan {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 38px;
     }
 
     /* BEST SELLER */
@@ -296,7 +439,7 @@
     @media (max-width: 767px) {
 
         .banner-beranda {
-            padding: 15px 0 85px;
+            padding: 15px 0 55px;
             border-radius: 0 0 50% 50% / 0 0 6% 6%;
             text-align: center;
         }
@@ -345,6 +488,23 @@
 
         .section-tentang h2 {
             font-size: 25px;
+        }
+
+        .tombol-banner {
+            justify-content: center;
+        }
+
+        .section-cara-pesan {
+            padding: 45px 0 50px;
+            margin-bottom: 45px;
+        }
+
+        .kepala-section h2 {
+            font-size: 25px;
+        }
+
+        .langkah-pesan::before {
+            display: none;
         }
 
         .judul-section {
@@ -418,6 +578,8 @@
 
             <div class="col-md-6">
 
+                <span class="eyebrow-banner">RANGKAIAN BUNGA SEGAR &amp; ARTIFICIAL</span>
+
                 <h1>
                     Selamat Datang di
                     Sansetya Florist
@@ -429,12 +591,16 @@
                     Temukan bunga istimewa untuk orang tersayang.
                 </p>
 
-                <a href="{{ route('katalog.index') }}"
-                   class="btn-lihat-produk">
+                <div class="tombol-banner">
 
-                    Lihat Semua Produk
+                    <a href="{{ route('katalog.index') }}"
+                       class="btn-lihat-produk">
 
-                </a>
+                        Lihat Semua Produk
+
+                    </a>
+
+                </div>
 
             </div>
 
@@ -445,56 +611,6 @@
 </section>
 
 
-<!-- CARD KATEGORI -->
-
-<section class="section-kategori">
-
-    <div class="container-beranda">
-
-        @php
-
-            $kategori = collect(config('toko.kategori'))
-                ->map(fn ($ikon, $nama) => ['nama' => $nama, 'ikon' => $ikon])
-                ->values();
-
-        @endphp
-
-        <div class="row g-3 justify-content-center">
-
-            @foreach($kategori as $itemKategori)
-
-                <div class="col-4 col-md">
-
-                    <a href="{{ route('katalog.index', ['kategori' => $itemKategori['nama']]) }}"
-                       class="link-kategori">
-
-                        <div class="card-kategori">
-
-                            <div class="ikon-kategori">
-
-                                <i class="bi {{ $itemKategori['ikon'] }}"></i>
-
-                            </div>
-
-                            <div class="nama-kategori">
-
-                                {{ $itemKategori['nama'] }}
-
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-            @endforeach
-
-        </div>
-
-    </div>
-
-</section>
 
 
 <!-- TENTANG KAMI -->
@@ -555,6 +671,90 @@
 </section>
 
 
+<!-- CARA PESAN -->
+
+<section class="section-cara-pesan">
+
+    <div class="container-beranda">
+
+        <div class="kepala-section">
+
+            <div class="judul-kecil">
+                CARA PESAN
+            </div>
+
+            <h2>Pesan Bunga dalam 4 Langkah</h2>
+
+            <p>
+                Mudah dan cepat, dari memilih rangkaian sampai
+                memantau status pesananmu.
+            </p>
+
+        </div>
+
+        <div class="row gx-4 langkah-pesan">
+
+            <div class="col-6 col-md-3">
+                <div class="kartu-langkah">
+                    <div class="ikon-langkah"><i class="bi bi-flower1"></i></div>
+                    <span class="nomor-langkah">LANGKAH 01</span>
+                    <h3>Pilih Bunga</h3>
+                    <p>Telusuri katalog, atau ajukan Custom Order sesuai keinginanmu.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="kartu-langkah">
+                    <div class="ikon-langkah"><i class="bi bi-cart3"></i></div>
+                    <span class="nomor-langkah">LANGKAH 02</span>
+                    <h3>Masukkan Keranjang</h3>
+                    <p>Tambahkan produk pilihanmu, atur jumlahnya, lalu lanjut ke checkout.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="kartu-langkah">
+                    <div class="ikon-langkah"><i class="bi bi-calendar-heart"></i></div>
+                    <span class="nomor-langkah">LANGKAH 03</span>
+                    <h3>Atur Penerimaan &amp; Bayar</h3>
+                    <p>Pilih Self Pick Up atau Delivery, tentukan tanggal dan jam, lalu bayar.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="kartu-langkah">
+                    <div class="ikon-langkah"><i class="bi bi-box-seam"></i></div>
+                    <span class="nomor-langkah">LANGKAH 04</span>
+                    <h3>Pantau Pesanan</h3>
+                    <p>Lihat status terbaru pesananmu kapan saja di Riwayat Pesanan.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="aksi-cara-pesan">
+
+            <a href="{{ route('katalog.index') }}"
+               class="btn-lihat-produk">
+
+                Mulai Pesan
+
+            </a>
+
+            <a href="{{ route('custom-order.index') }}"
+               class="btn-custom-banner">
+
+                Custom Order
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
 <!-- BEST SELLER -->
 
 <section class="section-best-seller">
@@ -564,9 +764,17 @@
         <div class="d-flex justify-content-between
                     align-items-center mb-4">
 
-            <h2 class="judul-section">
-                Best Seller
-            </h2>
+            <div>
+
+                <div class="judul-kecil">
+                    PILIHAN FAVORIT
+                </div>
+
+                <h2 class="judul-section">
+                    Best Seller
+                </h2>
+
+            </div>
 
             <a href="{{ route('katalog.index') }}"
                class="lihat-semua">

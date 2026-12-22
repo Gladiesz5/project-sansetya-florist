@@ -537,6 +537,10 @@
 
     @stack('styles')
 
+    <style>
+        /* Sembunyikan ikon mata bawaan Edge, pakai tombol mata milik website */
+        input::-ms-reveal, input::-ms-clear { display: none; }
+    </style>
 </head>
 
 <body class="{{ request()->routeIs('beranda') ? 'halaman-beranda' : '' }}">
@@ -653,7 +657,7 @@
                                         title="Logout"
                                         aria-label="Logout">
 
-                                    <i class="bi bi-person"></i>
+                                    <i class="bi bi-box-arrow-right"></i>
 
                                 </button>
 

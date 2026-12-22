@@ -93,7 +93,7 @@
 @endphp
 
 {{-- tampil_pilihan_periode(): pilihan jenis periode, acuan periode, dan tombol Tampilkan (route_filter_laporan) --}}
-<form method="GET" action="{{ route('laporan.filter') }}" class="bar-filter mb-3">
+<form method="GET" id="formLaporan" action="{{ route('laporan.filter') }}" class="bar-filter mb-3">
     <select name="jenis_periode" id="jenis_periode" class="pil form-select" aria-label="Jenis periode">
         <option value="">Pilih jenis periode</option>
         <option value="mingguan" {{ $jenis_periode === 'mingguan' ? 'selected' : '' }}>Mingguan</option>
@@ -126,23 +126,28 @@
 
 {{-- error_validasi(): periode tidak valid --}}
 @isset($pesan_error)
+<div id="blokError" hidden>
     <div class="kartu kartu-kosong">
         <i class="bi bi-exclamation-circle text-danger" style="font-size:2.5rem"></i>
         <p class="mt-2 mb-0 text-danger fw-semibold">{{ $pesan_error }}</p>
     </div>
+</div>
 @endisset
 
 {{-- tampil_data_kosong(): "Data penjualan tidak ditemukan" --}}
 @isset($data_kosong)
+<div id="blokKosong" hidden>
     <div class="kartu kartu-kosong">
         <i class="bi bi-bar-chart text-muted" style="font-size:2.5rem"></i>
         <p class="mt-2 mb-1 fw-semibold">Data penjualan tidak ditemukan</p>
         <p class="small text-muted mb-0">Periode: {{ $labelPeriode }}</p>
     </div>
+</div>
 @endisset
 
 {{-- tampil_laporan(): daftar transaksi beserta total penjualan --}}
 @isset($transaksi)
+<div id="blokLaporan" hidden>
     <div class="row g-3 mb-3">
         <div class="col-12 col-md-6 col-xl-4">
             <div class="kartu-ringkas">
@@ -206,6 +211,7 @@
             Hanya pesanan berstatus Dibayar sampai Selesai. Penjualan produk tidak termasuk ongkir.
         </div>
     </div>
+</div>
 @endisset
 @endsection
 
@@ -216,7 +222,7 @@
     const petunjuk   = document.getElementById('petunjukAcuan');
     const hariIni    = '{{ $hariIni }}';
 
-    function aturAcuan(kosongkan) {
+    function tampil_pilihan_periode(kosongkan) {
         if (kosongkan) { isiAcuan.value = ''; }
 
         isiAcuan.removeAttribute('min');
@@ -248,7 +254,35 @@
         }
     }
 
-    pilihJenis.addEventListener('change', function () { aturAcuan(true); });
-    aturAcuan(false);
+    pilihJenis.addEventListener('change', function () { tampil_pilihan_periode(true); });
+    tampil_pilihan_periode(false);
+
+    function route_laporan_penjualan() {
+        window.location.href = @json(route('laporan.index'));
+    }
+
+    function route_filter_laporan(jenis_periode, acuan_periode) {
+        const url = new URL(pilihJenis.form.action);
+        url.searchParams.set('jenis_periode', jenis_periode);
+        url.searchParams.set('acuan_periode', acuan_periode);
+        window.location.href = url;
+    }
+
+    function tampilBlok(id) {
+        const blok = document.getElementById(id);
+        if (blok) blok.hidden = false;
+    }
+    function error_validasi() { tampilBlok('blokError'); }
+    function tampil_data_kosong() { tampilBlok('blokKosong'); }
+    function tampil_laporan() { tampilBlok('blokLaporan'); }
+
+    pilihJenis.form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        route_filter_laporan(pilihJenis.value, isiAcuan.value);
+    });
+
+    error_validasi();
+    tampil_data_kosong();
+    tampil_laporan();
 </script>
 @endpush

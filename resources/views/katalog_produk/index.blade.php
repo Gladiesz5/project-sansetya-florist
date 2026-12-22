@@ -229,34 +229,6 @@
 
 /* TOMBOL DETAIL PRODUK */
 
-.btn-detail-produk {
-    display: block;
-    width: 100%;
-    background: white;
-    color: #b03a5b;
-    border: 1px solid #dfbecb;
-    border-radius: 30px;
-    padding: 10px 8px;
-    font-size: 12px;
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-    margin-top: 8px;
-    transition: 0.2s;
-}
-
-.btn-detail-produk:hover {
-    background: #fff5f7;
-    color: #922e4a;
-    border-color: #b03a5b;
-}
-
-@media (max-width: 576px) {
-    .btn-detail-produk {
-        font-size: 10px;
-        padding: 10px 5px;
-    }
-}
 
     #produkKosong {
         color: #a58a96;
@@ -327,11 +299,13 @@
     </p>
 
     @if ($produk->isEmpty())
+<div id="produkBelumAda" hidden>
 
         <div class="alert alert-info text-center">
             Produk belum tersedia
         </div>
 
+</div>
     @else
 
         <!-- PENCARIAN -->
@@ -345,35 +319,11 @@
                    placeholder="Cari produk...">
         </div>
 
-        <!-- FILTER KATEGORI -->
-
         <div class="filter-katalog">
-
-            <div class="daftar-kategori">
-
-                <button type="button"
-                        class="btn-kategori active"
-                        data-kategori="Semua">
-                    Semua
-                </button>
-
-                @foreach (array_keys(config('toko.kategori')) as $kategori)
-
-                    <button type="button"
-                            class="btn-kategori"
-                            data-kategori="{{ $kategori }}">
-                        {{ $kategori }}
-                    </button>
-
-                @endforeach
-
-            </div>
-
             <div class="jumlah-produk">
                 <span id="jumlahProduk">{{ $produk->count() }}</span>
                 produk
             </div>
-
         </div>
 
         <!-- DAFTAR PRODUK -->
@@ -382,14 +332,9 @@
 
             @foreach ($produk as $item)
 
-                @php
-                    $tersedia = app(\App\Http\Controllers\KatalogProdukController::class)
-                        ->cek_produk($item->id_produk);
-                @endphp
 
                 <div class="col-6 col-md-4 col-lg-3 produk-item"
                      data-nama="{{ strtolower($item->nama_produk) }}"
-                     data-kategori="{{ $item->kategori }}"
                      data-cek="{{ route('katalog.cek', $item->id_produk) }}">
 
                     <div class="card-produk d-flex flex-column">
@@ -430,7 +375,7 @@
 
                             <div class="mt-auto">
 
-                                @if ($tersedia)
+                                <div class="blok-tersedia" hidden>
 
                                     <div class="status-produk status-tersedia">
                                         <i class="bi bi-check-circle"></i>
@@ -459,7 +404,8 @@
 
                                     </form>
 
-                                @else
+                                </div>
+<div class="blok-habis" hidden>
 
                                     <div class="status-produk status-habis">
                                         <i class="bi bi-x-circle"></i>
@@ -472,12 +418,8 @@
                                         Produk Habis
                                     </button>
 
-                                                               @endif
+                                                               </div>
 
-                                <a href="{{ route('katalog.detail', $item->id_produk) }}"
-                                   class="btn-detail-produk">
-                                    Detail Produk
-                                </a>
 
                             </div>
 
@@ -509,92 +451,53 @@
 
 <script>
     const kolomCari = document.getElementById('cariProduk');
-    const tombolKategori = document.querySelectorAll('.btn-kategori');
     const daftarProduk = document.querySelectorAll('.produk-item');
 
-    let kategoriAktif = 'Semua';
+    function route_katalog_produk() {
+        window.location.href = @json(route('katalog.index'));
+    }
+
+    function tampil_produk_kosong() {
+        const kosong = document.getElementById('produkBelumAda');
+        if (kosong) kosong.hidden = false;
+    }
+
+    function tampil_produk_tersedia(item) {
+        item.querySelector('.blok-tersedia').hidden = false;
+    }
+
+    function tampil_produk_habis(item) {
+        item.querySelector('.blok-habis').hidden = false;
+    }
+
+    async function route_cek_produk(item) {
+        try {
+            const respons = await fetch(item.dataset.cek, { headers: { Accept: 'application/json' } });
+            const tersedia = respons.ok && await respons.json();
+            const hasil = tersedia === true || tersedia === 1 || tersedia?.tersedia === true;
+            hasil ? tampil_produk_tersedia(item) : tampil_produk_habis(item);
+        } catch (e) {
+            tampil_produk_habis(item);
+        }
+    }
 
     function filterProduk() {
-
         const kata = kolomCari.value.toLowerCase().trim();
-
         let tampil = 0;
 
         daftarProduk.forEach(function (item) {
-
-            const cocokNama =
-                item.dataset.nama.includes(kata);
-
-            const cocokKategori =
-                kategoriAktif === 'Semua' ||
-                item.dataset.kategori === kategoriAktif;
-
-            const cocok = cocokNama && cocokKategori;
-
+            const cocok = item.dataset.nama.includes(kata);
             item.classList.toggle('d-none', !cocok);
-
             if (cocok) tampil++;
-
         });
 
-        document.getElementById('jumlahProduk')
-            .textContent = tampil;
-
-        document.getElementById('produkKosong')
-            .classList.toggle('d-none', tampil > 0);
+        document.getElementById('jumlahProduk').textContent = tampil;
+        document.getElementById('produkKosong').classList.toggle('d-none', tampil > 0);
     }
 
-    function pilihKategori(kategori) {
-
-        kategoriAktif = kategori;
-
-        tombolKategori.forEach(function (btn) {
-
-            btn.classList.toggle(
-                'active',
-                btn.dataset.kategori === kategori
-            );
-
-        });
-
-        filterProduk();
-    }
-
-    if (kolomCari) {
-
-        kolomCari.addEventListener('input', filterProduk);
-
-        tombolKategori.forEach(function (tombol) {
-
-            tombol.addEventListener('click', function () {
-
-                pilihKategori(this.dataset.kategori);
-
-            });
-
-        });
-
-        // Mengaktifkan kategori yang dipilih dari beranda
-
-        const parameter = new URLSearchParams(window.location.search);
-
-        const kategoriBeranda = parameter.get('kategori');
-
-        const kategoriValid = Array.from(tombolKategori).some(
-            btn => btn.dataset.kategori === kategoriBeranda
-        );
-
-        if (kategoriBeranda && kategoriValid) {
-
-            pilihKategori(kategoriBeranda);
-
-        } else {
-
-            filterProduk();
-
-        }
-
-    }
+    tampil_produk_kosong();
+    daftarProduk.forEach(route_cek_produk);
+    if (kolomCari) kolomCari.addEventListener('input', filterProduk);
 </script>
 
 @endsection
