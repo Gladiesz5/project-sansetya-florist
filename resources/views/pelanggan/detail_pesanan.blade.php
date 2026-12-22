@@ -41,7 +41,10 @@
 @endphp
 
 <div class="baris-kembali">
-    @include('partials.tombol_kembali', ['url' => url('/riwayat-pesanan'), 'teks' => 'Kembali ke riwayat', 'tetap' => true])
+    <a href="{{ url('/riwayat-pesanan') }}" class="btn btn-outline-secondary btn-sm mb-3"
+       onclick="if (document.referrer.split('?')[0] === this.href) { event.preventDefault(); history.back(); }">
+        <i class="bi bi-arrow-left"></i> Kembali ke riwayat
+    </a>
 </div>
 
 {{-- Ringkasan: nomor, status pesanan, total, tombol Bayar --}}
@@ -68,19 +71,13 @@
         </div>
 
         @if ($p->StatusPesanan === 'MenungguPembayaran')
-
-    <form action="{{ route('pembayaran.bayar', $p->IdPesanan) }}"
-          method="POST">
-
-        @csrf
-
-        <button type="submit" class="btn btn-pink px-4">
-            Bayar
-        </button>
-
-    </form>
-
-@endif
+            <form action="{{ route('pembayaran.bayar', $p->IdPesanan) }}" method="POST">
+                @csrf
+                <button type="submit" class="btn btn-pink px-4">
+                    Bayar
+                </button>
+            </form>
+        @endif
     </div>
 </div>
 
