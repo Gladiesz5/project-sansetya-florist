@@ -32,6 +32,9 @@
     .kartu-ringkas .label { font-size: .8rem; color: var(--teks-pudar); }
     .kartu-ringkas .nilai { font-size: 1.9rem; font-weight: 700; line-height: 1.2; margin: .15rem 0; color: #b01453; }
     .kartu-ringkas .ket { font-size: .72rem; color: var(--teks-pudar); }
+    .kartu-ringkas.kartu-biasa { background: #fff; border-color: #f9e1ea; height: 100%; }
+    .kartu-ringkas.kartu-biasa .nilai { color: var(--teks); }
+    .kartu-ringkas .nilai.nilai-kecil { font-size: 1.1rem; line-height: 1.5; margin: .5rem 0 .35rem; }
 
     /* Tabel laporan */
     .judul-kartu { font-size: 1.1rem; font-weight: 600; margin: 0; }
@@ -50,6 +53,23 @@
     }
     .catatan-tabel { font-size: .72rem; color: var(--teks-pudar); margin-top: .6rem; }
     .kartu-kosong { text-align: center; padding: 2.5rem 1rem; }
+
+    /* Tampilan awal (belum ada laporan) */
+    .awal { text-align: center; padding: 2.5rem 1rem 1.5rem; }
+    .awal .ikon-bulat {
+        width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 1.1rem;
+        background: var(--pink-100); color: var(--primary);
+        display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+    }
+    .awal h6 { font-size: 1.1rem; font-weight: 600; margin: 0 0 .3rem; }
+    .awal .sub { font-size: .85rem; color: var(--teks-pudar); margin: 0 0 1.1rem; }
+    .langkah {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 3rem;
+        margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px dashed #e3cdd6;
+    }
+    .langkah .item { max-width: 190px; }
+    .langkah .item b { display: block; font-size: .85rem; font-weight: 600; }
+    .langkah .item span { font-size: .8rem; color: var(--teks-pudar); }
 </style>
 @endpush
 
@@ -72,7 +92,7 @@
     }
 @endphp
 
-{{-- Pilihan periode --}}
+{{-- tampil_pilihan_periode(): pilihan jenis periode, acuan periode, dan tombol Tampilkan (route_filter_laporan) --}}
 <form method="GET" action="{{ route('laporan.filter') }}" class="bar-filter mb-3">
     <select name="jenis_periode" id="jenis_periode" class="pil form-select" aria-label="Jenis periode">
         <option value="">Pilih jenis periode</option>
@@ -89,7 +109,22 @@
     <span class="hint-filter" id="petunjukAcuan">Pilih jenis periode terlebih dahulu.</span>
 </form>
 
-{{-- Periode tidak valid --}}
+{{-- tampil_pilihan_periode() saat halaman dibuka lewat route_laporan_penjualan(): belum ada laporan, tampil panduan 3 langkah --}}
+@if (!isset($pesan_error) && !isset($data_kosong) && !isset($transaksi))
+    <div class="kartu awal">
+        <div class="ikon-bulat"><i class="bi bi-graph-up-arrow"></i></div>
+        <h6>Belum ada laporan yang ditampilkan</h6>
+        <p class="sub">Pilih periode di atas lalu tekan Tampilkan.</p>
+
+        <div class="langkah">
+            <div class="item"><b>1. Pilih periode</b><span>Mingguan, bulanan, atau tahunan</span></div>
+            <div class="item"><b>2. Isi acuan</b><span>Tanggal, bulan, atau tahun</span></div>
+            <div class="item"><b>3. Tampilkan</b><span>Lihat transaksi dan total</span></div>
+        </div>
+    </div>
+@endif
+
+{{-- error_validasi(): periode tidak valid --}}
 @isset($pesan_error)
     <div class="kartu kartu-kosong">
         <i class="bi bi-exclamation-circle text-danger" style="font-size:2.5rem"></i>
@@ -97,7 +132,7 @@
     </div>
 @endisset
 
-{{-- Data kosong --}}
+{{-- tampil_data_kosong(): "Data penjualan tidak ditemukan" --}}
 @isset($data_kosong)
     <div class="kartu kartu-kosong">
         <i class="bi bi-bar-chart text-muted" style="font-size:2.5rem"></i>
@@ -106,7 +141,7 @@
     </div>
 @endisset
 
-{{-- Laporan --}}
+{{-- tampil_laporan(): daftar transaksi beserta total penjualan --}}
 @isset($transaksi)
     <div class="row g-3 mb-3">
         <div class="col-12 col-md-6 col-xl-4">
@@ -114,6 +149,20 @@
                 <div class="label">Total penjualan</div>
                 <div class="nilai">{{ $rupiah($total_penjualan) }}</div>
                 <div class="ket">Pendapatan produk, di luar ongkir</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 col-xl-4">
+            <div class="kartu-ringkas kartu-biasa">
+                <div class="label">Jumlah transaksi</div>
+                <div class="nilai">{{ $transaksi->count() }}</div>
+                <div class="ket">Pesanan berstatus Dibayar sampai Selesai</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 col-xl-4">
+            <div class="kartu-ringkas kartu-biasa">
+                <div class="label">Periode</div>
+                <div class="nilai nilai-kecil">{{ $labelPeriode }}</div>
+                <div class="ket">{{ ucfirst($jenis_periode) }}</div>
             </div>
         </div>
     </div>
