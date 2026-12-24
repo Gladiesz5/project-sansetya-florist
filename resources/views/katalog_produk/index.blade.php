@@ -500,11 +500,12 @@
                         <h3 class="popup-nama"></h3>
                         <div class="popup-harga"></div>
                         <div id="popupStatus"></div>
-                        <div class="popup-label">Tentang rangkaian ini</div>
+                        <div class="popup-label">Deskripsi produk</div>
                         <p class="popup-deskripsi"></p>
                         <ul class="popup-catatan">
-                            <li><i class="bi bi-shop"></i> Bisa diambil sendiri atau dikirim</li>
-                            <li><i class="bi bi-whatsapp"></i> Ongkos kirim dibahas lewat WhatsApp</li>
+                            <li><i class="bi bi-flower2"></i> Dirangkai segar oleh florist kami</li>
+                            <li><i class="bi bi-shop"></i> Ambil di toko atau antar ke alamat tujuan</li>
+                            <li><i class="bi bi-palette"></i> Mau desain sendiri? Pesan lewat Custom Order</li>
                         </ul>
                         <button type="button" id="popupTambah" class="popup-tombol">
                             <i class="bi bi-cart-plus"></i> Tambah Keranjang
