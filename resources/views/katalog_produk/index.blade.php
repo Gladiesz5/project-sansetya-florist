@@ -1,4 +1,3 @@
-
 @extends('layouts.pelanggan')
 
 @section('judul', 'Katalog')
@@ -281,6 +280,33 @@
             padding: 7px 12px;
         }
     }
+
+#daftarProduk .card-produk { cursor: pointer; overflow: hidden; }
+#daftarProduk .foto-produk { transition: transform .35s ease; }
+#daftarProduk .card-produk:hover .foto-produk { transform: scale(1.05); }
+#daftarProduk .deskripsi-produk { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#popupProduk { z-index: 2000; }
+.popup-isi { border: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(75, 48, 59, .35); }
+#popupProduk.fade .modal-dialog { transform: scale(.9) translateY(24px); transition: transform .3s cubic-bezier(.2, .9, .3, 1.2); }
+#popupProduk.show .modal-dialog { transform: none; }
+.popup-tutup { position: absolute; top: 16px; right: 16px; z-index: 2; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff; color: #8a3552; box-shadow: 0 4px 12px rgba(0, 0, 0, .15); }
+.popup-bingkai { background: linear-gradient(160deg, #fbe4ec, #fdf3f7); padding: 16px; }
+.popup-foto { width: 100%; height: 100%; min-height: 300px; max-height: 500px; object-fit: cover; border-radius: 18px; }
+.popup-info { padding: 32px 28px 26px; display: flex; flex-direction: column; align-items: flex-start; }
+.popup-toko { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #b03a5b; margin-bottom: 8px; }
+.popup-nama { font-weight: 700; color: #3f2832; margin-bottom: 6px; padding-right: 24px; }
+.popup-harga { font-size: 28px; font-weight: 800; color: #b03a5b; margin-bottom: 8px; }
+#popupStatus { border-radius: 20px; padding: 4px 12px; margin: 0; background: #f4f4f6; }
+#popupStatus.status-tersedia { background: #e6f6ec; }
+#popupStatus.status-habis { background: #fdeaea; }
+.popup-label { width: 100%; margin-top: 18px; padding-top: 16px; border-top: 1px dashed #ecc8d5; font-weight: 600; color: #4b303b; }
+.popup-deskripsi { color: #6f5a63; line-height: 1.7; white-space: pre-line; margin: 6px 0 14px; }
+.popup-catatan { list-style: none; width: 100%; background: #fdf3f7; border-radius: 14px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; color: #6f5a63; }
+.popup-catatan li + li { margin-top: 6px; }
+.popup-catatan i { color: #b03a5b; margin-right: 8px; }
+.popup-tombol { width: 100%; margin-top: auto; border: 0; border-radius: 30px; padding: 13px; background: #b03a5b; color: #fff; font-weight: 600; transition: .2s; }
+.popup-tombol:hover { background: #922e4a; transform: translateY(-2px); }
+.popup-tombol:disabled { background: #c9bfc3; transform: none; }
 </style>
 
 <div id="katalog">
@@ -295,7 +321,8 @@
     <h1 class="judul-katalog">Katalog</h1>
 
     <p class="subjudul-katalog">
-        Temukan bunga yang tepat untuk setiap momen.
+        Temukan bunga yang tepat untuk setiap momen, dari fresh flower, artificial, buket uang,
+        bloom box, sampai vas bunga. 🌷
     </p>
 
     @if ($produk->isEmpty())
@@ -332,10 +359,14 @@
 
             @foreach ($produk as $item)
 
+                @php
+                    $tersedia = app(\App\Http\Controllers\KatalogProdukController::class)
+                        ->cek_produk($item->id_produk);
+                @endphp
+
 
                 <div class="col-6 col-md-4 col-lg-3 produk-item"
-                     data-nama="{{ strtolower($item->nama_produk) }}"
-                     data-cek="{{ route('katalog.cek', $item->id_produk) }}">
+                     data-nama="{{ strtolower($item->nama_produk) }}">
 
                     <div class="card-produk d-flex flex-column">
 
@@ -375,7 +406,8 @@
 
                             <div class="mt-auto">
 
-                                <div class="blok-tersedia" hidden>
+                                @if ($tersedia)
+<div>
 
                                     <div class="status-produk status-tersedia">
                                         <i class="bi bi-check-circle"></i>
@@ -405,7 +437,8 @@
                                     </form>
 
                                 </div>
-<div class="blok-habis" hidden>
+@else
+<div>
 
                                     <div class="status-produk status-habis">
                                         <i class="bi bi-x-circle"></i>
@@ -419,6 +452,7 @@
                                     </button>
 
                                                                </div>
+@endif
 
 
                             </div>
@@ -449,6 +483,39 @@
 
 </div>
 
+<!-- POP-UP PRODUK -->
+<div class="modal fade" id="popupProduk" tabindex="-1" aria-label="Info produk" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content popup-isi">
+            <button type="button" class="popup-tutup" data-bs-dismiss="modal" aria-label="Tutup">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <div class="modal-body p-0">
+                <div class="row g-0">
+                    <div class="col-md-6 popup-bingkai">
+                        <img id="popupFoto" src="" alt="" class="popup-foto">
+                    </div>
+                    <div class="col-md-6 popup-info">
+                        <div class="popup-toko"><i class="bi bi-flower1"></i> Sansetya Florist</div>
+                        <h3 class="popup-nama"></h3>
+                        <div class="popup-harga"></div>
+                        <div id="popupStatus"></div>
+                        <div class="popup-label">Tentang rangkaian ini</div>
+                        <p class="popup-deskripsi"></p>
+                        <ul class="popup-catatan">
+                            <li><i class="bi bi-shop"></i> Bisa diambil sendiri atau dikirim</li>
+                            <li><i class="bi bi-whatsapp"></i> Ongkos kirim dibahas lewat WhatsApp</li>
+                        </ul>
+                        <button type="button" id="popupTambah" class="popup-tombol">
+                            <i class="bi bi-cart-plus"></i> Tambah Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     const kolomCari = document.getElementById('cariProduk');
     const daftarProduk = document.querySelectorAll('.produk-item');
@@ -460,25 +527,6 @@
     function tampil_produk_kosong() {
         const kosong = document.getElementById('produkBelumAda');
         if (kosong) kosong.hidden = false;
-    }
-
-    function tampil_produk_tersedia(item) {
-        item.querySelector('.blok-tersedia').hidden = false;
-    }
-
-    function tampil_produk_habis(item) {
-        item.querySelector('.blok-habis').hidden = false;
-    }
-
-    async function route_cek_produk(item) {
-        try {
-            const respons = await fetch(item.dataset.cek, { headers: { Accept: 'application/json' } });
-            const tersedia = respons.ok && await respons.json();
-            const hasil = tersedia === true || tersedia === 1 || tersedia?.tersedia === true;
-            hasil ? tampil_produk_tersedia(item) : tampil_produk_habis(item);
-        } catch (e) {
-            tampil_produk_habis(item);
-        }
     }
 
     function filterProduk() {
@@ -496,7 +544,41 @@
     }
 
     tampil_produk_kosong();
-    daftarProduk.forEach(route_cek_produk);
+
+    // Pop-up info produk: isinya sama dengan data di kartu katalog
+    const popup = document.getElementById('popupProduk');
+    let kartuAktif = null;
+
+    daftarProduk.forEach(function (item) {
+        item.querySelector('.card-produk').addEventListener('click', function (e) {
+            if (e.target.closest('form, button')) return;
+            kartuAktif = item;
+
+            const foto = item.querySelector('.foto-produk');
+            const fotoPopup = document.getElementById('popupFoto');
+            fotoPopup.hidden = !foto;
+            if (foto) { fotoPopup.src = foto.src; fotoPopup.alt = foto.alt; }
+
+            ['nama', 'harga', 'deskripsi'].forEach(function (bagian) {
+                popup.querySelector('.popup-' + bagian).textContent =
+                    item.querySelector('.' + bagian + '-produk').textContent.trim();
+            });
+
+            const status = item.querySelector('.status-produk');
+            const statusPopup = document.getElementById('popupStatus');
+            statusPopup.className = status.className;
+            statusPopup.innerHTML = status.innerHTML;
+            document.getElementById('popupTambah').disabled = !item.querySelector('.form-tambah-keranjang');
+
+            bootstrap.Modal.getOrCreateInstance(popup).show();
+        });
+    });
+
+    document.getElementById('popupTambah').addEventListener('click', function () {
+        const tombol = kartuAktif.querySelector('.form-tambah-keranjang button');
+        popup.addEventListener('hidden.bs.modal', function () { tombol.click(); }, { once: true });
+        bootstrap.Modal.getInstance(popup).hide();
+    });
     if (kolomCari) kolomCari.addEventListener('input', filterProduk);
 </script>
 
