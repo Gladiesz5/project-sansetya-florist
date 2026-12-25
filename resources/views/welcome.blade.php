@@ -1,4 +1,3 @@
-
 @extends('layouts.pelanggan')
 
 @section('judul', 'Beranda')
@@ -6,157 +5,189 @@
 @push('styles')
 
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
     .container-beranda {
         max-width: 1100px;
         margin: 0 auto;
-        padding-left: 20px;
-        padding-right: 20px;
+        padding: 0 20px;
     }
 
-    /* BANNER BERANDA */
+    /* =========================
+       CAROUSEL BANNER
+    ========================= */
 
-    .banner-beranda {
-        background: #f8dfe9;
-        border-radius: 0 0 50% 50% / 0 0 15% 15%;
-        padding: 35px 0 75px;
+    .sf-carousel {
         position: relative;
+        background: #f8dfe9;
+        overflow: hidden;
+        margin-bottom: 65px;
+        border-radius: 0 0 50% 50% / 0 0 8% 8%;
     }
 
-    .banner-beranda h1 {
-        font-size: clamp(28px, 3.5vw, 43px);
-        font-weight: 700;
-        line-height: 1.3;
-        color: #38252d;
+    .sf-slide {
+        display: none;
+        max-width: 1100px;
+        min-height: 450px;
+        margin: auto;
+        padding: 40px 65px 75px;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 45px;
+    }
+
+    .sf-slide.active {
+        display: grid;
+        animation: slideMasuk 0.8s ease;
+    }
+
+    @keyframes slideMasuk {
+        from {
+            opacity: 0;
+            transform: translateX(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .sf-banner-content > span {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        color: #a64665;
         margin-bottom: 20px;
     }
 
-    .banner-beranda p {
-        font-size: 15px;
-        line-height: 1.9;
-        margin-bottom: 25px;
-        color: #624b55;
+    .sf-banner-content h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(35px, 4.5vw, 62px);
+        font-weight: 600;
+        line-height: 1.18;
+        color: #38252d;
+        margin-bottom: 23px;
+        letter-spacing: -1px;
     }
 
-    .banner-foto {
+    .sf-banner-content h1 em {
+        color: #b03a5b;
+        font-weight: 500;
+    }
+
+    .sf-banner-content p {
+        max-width: 410px;
+        font-size: 14px;
+        line-height: 1.9;
+        color: #755762;
+        margin-bottom: 28px;
+    }
+
+    .sf-banner-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        background: #b03a5b;
+        color: #ffffff;
+        border-radius: 30px;
+        padding: 13px 25px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: 0.25s;
+    }
+
+    .sf-banner-button:hover {
+        background: #922e4a;
+        color: #ffffff;
+        transform: translateY(-3px);
+    }
+
+    .sf-slide img {
         width: 100%;
-        height: 350px;
+        height: 370px;
         object-fit: contain;
         display: block;
     }
 
-    .banner-placeholder {
-        height: 350px;
+    .sf-placeholder {
+        height: 370px;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #b88a9c;
-        font-size: 120px;
+        color: #c28b9e;
+        font-size: 110px;
     }
 
-    .btn-lihat-produk {
-        display: inline-block;
-        background: #b03a5b;
-        color: white;
-        padding: 13px 27px;
-        border-radius: 30px;
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: none;
-        transition: 0.2s;
-    }
+    /* TOMBOL PANAH */
 
-    .btn-lihat-produk:hover {
-        background: #922e4a;
-        color: white;
-        transform: translateY(-2px);
-    }
-
-    .btn-custom-banner {
-        display: inline-block;
-        background: transparent;
-        color: #b03a5b;
-        border: 1.5px solid #b03a5b;
-        padding: 11.5px 25px;
-        border-radius: 30px;
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: none;
-        transition: 0.2s;
-    }
-
-    .btn-custom-banner:hover {
-        background: #b03a5b;
-        color: white;
-        transform: translateY(-2px);
-    }
-
-    .tombol-banner {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .eyebrow-banner {
-        display: inline-block;
+    .sf-arrow {
+        position: absolute;
+        top: 47%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(176, 58, 91, 0.2);
+        border-radius: 50%;
         background: rgba(255, 255, 255, 0.65);
         color: #b03a5b;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 1.5px;
-        padding: 6px 14px;
-        border-radius: 30px;
-        margin-bottom: 16px;
-    }
-
-    /* CARD KATEGORI MENGAMBANG */
-
-    .section-kategori {
-        position: relative;
-        margin-top: -65px;
-        z-index: 2;
-        margin-bottom: 65px;
-    }
-
-    .card-kategori {
-        background: #ffffff;
-        border-radius: 18px;
-        padding: 24px 8px;
-        min-height: 125px;
-        height: 100%;
+        font-size: 15px;
+        cursor: pointer;
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        text-align: center;
-        box-shadow: 0 8px 25px rgba(75,48,59,0.09);
         transition: 0.25s;
+        z-index: 5;
     }
 
-    .card-kategori:hover {
-        transform: translateY(-6px);
-        background: #fff5f7;
-        box-shadow: 0 12px 28px rgba(75,48,59,0.15);
+    .sf-arrow:hover {
+        background: #b03a5b;
+        color: #ffffff;
     }
 
-    .ikon-kategori {
-        font-size: 34px;
-        color: #b03a5b;
-        margin-bottom: 8px;
+    .sf-prev {
+        left: 4%;
     }
 
-    .nama-kategori {
-        font-size: 13px;
-        font-weight: 600;
-        color: #4b303b;
+    .sf-next {
+        right: 4%;
     }
 
-    .link-kategori {
-        display: block;
-        height: 100%;
-        text-decoration: none;
+    /* INDIKATOR SLIDE */
+
+    .sf-dots {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        z-index: 5;
     }
 
-    /* TENTANG KAMI */
+    .sf-dot {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: none;
+        border-radius: 20px;
+        background: #d0a1b2;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .sf-dot.active {
+        width: 25px;
+        background: #b03a5b;
+    }
+
+
+    /* =========================
+       TENTANG KAMI
+    ========================= */
 
     .section-tentang {
         margin-bottom: 65px;
@@ -204,7 +235,9 @@
         color: #6d5962;
     }
 
-    /* CARA PESAN */
+    /* =========================
+       CARA PESAN
+    ========================= */
 
     .section-cara-pesan {
         background: #fff7fa;
@@ -310,7 +343,46 @@
         margin-top: 38px;
     }
 
-    /* BEST SELLER */
+    .btn-lihat-produk {
+        display: inline-block;
+        background: #b03a5b;
+        color: white;
+        padding: 13px 27px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .btn-lihat-produk:hover {
+        background: #922e4a;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-custom-banner {
+        display: inline-block;
+        background: transparent;
+        color: #b03a5b;
+        border: 1.5px solid #b03a5b;
+        padding: 11.5px 25px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .btn-custom-banner:hover {
+        background: #b03a5b;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    /* =========================
+       BEST SELLER
+    ========================= */
 
     .section-best-seller {
         margin-bottom: 65px;
@@ -333,8 +405,6 @@
     .lihat-semua:hover {
         color: #922e4a;
     }
-
-    /* CARD PRODUK SAMA SEPERTI KATALOG */
 
     .card-produk {
         background: white;
@@ -434,46 +504,71 @@
         color: #4b303b;
     }
 
-    /* RESPONSIVE HP */
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 992px) {
+
+        .sf-slide {
+            padding: 35px 70px 75px;
+            gap: 25px;
+            min-height: 400px;
+        }
+
+        .sf-slide img,
+        .sf-placeholder {
+            height: 300px;
+        }
+    }
 
     @media (max-width: 767px) {
 
-        .banner-beranda {
-            padding: 15px 0 55px;
-            border-radius: 0 0 50% 50% / 0 0 6% 6%;
-            text-align: center;
-        }
-
-        .banner-foto,
-        .banner-placeholder {
-            height: 230px;
-        }
-
-        .banner-beranda h1 {
-            font-size: 28px;
-        }
-
-        .banner-beranda p {
-            font-size: 13px;
-        }
-
-        .section-kategori {
-            margin-top: -45px;
+        .sf-carousel {
             margin-bottom: 45px;
+            border-radius: 0 0 50% 50% / 0 0 3% 3%;
         }
 
-        .card-kategori {
-            padding: 15px 5px;
-            min-height: 105px;
-            border-radius: 15px;
+        .sf-slide {
+            grid-template-columns: 1fr;
+            text-align: center;
+            padding: 30px 50px 70px;
+            gap: 20px;
+            min-height: 590px;
         }
 
-        .ikon-kategori {
-            font-size: 28px;
+        .sf-banner-content h1 {
+            font-size: 37px;
         }
 
-        .nama-kategori {
-            font-size: 11px;
+        .sf-banner-content > span {
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .sf-banner-content p {
+            font-size: 13px;
+            margin: 0 auto 20px;
+        }
+
+        .sf-slide img,
+        .sf-placeholder {
+            height: 250px;
+        }
+
+        .sf-arrow {
+            width: 30px;
+            height: 30px;
+            font-size: 12px;
+        }
+
+        .sf-prev {
+            left: 10px;
+        }
+
+        .sf-next {
+            right: 10px;
         }
 
         .section-tentang {
@@ -488,10 +583,6 @@
 
         .section-tentang h2 {
             font-size: 25px;
-        }
-
-        .tombol-banner {
-            justify-content: center;
         }
 
         .section-cara-pesan {
@@ -540,80 +631,150 @@
             padding: 10px 5px;
         }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .sf-slide.active {
+            animation: none;
+        }
+
+        .sf-dot {
+            transition: none;
+        }
+    }
 </style>
 
 @endpush
 
 @section('isi')
 
-<!-- BANNER SELAMAT DATANG -->
+{{-- =========================
+     CAROUSEL BANNER
+========================= --}}
 
-<section class="banner-beranda">
+@php
+    $bannerSlides = [
+        [
+            'label' => 'OUR COLLECTION',
+            'judul' => 'A Little Bloom,',
+            'judul_miring' => 'A Lot of Joy.',
+            'deskripsi' => 'Temukan keindahan sederhana dalam setiap rangkaian bunga.',
+            'gambar' => 'images/banner-1.png',
+            'cadangan' => 'images/banner.png',
+        ],
+        [
+            'label' => 'SPECIAL MOMENTS',
+            'judul' => 'Give Love,',
+            'judul_miring' => 'Gift Flowers.',
+            'deskripsi' => 'Satu rangkaian bunga, sejuta cara untuk menunjukkan rasa sayang.',
+            'gambar' => 'images/banner-2.png',
+            'cadangan' => 'images/tentang-kami.png',
+        ],
+        [
+            'label' => 'MADE WITH LOVE',
+            'judul' => 'Let Your Feelings',
+            'judul_miring' => 'Blossom.',
+            'deskripsi' => 'Ungkapkan hal yang sulit diucapkan melalui keindahan bunga.',
+            'gambar' => 'images/banner-3.png',
+            'cadangan' => 'images/banner.png',
+        ],
+    ];
+@endphp
 
-    <div class="container-beranda">
+<section class="sf-carousel" id="sfCarousel"
+         aria-label="Banner Sansetya Florist">
 
-        <div class="row align-items-center g-4">
+    @foreach ($bannerSlides as $slide)
 
-            <!-- FOTO BANNER -->
+        @php
+            $fotoBanner = file_exists(public_path($slide['gambar']))
+                ? $slide['gambar']
+                : $slide['cadangan'];
+        @endphp
 
-            <div class="col-md-6">
+        <div class="sf-slide {{ $loop->first ? 'active' : '' }}">
 
-                @if(file_exists(public_path('images/banner.png')))
+            <div class="sf-banner-content">
 
-                    <img src="{{ asset('images/banner.png') }}"
-                         alt="Banner Sansetya Florist"
-                         class="banner-foto">
-
-                @else
-
-                    <div class="banner-placeholder">
-                        <i class="bi bi-flower1"></i>
-                    </div>
-
-                @endif
-
-            </div>
-
-            <!-- TULISAN BANNER -->
-
-            <div class="col-md-6">
-
-                <span class="eyebrow-banner">RANGKAIAN BUNGA SEGAR &amp; ARTIFICIAL</span>
+                <span>{{ $slide['label'] }}</span>
 
                 <h1>
-                    Selamat Datang di
-                    Sansetya Florist
+                    {{ $slide['judul'] }}<br>
+                    <em>{{ $slide['judul_miring'] }}</em>
                 </h1>
 
-                <p>
-                    Rangkaian bunga untuk setiap momen:
-                    buket, bloom box, vas bunga, dan bunga hias mobil.
-                    Temukan bunga istimewa untuk orang tersayang.
-                </p>
+                <p>{{ $slide['deskripsi'] }}</p>
 
-                <div class="tombol-banner">
+                <a href="{{ route('katalog.index') }}"
+                   class="sf-banner-button">
 
-                    <a href="{{ route('katalog.index') }}"
-                       class="btn-lihat-produk">
+                    Jelajahi Produk
+                    <i class="bi bi-arrow-right"></i>
 
-                        Lihat Semua Produk
-
-                    </a>
-
-                </div>
+                </a>
 
             </div>
 
+            @if (file_exists(public_path($fotoBanner)))
+
+                <img src="{{ asset($fotoBanner) }}"
+                     alt="Rangkaian bunga Sansetya Florist">
+
+            @else
+
+                <div class="sf-placeholder">
+                    <i class="bi bi-flower1"></i>
+                </div>
+
+            @endif
+
         </div>
+
+    @endforeach
+
+    {{-- TOMBOL SEBELUMNYA --}}
+
+    <button class="sf-arrow sf-prev"
+            type="button"
+            aria-label="Banner sebelumnya">
+
+        <i class="bi bi-chevron-left"></i>
+
+    </button>
+
+    {{-- TOMBOL BERIKUTNYA --}}
+
+    <button class="sf-arrow sf-next"
+            type="button"
+            aria-label="Banner berikutnya">
+
+        <i class="bi bi-chevron-right"></i>
+
+    </button>
+
+    {{-- INDIKATOR SLIDE --}}
+
+    <div class="sf-dots">
+
+        @foreach ($bannerSlides as $slide)
+
+            <button class="sf-dot {{ $loop->first ? 'active' : '' }}"
+                    type="button"
+                    aria-label="Slide {{ $loop->iteration }}"
+                    aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
+
+            </button>
+
+        @endforeach
+
 
     </div>
 
 </section>
 
-
-
-
-<!-- TENTANG KAMI -->
+{{-- =========================
+     TENTANG KAMI
+========================= --}}
 
 <section class="section-tentang">
 
@@ -632,9 +793,7 @@
                 @else
 
                     <div class="placeholder-tentang">
-
                         <i class="bi bi-flower1"></i>
-
                     </div>
 
                 @endif
@@ -670,8 +829,9 @@
 
 </section>
 
-
-<!-- CARA PESAN -->
+{{-- =========================
+     CARA PESAN
+========================= --}}
 
 <section class="section-cara-pesan">
 
@@ -695,39 +855,95 @@
         <div class="row gx-4 langkah-pesan">
 
             <div class="col-6 col-md-3">
+
                 <div class="kartu-langkah">
-                    <div class="ikon-langkah"><i class="bi bi-flower1"></i></div>
-                    <span class="nomor-langkah">LANGKAH 01</span>
+
+                    <div class="ikon-langkah">
+                        <i class="bi bi-flower1"></i>
+                    </div>
+
+                    <span class="nomor-langkah">
+                        LANGKAH 01
+                    </span>
+
                     <h3>Pilih Bunga</h3>
-                    <p>Telusuri katalog, atau ajukan Custom Order sesuai keinginanmu.</p>
+
+                    <p>
+                        Telusuri katalog, atau ajukan Custom Order
+                        sesuai keinginanmu.
+                    </p>
+
                 </div>
+
             </div>
 
             <div class="col-6 col-md-3">
+
                 <div class="kartu-langkah">
-                    <div class="ikon-langkah"><i class="bi bi-cart3"></i></div>
-                    <span class="nomor-langkah">LANGKAH 02</span>
+
+                    <div class="ikon-langkah">
+                        <i class="bi bi-cart3"></i>
+                    </div>
+
+                    <span class="nomor-langkah">
+                        LANGKAH 02
+                    </span>
+
                     <h3>Masukkan Keranjang</h3>
-                    <p>Tambahkan produk pilihanmu, atur jumlahnya, lalu lanjut ke checkout.</p>
+
+                    <p>
+                        Tambahkan produk pilihanmu, atur jumlahnya,
+                        lalu lanjut ke checkout.
+                    </p>
+
                 </div>
+
             </div>
 
             <div class="col-6 col-md-3">
+
                 <div class="kartu-langkah">
-                    <div class="ikon-langkah"><i class="bi bi-calendar-heart"></i></div>
-                    <span class="nomor-langkah">LANGKAH 03</span>
+
+                    <div class="ikon-langkah">
+                        <i class="bi bi-calendar-heart"></i>
+                    </div>
+
+                    <span class="nomor-langkah">
+                        LANGKAH 03
+                    </span>
+
                     <h3>Atur Penerimaan &amp; Bayar</h3>
-                    <p>Pilih Self Pick Up atau Delivery, tentukan tanggal dan jam, lalu bayar.</p>
+
+                    <p>
+                        Pilih Self Pick Up atau Delivery,
+                        tentukan tanggal dan jam, lalu bayar.
+                    </p>
+
                 </div>
+
             </div>
 
             <div class="col-6 col-md-3">
+
                 <div class="kartu-langkah">
-                    <div class="ikon-langkah"><i class="bi bi-box-seam"></i></div>
-                    <span class="nomor-langkah">LANGKAH 04</span>
+
+                    <div class="ikon-langkah">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+
+                    <span class="nomor-langkah">
+                        LANGKAH 04
+                    </span>
+
                     <h3>Pantau Pesanan</h3>
-                    <p>Lihat status terbaru pesananmu kapan saja di Riwayat Pesanan.</p>
+
+                    <p>
+                        Lihat status terbaru pesananmu kapan
+                        saja di Riwayat Pesanan.
+                    </p>
+
                 </div>
+
             </div>
 
         </div>
@@ -754,8 +970,9 @@
 
 </section>
 
-
-<!-- BEST SELLER -->
+{{-- =========================
+     BEST SELLER
+========================= --}}
 
 <section class="section-best-seller">
 
@@ -793,8 +1010,6 @@
 
                     <div class="card-produk d-flex flex-column">
 
-                        <!-- FOTO PRODUK -->
-
                         @if($item->Gambar && file_exists(public_path('images/produk/' . $item->Gambar)))
 
                             <img src="{{ asset('images/produk/' . $item->Gambar) }}"
@@ -812,8 +1027,6 @@
                             </div>
 
                         @endif
-
-                        <!-- INFORMASI PRODUK -->
 
                         <div class="isi-card">
 
@@ -872,9 +1085,7 @@
             @empty
 
                 <div class="col-12 text-center py-4">
-
                     Belum ada produk tersedia.
-
                 </div>
 
             @endforelse
@@ -886,3 +1097,85 @@
 </section>
 
 @endsection
+
+@push('scripts')
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const carousel = document.getElementById('sfCarousel');
+
+        if (!carousel) return;
+
+        const slides = carousel.querySelectorAll('.sf-slide');
+        const dots = carousel.querySelectorAll('.sf-dot');
+        const prev = carousel.querySelector('.sf-prev');
+        const next = carousel.querySelector('.sf-next');
+
+        if (!slides.length || slides.length !== dots.length ||
+            !prev || !next) return;
+
+        let current = 0;
+        let timer;
+
+        function showSlide(index) {
+
+            slides[current].classList.remove('active');
+            dots[current].classList.remove('active');
+            dots[current].setAttribute('aria-pressed', 'false');
+
+            current = (index + slides.length) % slides.length;
+
+            slides[current].classList.add('active');
+            dots[current].classList.add('active');
+            dots[current].setAttribute('aria-pressed', 'true');
+
+        }
+
+        function startAutoSlide() {
+
+            clearInterval(timer);
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+
+            timer = setInterval(function () {
+
+                showSlide(current + 1);
+
+            }, 4500);
+
+        }
+
+        next.addEventListener('click', function () {
+
+            showSlide(current + 1);
+            startAutoSlide();
+
+        });
+
+        prev.addEventListener('click', function () {
+
+            showSlide(current - 1);
+            startAutoSlide();
+
+        });
+
+        dots.forEach(function (dot, index) {
+
+            dot.addEventListener('click', function () {
+
+                showSlide(index);
+                startAutoSlide();
+
+            });
+
+        });
+
+        startAutoSlide();
+
+    });
+</script>
+
+@endpush
